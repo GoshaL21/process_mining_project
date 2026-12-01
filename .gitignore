@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Env / secrets
+.env
+.env.local
+
+# Large event logs: keep only small samples in git
+data/*
+!data/samples/
+!data/README.md
+*.xes.gz
+
+# Experiment outputs
+experiments/results/
+
+.DS_Store
+screenshots/

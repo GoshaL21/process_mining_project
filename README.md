@@ -1,0 +1,167 @@
+# Automated Decomposition of Process Models
+
+This app breaks a large Directly-Follows Graph (DFG) into a hierarchy of smaller
+subprocesses. You can expand a subprocess to see its details or collapse it to
+see the high-level view.
+Process Mining course project, MSc AI & Data Analysis, AGH Kraków.
+
+> **Status (step 3):** end-to-end. Upload a CSV or XES log, tune the
+> parameters, and explore the decomposition in the web UI (expand/collapse,
+> level-by-level drill-down, before/after metrics). LLM naming comes next. [docs/SOURCES.md](docs/SOURCES.md) lists what we
+> borrowed from the literature and what we added.
+
+## Repository layout
+
+```
+backend/
+  app/            FastAPI app (main.py), JSON contract (schemas.py), dataset store
+  importers/      file -> ImportResult; one class per format (csv, xes; bpmn later)
+  decomposition/  pipeline.py: dfg.py (step 1), weights.py (2), clustering.py (3), abstraction.py (4)
+  metrics/        graph metrics for before/after comparison
+  llm/            subprocess naming (fallback now, LLM later)
+  tests/          pytest suite (runs on data/samples/repairExample.csv)
+frontend/         React + Vite + TypeScript + Cytoscape.js (ELK layout) UI
+  src/types/graph.ts   TypeScript mirror of backend/app/schemas.py
+  src/graph/visible.ts what is drawn for a given expand/collapse state (unit-tested)
+  src/components/      GraphView (Cytoscape), ParamsPanel, SidePanel
+  scripts/ui-smoke.mjs headless UI check and screenshots
+data/samples/     small sample logs (large logs go in data/, gitignored)
+experiments/      batch scripts for the report
+```
+
+## Requirements
+
+- Python 3.11+
+- Node.js 20+
+- Google Chrome (only for the optional `npm run ui:smoke` check)
+
+## Backend
+
+```bash
+cd backend
+python3.11 -m venv .venv            # or: uv venv --python 3.11 .venv
+source .venv/bin/activate
+pip install -r requirements.txt     # or: uv pip install -r requirements.txt
+uvicorn app.main:app --reload       # http://localhost:8000, docs at /docs
+pytest                              # run the tests
+```
+
+Try it without the UI:
+
+```bash
+ID=$(curl -s -F "file=@../data/samples/repairExample.csv" localhost:8000/upload | python -c "import sys,json;print(json.load(sys.stdin)['dataset_id'])")
+curl -s -X POST localhost:8000/decompose -H 'content-type: application/json' -d "{\"dataset_id\":\"$ID\",\"mode\":\"flat\"}"
+curl -s localhost:8000/metrics/$ID
+```
+
+## Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev                         # http://localhost:5173
+```
+
+The UI calls `http://localhost:8000` by default. To use a different backend,
+copy `.env.example` to `.env` and set `VITE_API_URL`.
+
+```bash
+npm test                            # unit tests (vitest)
+npm run build                       # typecheck + production build
+npm run ui:smoke                    # needs backend + dev server running; writes screenshots/
+```
+
+### Using the UI
+
+1. **Event log:** choose a `.csv` or `.xes` file. It is uploaded and decomposed with the default parameters.
+2. **Parameters:** edge weights, max activities per view (N), max depth, start resolution, algorithm, and the activity and edge filters. Press **Apply** to recompute.
+3. **Views** (tabs above the graph):
+   - **Before: flat DFG**: the plain directly-follows graph.
+   - **After: expand / collapse**: starts at the top level. Double-click a subprocess, or use the button in the side panel, to open or close it. **Expand one level**, **Expand all** and **Collapse all** act on the whole graph. Gold edges are aggregated: their frequency is the sum of the leaf edges they stand for.
+   - **After: level by level**: one level at a time, showing each subprocess's own DFG built by log projection, with its own start and end. Double-click a subprocess to drill in; the breadcrumb goes back up.
+4. **Side panel:** details of the selected node (for a subprocess: inner size, children, and Expand / Open inner process buttons), the before/after metric table, and the log summary.
+
+## API
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/health` | Status and supported file extensions |
+| POST | `/upload` | multipart `file` (`.csv`, `.xes`, `.xes.gz`); optional form fields `case_column`, `activity_column`, `timestamp_column`, `lifecycle` (default `complete`; empty = keep all). Returns `dataset_id`, detected columns and log summary |
+| GET | `/datasets` | Uploaded datasets |
+| POST | `/decompose` | JSON `DecomposeParams` → `ProcessGraph` |
+| GET | `/metrics/{dataset_id}` | Flat vs. last decomposed metrics |
+
+### CSV column detection
+
+Column names are matched case-insensitively:
+
+- **Case:** `case:concept:name`, `Case ID`, `case_id`, `case`
+- **Activity:** `concept:name`, `Activity`, `activity_name`, `event`, `task`
+- **Timestamp:** `time:timestamp`, `Complete Timestamp`, `End Timestamp`, `timestamp`, …, `Start Timestamp`
+
+If a column is not detected, pass it explicitly. Events are sorted by case
+and timestamp. The sort is stable, so events with the same timestamp keep
+their order from the file.
+
+## JSON contract (`ProcessGraph`)
+
+```jsonc
+{
+  "dataset_id": "0b1cf9b3b4d5",
+  "view": "flat",                       // "flat" | "decomposed"
+  "nodes": [{ "id": "act::Register", "label": "Register", "type": "activity",
+              "parent": null, "frequency": 1104, "depth": 0, "meta": {} }],
+  "edges": [{ "id": "act::Register->act::Analyze Defect", "source": "act::Register",
+              "target": "act::Analyze Defect", "frequency": 1104, "kind": "flow", "weight": null }],
+  "hierarchy": { "roots": ["sp::1", "sp::2"], "children": { "sp::1": ["act::Register", "..."] } },
+  "views": {                            // one small DFG per hierarchy level
+    "root":  { "id": "root", "label": "Top level", "node_ids": ["__start__", "sp::1", "sp::2", "__end__"],
+               "edges": [{ "source": "sp::2", "target": "sp::1", "frequency": 1104, "kind": "aggregated", ... }],
+               "metrics": { "num_nodes": 2, "num_edges": 1, "density": 0.25 } },
+    "sp::1": { ... }                    // inner DFG of a subprocess (log projection)
+  },
+  "metrics": { "num_nodes": 10, "num_edges": 25, "density": 0.2778, ... },
+  "log_summary": { "num_cases": 1104, "num_events": 7733, "num_activities": 8, "num_variants": 62 },
+  "params": { ... },
+  "warnings": []
+}
+```
+
+- Node types: `activity | subprocess | start | end | gateway`.
+- Start and end nodes have the ids `__start__` and `__end__`.
+- `Node.parent` is the source of truth for the hierarchy; `hierarchy` is a derived index.
+- Edge kinds: `flow` is a real directly-follows edge between leaf nodes (`edges`); `aggregated` is an edge inside a view (`views[...].edges`), between that view's direct children.
+- `metrics.num_nodes`, `num_edges` and `density` describe the leaf DFG, so they are the same before and after. The decomposition shows up in `top_level_*`, `max_*_per_view`, `modularity` and `crossing_edges`.
+
+## Decomposition parameters (`POST /decompose`)
+
+| Field | Default | Meaning |
+|---|---|---|
+| `mode` | `decomposed` | `flat` = plain DFG (the "before" view) |
+| `weights` | `{directly_follows: .8, co_occurrence: .2, name_similarity: 0}` | Coefficients of the combined activity similarity |
+| `max_cluster_size` | 7 | A view is split while it has more activities than this |
+| `max_depth` | 3 | Maximum nesting of subprocesses |
+| `algorithm` | `leiden` | or `louvain` |
+| `resolution` | 1.0 | Starting resolution; adjusted automatically to get 2..N clusters |
+| `activity_threshold`, `edge_threshold` | 0 | Drop activities or edges below this fraction of the most frequent one |
+| `random_seed` | 42 | Makes clustering reproducible |
+
+### Adding a new input format
+
+1. Subclass `importers.base.Importer`.
+2. Fill `ImportResult.log` (event logs) or `ImportResult.graph` (models such as BPMN).
+3. Register it in `importers/__init__.py`.
+
+Nothing else needs to change.
+
+## Known limitations (so far)
+
+- Uploaded datasets are kept in memory and are lost when the server restarts.
+- Only one lifecycle transition is kept (`complete` by default).
+- Activity filtering uses log projection: the events of removed activities are dropped and their neighbours are linked directly.
+- The inner view of a subprocess uses log projection (FlexHMiner), which keeps one projected trace per case. Its start count is therefore the number of cases that enter the subprocess, which can be lower than the number of transitions into it on the parent level. Projection can also create edges between activities that are not directly connected in the full log (an activity from another subprocess sat between them).
+- Co-occurrence (Jaccard over cases) is close to 1 for activities that appear in almost every case, so a high co-occurrence weight can merge phases that a DF-only clustering separates. On repairExample, modularity is 0.01 with 0.5/0.5 weights and 0.21 with DF only.
+- Name similarity is lexical (shared words), not embeddings yet.
+- In the expand/collapse view, edge frequencies between subprocesses are sums of leaf DFG edges. The level-by-level view uses log projection, so a subprocess's inner view can show different numbers (see above).
+- On large graphs, the title of an expanded subprocess can be crossed by an edge.
+- If no resolution yields ≤ N clusters, a view can still have more than N children. Each such case is reported in `warnings`.

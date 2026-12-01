@@ -1,0 +1,169 @@
+"""Tests of method steps 2-4 and 6 on repairExample."""
+
+from __future__ import annotations
+
+from collections import Counter
+
+import pytest
+
+from app.schemas import END_NODE_ID, ROOT_VIEW_ID, START_NODE_ID, DecomposeParams, EdgeWeights
+from decomposition import run_pipeline
+from decomposition.abstraction import view_dfg
+from decomposition.clustering import ClusteringConfig, build_activity_tree
+from decomposition.dfg import activity_node_id, discover_dfg
+from decomposition.weights import (
+    build_similarity_graph,
+    cooccurrence_similarity,
+    directly_follows_similarity,
+    name_similarity,
+    pair,
+)
+from importers import load_file
+from tests.conftest import REPAIR_CSV
+
+DF_ONLY = EdgeWeights(directly_follows=1, co_occurrence=0)
+
+
+@pytest.fixture(scope="module")
+def data():
+    return load_file(REPAIR_CSV, REPAIR_CSV.name)
+
+
+@pytest.fixture(scope="module")
+def log(data):
+    return data.log
+
+
+# ---- step 2: weights ------------------------------------------------------- #
+def test_directly_follows_similarity_is_symmetric_and_normalised(log) -> None:
+    dfg, _, _ = discover_dfg(log)
+    sim = directly_follows_similarity(dfg)
+    assert max(sim.values()) == 1.0
+    assert sim[pair("Register", "Analyze Defect")] == 1.0  # 1104 = strongest pair
+    # Test Repair <-> Archive Repair: 785 one way, 0 back
+    assert sim[pair("Test Repair", "Archive Repair")] == pytest.approx(785 / 1104)
+
+
+def test_cooccurrence_is_jaccard(log) -> None:
+    sim = cooccurrence_similarity(log)
+    assert sim[pair("Register", "Analyze Defect")] == 1.0  # both in every case
+    assert all(0 < v <= 1 for v in sim.values())
+
+
+def test_name_similarity_tokens() -> None:
+    sim = name_similarity(["Repair (Simple)", "Repair (Complex)", "Register"])
+    assert sim == {pair("Repair (Simple)", "Repair (Complex)"): pytest.approx(1 / 3)}
+
+
+def test_combined_weights_equal_single_component(log) -> None:
+    dfg, _, _ = discover_dfg(log)
+    sg = build_similarity_graph(log, dfg, DF_ONLY)
+    assert sg.weights == directly_follows_similarity(dfg)
+    assert len(sg.activities) == 8
+
+
+# ---- step 3: clustering ---------------------------------------------------- #
+def _tree(log, **cfg):
+    dfg, _, _ = discover_dfg(log)
+    sg = build_similarity_graph(log, dfg, cfg.pop("weights", EdgeWeights()))
+    warnings: list[str] = []
+    return build_activity_tree(sg, ClusteringConfig(**cfg), warnings), warnings
+
+
+@pytest.mark.parametrize("algorithm", ["leiden", "louvain"])
+@pytest.mark.parametrize("max_size", [2, 3, 5, 7])
+def test_tree_is_a_partition_of_activities(log, algorithm, max_size) -> None:
+    tree, _ = _tree(log, max_cluster_size=max_size, algorithm=algorithm)
+    acts = tree.activities()
+    assert sorted(acts) == sorted(log["concept:name"].unique())
+    assert len(acts) == len(set(acts))
+
+
+def test_tree_respects_size_limit_or_warns(log) -> None:
+    tree, warnings = _tree(log, max_cluster_size=3, max_depth=5)
+    for t in tree.subtrees():
+        if len(t.children) > 3:
+            assert any(t.id in w for w in warnings)
+    # leaf groups never exceed N when depth allows splitting
+    for t in tree.subtrees():
+        leaf_acts = [c for c in t.children if isinstance(c, str)]
+        assert len(leaf_acts) <= 3 or any(t.id in w for w in warnings)
+
+
+def test_depth_limit(log) -> None:
+    tree, warnings = _tree(log, max_cluster_size=2, max_depth=1)
+    for child in tree.children:
+        if not isinstance(child, str):
+            assert all(isinstance(c, str) for c in child.children)
+
+
+def test_clustering_is_deterministic(log) -> None:
+    a, _ = _tree(log, seed=7)
+    b, _ = _tree(log, seed=7)
+    assert [t.activities() for t in a.subtrees()] == [t.activities() for t in b.subtrees()]
+
+
+def test_no_split_when_graph_is_small(log) -> None:
+    tree, _ = _tree(log, max_cluster_size=8)
+    assert all(isinstance(c, str) for c in tree.children)
+
+
+# ---- step 4: abstraction / views ------------------------------------------- #
+def test_root_view_of_flat_tree_equals_pm4py_dfg(log) -> None:
+    acts = list(log["concept:name"].unique())
+    edges, starts, ends = view_dfg(log, {a: a for a in acts}, merge_ids=set())
+    dfg, s, e = discover_dfg(log)
+    assert dict(edges) == dfg and dict(starts) == s and dict(ends) == e
+
+
+def test_merge_consecutive_subprocess_events(log) -> None:
+    # Put everything into one subprocess: each case = exactly one visit.
+    acts = list(log["concept:name"].unique())
+    edges, starts, ends = view_dfg(log, {a: "sp" for a in acts}, merge_ids={"sp"})
+    assert not edges
+    assert starts == Counter({"sp": 1104}) and ends == Counter({"sp": 1104})
+
+
+def test_decomposed_graph_structure(data) -> None:
+    g = run_pipeline(data, DecomposeParams(dataset_id="t", weights=DF_ONLY))
+    ids = {n.id for n in g.nodes}
+    subs = {n.id for n in g.nodes if n.type == "subprocess"}
+    assert subs and set(g.views) == subs | {ROOT_VIEW_ID}
+    # parents exist, hierarchy index agrees with Node.parent
+    for n in g.nodes:
+        assert n.parent is None or n.parent in subs
+    for sp, children in g.hierarchy.children.items():
+        assert {n.id for n in g.nodes if n.parent == sp} == set(children)
+    assert set(g.hierarchy.roots) == {n.id for n in g.nodes if n.type == "subprocess" and n.parent is None}
+    # every view references only known nodes, and flow is conserved at the root
+    for v in g.views.values():
+        assert set(v.node_ids) <= ids
+        for e in v.edges:
+            assert e.source in v.node_ids and e.target in v.node_ids
+    root = g.views[ROOT_VIEW_ID]
+    out_start = sum(e.frequency for e in root.edges if e.source == START_NODE_ID)
+    into_end = sum(e.frequency for e in root.edges if e.target == END_NODE_ID)
+    assert out_start == into_end == 1104
+    # flow edges (leaf DFG) are unchanged by decomposition
+    flat = run_pipeline(data, DecomposeParams(dataset_id="t", mode="flat"))
+    assert {e.id: e.frequency for e in g.edges} == {e.id: e.frequency for e in flat.edges}
+
+
+def test_df_only_separates_register_phase(data) -> None:
+    g = run_pipeline(data, DecomposeParams(dataset_id="t", weights=DF_ONLY))
+    parent = {n.id: n.parent for n in g.nodes}
+    assert parent[activity_node_id("Register")] == parent[activity_node_id("Analyze Defect")]
+    assert parent[activity_node_id("Register")] != parent[activity_node_id("Test Repair")]
+
+
+# ---- step 6: metrics ------------------------------------------------------- #
+def test_metrics_before_after(data) -> None:
+    flat = run_pipeline(data, DecomposeParams(dataset_id="t", mode="flat")).metrics
+    dec = run_pipeline(data, DecomposeParams(dataset_id="t", weights=DF_ONLY)).metrics
+    assert (flat.num_nodes, flat.num_edges) == (dec.num_nodes, dec.num_edges)
+    assert flat.top_level_nodes == 8 and flat.modularity is None
+    assert dec.top_level_nodes is not None and dec.top_level_nodes < flat.top_level_nodes
+    assert dec.max_nodes_per_view is not None and dec.max_nodes_per_view <= 7
+    assert dec.modularity is not None and dec.modularity > 0
+    assert dec.crossing_edges is not None and dec.crossing_edges < dec.num_edges
+    assert dec.hierarchy_depth >= 1 and dec.num_subprocesses >= 1

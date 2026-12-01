@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+
+def test_health(client: TestClient) -> None:
+    assert client.get("/health").json()["status"] == "ok"
+
+
+def test_upload_returns_summary(client: TestClient, repair_dataset_id: str) -> None:
+    datasets = client.get("/datasets").json()
+    ds = next(d for d in datasets if d["dataset_id"] == repair_dataset_id)
+    assert ds["source_format"] == "csv"
+    assert ds["summary"]["num_cases"] == 1104
+
+
+def test_upload_rejects_unknown_format(client: TestClient) -> None:
+    resp = client.post("/upload", files={"file": ("x.txt", b"hello", "text/plain")})
+    assert resp.status_code == 400
+
+
+def test_decompose_returns_flat_dfg(client: TestClient, repair_dataset_id: str) -> None:
+    resp = client.post("/decompose", json={"dataset_id": repair_dataset_id, "mode": "flat"})
+    assert resp.status_code == 200, resp.text
+    g = resp.json()
+    assert g["view"] == "flat"
+    assert len(g["nodes"]) == 10 and len(g["edges"]) == 25
+    assert {n["type"] for n in g["nodes"]} == {"start", "end", "activity"}
+    assert g["metrics"]["num_edges"] == 25
+    assert g["warnings"] == []
+
+
+def test_decompose_returns_hierarchy(client: TestClient, repair_dataset_id: str) -> None:
+    resp = client.post("/decompose", json={"dataset_id": repair_dataset_id, "edge_threshold": 0.1})
+    assert resp.status_code == 200, resp.text
+    g = resp.json()
+    assert g["view"] == "decomposed"
+    assert any(n["type"] == "subprocess" for n in g["nodes"])
+    assert "root" in g["views"]
+    assert all(e["frequency"] >= 110.4 for e in g["edges"])
+
+
+def test_decompose_validation(client: TestClient, repair_dataset_id: str) -> None:
+    assert client.post("/decompose", json={"dataset_id": "missing"}).status_code == 404
+    bad = client.post("/decompose", json={"dataset_id": repair_dataset_id, "max_cluster_size": 1})
+    assert bad.status_code == 422
+
+
+def test_metrics_endpoint(client: TestClient, repair_dataset_id: str) -> None:
+    client.post("/decompose", json={"dataset_id": repair_dataset_id})
+    m = client.get(f"/metrics/{repair_dataset_id}").json()
+    assert m["flat"]["num_activities"] == 8
+    assert m["flat"]["top_level_nodes"] == 8
+    assert m["decomposed"]["top_level_nodes"] < m["flat"]["top_level_nodes"]
+
+
+def test_all_zero_weights_rejected(client: TestClient, repair_dataset_id: str) -> None:
+    zero = {"directly_follows": 0, "co_occurrence": 0, "name_similarity": 0}
+    resp = client.post("/decompose", json={"dataset_id": repair_dataset_id, "weights": zero})
+    assert resp.status_code == 422

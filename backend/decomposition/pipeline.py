@@ -1,0 +1,87 @@
+"""Entry point: imported dataset + parameters -> ``ProcessGraph``.
+
+    log --(1) filter + DFG--> flat DFG
+        --(2) similarity graph--> weighted activity graph
+        --(3) recursive Leiden/Louvain--> activity tree
+        --(4) abstraction + log projection--> nodes with parents + per-view DFGs
+        --(6) metrics
+(5, LLM naming, is added later; fallback names are used for now.)
+"""
+
+from __future__ import annotations
+
+from app.schemas import DecomposeParams, ProcessGraph
+from decomposition.abstraction import build_views, tree_to_nodes
+from decomposition.clustering import ClusteringConfig, TreeNode, build_activity_tree
+from decomposition.dfg import activity_node_id, build_flat_dfg, discover_dfg
+from decomposition.weights import build_similarity_graph
+from importers.base import ACTIVITY_COL, CASE_COL, ImportResult, summarize_log
+from metrics import compute_graph_metrics
+
+
+def run_pipeline(data: ImportResult, params: DecomposeParams) -> ProcessGraph:
+    """Run the decomposition pipeline for one dataset."""
+    if data.log is None:
+        # Model-only import (e.g. BPMN): the importer already produced the graph.
+        if data.graph is None:
+            raise ValueError("Dataset has neither a log nor a graph.")
+        return data.graph
+
+    warnings: list[str] = []
+    flat_nodes, flow_edges, log = build_flat_dfg(
+        data.log,
+        activity_threshold=params.activity_threshold,
+        edge_threshold=params.edge_threshold,
+    )
+    activities = sorted(log[ACTIVITY_COL].unique())
+    counts = {str(a): int(c) for a, c in log[ACTIVITY_COL].value_counts().items()}
+    num_cases = int(log[CASE_COL].nunique())
+
+    if params.mode == "flat":
+        tree = TreeNode(id="root", children=list(activities))
+    else:
+        # Clustering uses the DF relation *after* edge filtering, so noise
+        # removed by the user does not influence the clusters.
+        dfg, _, _ = discover_dfg(log)
+        kept = {(e.source, e.target) for e in flow_edges}
+        dfg = {(a, b): f for (a, b), f in dfg.items() if (activity_node_id(a), activity_node_id(b)) in kept}
+        sim = build_similarity_graph(log, dfg, params.weights)
+        cfg = ClusteringConfig(
+            max_cluster_size=params.max_cluster_size,
+            max_depth=params.max_depth,
+            algorithm=params.algorithm,
+            resolution=params.resolution,
+            seed=params.random_seed,
+        )
+        tree = build_activity_tree(sim, cfg, warnings)
+        if all(isinstance(c, str) for c in tree.children):
+            warnings.append(
+                f"No subprocesses created: {len(activities)} activities already fit in one view "
+                f"(max_cluster_size={params.max_cluster_size})."
+            )
+        if params.llm_naming:
+            warnings.append("LLM naming is not implemented yet; using fallback names.")
+
+    if params.mode == "flat":
+        nodes = flat_nodes
+        hierarchy = None
+    else:
+        nodes, hierarchy = tree_to_nodes(tree, counts, num_cases)
+
+    labels = {n.id: n.label for n in nodes}
+    views = build_views(tree, log, labels, edge_threshold=params.edge_threshold)
+
+    graph = ProcessGraph(
+        dataset_id=params.dataset_id,
+        view=params.mode,
+        nodes=nodes,
+        edges=flow_edges,
+        views=views,
+        metrics=compute_graph_metrics(nodes, flow_edges, views),
+        log_summary=summarize_log(log),
+        params=params,
+        warnings=warnings,
+    )
+    if hierarchy is not None:
+        graph.hierarchy = hierarchy
+    return graph

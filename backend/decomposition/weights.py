@@ -49,17 +49,25 @@ class SimilarityGraph:
     activities: list[str]
     weights: Similarity
     components: dict[str, Similarity] = field(default_factory=dict)  # kept for inspection / report
+    # raw symmetric directly-follows counts (no self-loops); used to score splits
+    df_freq: dict[Pair, int] = field(default_factory=dict)
 
     def weight(self, a: str, b: str) -> float:
         return self.weights.get(pair(a, b), 0.0)
 
 
-def directly_follows_similarity(dfg: dict[tuple[str, str], int]) -> Similarity:
-    """Symmetrised directly-follows frequency, normalised by the maximum pair."""
+def symmetric_df(dfg: dict[tuple[str, str], int]) -> dict[Pair, int]:
+    """df(a,b) + df(b,a) per unordered pair, without self-loops."""
     sym: dict[Pair, int] = defaultdict(int)
     for (a, b), freq in dfg.items():
         if a != b:  # self-loops say nothing about which *other* activity belongs together
             sym[pair(a, b)] += freq
+    return dict(sym)
+
+
+def directly_follows_similarity(dfg: dict[tuple[str, str], int]) -> Similarity:
+    """Symmetrised directly-follows frequency, normalised by the maximum pair."""
+    sym = symmetric_df(dfg)
     top = max(sym.values(), default=0)
     return {p: f / top for p, f in sym.items()} if top else {}
 
@@ -131,4 +139,5 @@ def build_similarity_graph(
         activities=activities,
         weights={p: v for p, v in combined.items() if v > 0},
         components={name: sim for name, (_, sim) in components.items()},
+        df_freq=symmetric_df(dfg),
     )

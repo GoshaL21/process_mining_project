@@ -150,6 +150,21 @@ class EdgeWeights(BaseModel):
         return self
 
 
+class SelectionWeights(BaseModel):
+    """Score used to pick one split among the valid ones (2..N clusters) found on
+    the resolution grid (ADDED by us, see docs/SOURCES.md):
+
+    score = modularity * Q_w - crossing * X_w + more_clusters * [k >= 3]
+
+    Q_w: weighted modularity of the split on the directly-follows frequencies,
+    X_w: share of DF frequency between different clusters, k: number of clusters.
+    """
+
+    modularity: float = Field(1.0, ge=0)
+    crossing: float = Field(0.5, ge=0)
+    more_clusters: float = Field(0.05, ge=0)
+
+
 class DecomposeParams(BaseModel):
     """Parameters of POST /decompose."""
 
@@ -168,8 +183,9 @@ class DecomposeParams(BaseModel):
     )
     algorithm: Literal["leiden", "louvain"] = "leiden"
     resolution: float = Field(
-        1.0, gt=0, description="Starting resolution; adapted automatically to get 2..max_cluster_size clusters."
+        1.0, gt=0, description="Added to the fixed grid of 13 log-spaced resolutions (1/16 .. 16) searched for the best split."
     )
+    selection: SelectionWeights = Field(default_factory=SelectionWeights)
     llm_naming: bool = False
     random_seed: int = 42
 

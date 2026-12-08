@@ -105,6 +105,12 @@ export interface EdgeWeights {
   name_similarity: number;
 }
 
+export interface SelectionWeights {
+  modularity: number;
+  crossing: number;
+  more_clusters: number;
+}
+
 export interface DecomposeParams {
   dataset_id: string;
   mode: ViewKind;
@@ -114,8 +120,10 @@ export interface DecomposeParams {
   activity_threshold: number;
   edge_threshold: number;
   algorithm: "leiden" | "louvain";
-  /** Starting resolution; adapted automatically. */
+  /** Extra point on the fixed resolution grid searched for the best split. */
   resolution: number;
+  /** Weights of the split score (backend default if omitted). */
+  selection?: SelectionWeights;
   llm_naming: boolean;
   random_seed: number;
 }

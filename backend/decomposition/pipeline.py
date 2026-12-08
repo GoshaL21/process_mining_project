@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from app.llm import NamingService
 from app.schemas import DecomposeParams, ProcessGraph
 from decomposition.abstraction import build_views, tree_to_nodes
-from decomposition.clustering import ClusteringConfig, TreeNode, build_activity_tree
+from decomposition.clustering import ClusteringConfig, ScoreWeights, TreeNode, build_activity_tree
 from decomposition.dfg import activity_node_id, build_flat_dfg, discover_dfg
 from decomposition.naming_step import name_subprocesses
 from decomposition.weights import build_similarity_graph
@@ -82,6 +82,7 @@ def run_pipeline(
                 algorithm=params.algorithm,
                 resolution=params.resolution,
                 seed=params.random_seed,
+                score=ScoreWeights(**params.selection.model_dump()),
             )
             tree = build_activity_tree(sim, cfg, warnings)
             if all(isinstance(c, str) for c in tree.children):

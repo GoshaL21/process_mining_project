@@ -31,7 +31,7 @@ export default function ParamsPanel({ params, onChange, onApply, disabled, llm }
         <legend>Clustering</legend>
         <Range label="Max activities per view" value={params.max_cluster_size} min={2} max={20} step={1} format={String} onChange={(v) => set("max_cluster_size", v)} />
         <Range label="Max depth" value={params.max_depth} min={1} max={6} step={1} format={String} onChange={(v) => set("max_depth", v)} />
-        <Range label="Start resolution" value={params.resolution} min={0.1} max={5} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => set("resolution", v)} />
+        <Range label="Extra resolution" value={params.resolution} min={0.1} max={5} step={0.1} format={(v) => v.toFixed(1)} onChange={(v) => set("resolution", v)} />
         <label>
           Algorithm
           <select value={params.algorithm} onChange={(e) => set("algorithm", e.target.value as Params["algorithm"])}>

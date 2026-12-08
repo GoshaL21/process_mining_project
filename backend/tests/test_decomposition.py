@@ -179,10 +179,84 @@ def test_resolution_search_bisects_instead_of_oscillating(monkeypatch) -> None:
     acts = [f"a{i}" for i in range(14)]
 
     def fake_detect(activities, sim, algorithm, resolution, seed):
-        k = 1 if resolution < 1.0 else (3 if resolution < 1.05 else 7)
+        # the 2..N band [1.01, 1.05) lies between grid points, so the grid finds
+        # nothing valid and the bisection fallback must find the band
+        k = 1 if resolution < 1.01 else (3 if resolution < 1.05 else 7)
         return [activities[i::k] for i in range(k)]
 
     monkeypatch.setattr(clustering, "detect_communities", fake_detect)
     cfg = ClusteringConfig(max_cluster_size=5, resolution=0.5)
     parts = clustering.split_cluster(acts, SimilarityGraph(activities=acts, weights={}), cfg)
     assert len(parts) == 3
+
+
+# --------------------------------------------------------------------------- #
+# Resolution selection: grid + combined score (fix 3)
+# --------------------------------------------------------------------------- #
+def _two_triangles():
+    from decomposition.weights import SimilarityGraph, pair
+
+    acts = ["a", "b", "c", "x", "y", "z"]
+    df = {pair("a", "b"): 10, pair("b", "c"): 10, pair("a", "c"): 10,
+          pair("x", "y"): 10, pair("y", "z"): 10, pair("x", "z"): 10, pair("c", "x"): 2}
+    return acts, SimilarityGraph(activities=acts, weights={p: v / 10 for p, v in df.items()}, df_freq=df)
+
+
+def test_split_score_formula() -> None:
+    from decomposition.clustering import ScoreWeights, split_score
+
+    acts, sim = _two_triangles()
+    s = split_score([["a", "b", "c"], ["x", "y", "z"]], sim, ScoreWeights(modularity=1.0, crossing=0.5, more_clusters=0.05))
+    total = 62.0
+    q = 2 * (30 / total - (62 / (2 * total)) ** 2)  # each side: 30 inside, degree 60 + 2
+    assert s.modularity == pytest.approx(q)
+    assert s.crossing_share == pytest.approx(2 / total)
+    assert s.score == pytest.approx(q - 0.5 * 2 / total)  # k = 2: no bonus
+    three = split_score([["a", "b", "c"], ["x", "y"], ["z"]], sim, ScoreWeights())
+    assert three.k == 3 and three.score < s.score  # cutting a triangle costs more than the bonus
+
+
+def test_selection_picks_best_scoring_valid_split(monkeypatch) -> None:
+    import decomposition.clustering as clustering
+
+    acts, sim = _two_triangles()
+    good = [["a", "b", "c"], ["x", "y", "z"]]
+    bad = [["a", "x"], ["b", "y"], ["c", "z"]]
+    calls: list[float] = []
+
+    def fake_detect(activities, s, algorithm, resolution, seed):
+        calls.append(resolution)
+        if resolution < 0.2:
+            return [list(activities)]  # k = 1: invalid
+        if resolution < 1.5:
+            return bad  # valid, but a poor split; found first
+        if resolution < 5:
+            return good
+        return [[a] for a in activities]  # k = 6 > N: invalid
+
+    monkeypatch.setattr(clustering, "detect_communities", fake_detect)
+    for start in (0.3, 1.0, 3.0):
+        calls.clear()
+        parts = clustering.split_cluster(acts, sim, ClusteringConfig(max_cluster_size=5, resolution=start))
+        assert parts == good
+        assert len(calls) >= clustering.GRID_SIZE  # the whole grid was evaluated
+
+
+def test_resolution_grid_is_fixed_and_includes_start() -> None:
+    from decomposition.clustering import GRID_SIZE, resolution_grid
+
+    base = resolution_grid(1.0)
+    assert len(base) == GRID_SIZE and base[0] == pytest.approx(1 / 16) and base[-1] == pytest.approx(16)
+    with_start = resolution_grid(0.5)
+    assert len(with_start) == GRID_SIZE + 1 and 0.5 in with_start
+    assert set(base) <= set(with_start)
+
+
+def test_selection_is_deterministic_and_start_independent(log) -> None:
+    def parts(resolution: float):
+        tree, _ = _tree(log, max_cluster_size=5, resolution=resolution)
+        return [sorted(c.activities()) if not isinstance(c, str) else c for c in tree.children]
+
+    assert parts(1.0) == parts(1.0)
+    assert parts(0.5) == parts(1.0) == parts(2.0)
+

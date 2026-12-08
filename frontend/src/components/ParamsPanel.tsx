@@ -61,8 +61,8 @@ export default function ParamsPanel({ params, onChange, onApply, disabled, llm }
       </fieldset>
       <fieldset>
         <legend>Filtering</legend>
-        <Range label="Activity filter" value={params.activity_threshold} max={0.5} format={pct} onChange={(v) => set("activity_threshold", v)} />
-        <Range label="Edge filter" value={params.edge_threshold} max={0.5} format={pct} onChange={(v) => set("edge_threshold", v)} />
+        <Range label="Activity filter" value={params.activity_threshold} max={0.5} step={0.001} format={pct} onChange={(v) => set("activity_threshold", v)} />
+        <Range label="Edge filter" value={params.edge_threshold} max={0.5} step={0.001} format={pct} onChange={(v) => set("edge_threshold", v)} />
       </fieldset>
       <button disabled={disabled || weightSum === 0} onClick={onApply}>
         Apply
@@ -71,7 +71,7 @@ export default function ParamsPanel({ params, onChange, onApply, disabled, llm }
   );
 }
 
-const pct = (v: number) => `${Math.round(v * 100)}%`;
+const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
 function Range({
   label, value, onChange, min = 0, max = 1, step = 0.05, format = (v: number) => v.toFixed(2),

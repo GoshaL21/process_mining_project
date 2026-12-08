@@ -59,7 +59,11 @@ await page.goto(url);
 if (useLlm) await page.check('[data-testid="llm-toggle"]');
 for (const [label, value] of Object.entries(filters)) {
   // range sliders: fill() sets the value and fires the input event React listens to
-  if (value > 0) await page.locator(`label:has-text("${label}") input[type=range]`).fill(String(value));
+  if (value <= 0) continue;
+  const slider = page.locator(`label:has-text("${label}") input[type=range]`);
+  await slider.fill(String(value));
+  // a slider snaps to its step: make sure the value really is the one requested
+  check(Math.abs(Number(await slider.inputValue()) - value) < 1e-9, `${label} set to ${value}`);
 }
 await page.setInputFiles('[data-testid="file-input"]', log);
 await page.waitForSelector("table.compare", { timeout });

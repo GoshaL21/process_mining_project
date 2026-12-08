@@ -9,11 +9,27 @@ SAMPLES = Path(__file__).resolve().parents[2] / "data" / "samples"
 REPAIR_CSV = SAMPLES / "repairExample.csv"
 
 
-@pytest.fixture(scope="session")
-def client() -> TestClient:
-    from app.main import app
+@pytest.fixture(autouse=True)
+def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests must never call a real LLM API: any HTTP request fails the test."""
+    import httpx
 
-    return TestClient(app)
+    def blocked(*_args: object, **_kwargs: object) -> None:
+        raise AssertionError("Real HTTP request attempted in a test")
+
+    # Block the real network transport. FastAPI's TestClient uses its own
+    # in-process transport, so API tests keep working.
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", blocked)
+
+
+@pytest.fixture(scope="session")
+def client(tmp_path_factory: pytest.TempPathFactory) -> TestClient:
+    import app.main as main
+    from app.llm import NameCache, NamingService
+
+    # No API key in tests, whatever backend/.env says; cache in a temp dir.
+    main.naming_service = NamingService(None, NameCache(tmp_path_factory.mktemp("llm-cache")), model="test-model")
+    return TestClient(main.app)
 
 
 @pytest.fixture(scope="session")

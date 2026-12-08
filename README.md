@@ -7,7 +7,8 @@ Process Mining course project, MSc AI & Data Analysis, AGH Kraków.
 
 > **Status (step 3):** end-to-end. Upload a CSV or XES log, tune the
 > parameters, and explore the decomposition in the web UI (expand/collapse,
-> level-by-level drill-down, before/after metrics). LLM naming comes next. [docs/SOURCES.md](docs/SOURCES.md) lists what we
+> level-by-level drill-down, before/after metrics), with optional LLM naming
+> of subprocesses. [docs/SOURCES.md](docs/SOURCES.md) lists what we
 > borrowed from the literature and what we added.
 
 ## Repository layout
@@ -18,7 +19,7 @@ backend/
   importers/      file -> ImportResult; one class per format (csv, xes; bpmn later)
   decomposition/  pipeline.py: dfg.py (step 1), weights.py (2), clustering.py (3), abstraction.py (4)
   metrics/        graph metrics for before/after comparison
-  llm/            subprocess naming (fallback now, LLM later)
+  app/llm/        optional LLM naming: provider interface, OpenRouter client, cache, prompts/
   tests/          pytest suite (runs on data/samples/repairExample.csv)
 frontend/         React + Vite + TypeScript + Cytoscape.js (ELK layout) UI
   src/types/graph.ts   TypeScript mirror of backend/app/schemas.py
@@ -69,6 +70,7 @@ copy `.env.example` to `.env` and set `VITE_API_URL`.
 npm test                            # unit tests (vitest)
 npm run build                       # typecheck + production build
 npm run ui:smoke                    # needs backend + dev server running; writes screenshots/
+npm run ui:smoke -- ../data/samples/running-example.xes screenshots --llm   # with "LLM names" on
 ```
 
 ### Using the UI
@@ -154,6 +156,40 @@ their order from the file.
 
 Nothing else needs to change.
 
+## LLM naming (optional)
+
+Subprocesses get a deterministic name by default (most frequent activity, e.g.
+"Test Repair +5"). With **LLM names** switched on in the UI (or
+`"llm_naming": true` in `/decompose`), an LLM proposes a 2–4 word name and a
+one-sentence description for each subprocess.
+
+```bash
+cp backend/.env.example backend/.env   # then set OPENROUTER_API_KEY (and LLM_MODEL)
+```
+
+- **Naming only.** The LLM receives the clusters *after* clustering and only
+  renames them; nodes, edges, hierarchy and metrics are identical with and without it.
+- **Input per cluster:** activities (most frequent first), its 5 most frequent
+  inner transitions, the parent and sibling subprocesses (provisional names).
+- **Output:** strict JSON `{"clusters": [{"id", "name", "short_description"}]}`
+  (temperature 0). Names must have 2–4 words and ≤ 60 characters; anything
+  else is rejected for that cluster.
+- **Few requests:** all clusters go into one request (`LLM_BATCH_SIZE`, default 25 per request).
+- **Cache:** `backend/.cache/llm_names.json`, keyed by the cluster's activity set
+  + model + prompt version. A second run makes no requests and works offline.
+  Delete the file to re-ask the LLM. The cache is gitignored.
+- **Never fails:** without a key, on a timeout, an HTTP error or an invalid
+  reply, the affected subprocesses keep their fallback names and a note
+  appears under *Notes*.
+- **In the UI:** LLM names carry a ✦ marker; the side panel shows the
+  description, the name without the LLM and the full activity list.
+- **Prompt:** versioned in [backend/app/llm/prompts/naming_v1.txt](backend/app/llm/prompts/naming_v1.txt).
+  To change it, add `naming_v2.txt` and bump `PROMPT_VERSION` in `app/llm/naming.py`
+  (this also invalidates the cache).
+
+`GET /health` reports whether a key is configured and which model is used.
+The tests use a fake provider and block real network access, so `pytest` never calls an API.
+
 ## Known limitations (so far)
 
 - Uploaded datasets are kept in memory and are lost when the server restarts.
@@ -162,6 +198,7 @@ Nothing else needs to change.
 - The inner view of a subprocess uses log projection (FlexHMiner), which keeps one projected trace per case. Its start count is therefore the number of cases that enter the subprocess, which can be lower than the number of transitions into it on the parent level. Projection can also create edges between activities that are not directly connected in the full log (an activity from another subprocess sat between them).
 - Co-occurrence (Jaccard over cases) is close to 1 for activities that appear in almost every case, so a high co-occurrence weight can merge phases that a DF-only clustering separates. On repairExample, modularity is 0.01 with 0.5/0.5 weights and 0.21 with DF only.
 - Name similarity is lexical (shared words), not embeddings yet.
+- LLM names depend on the model and are cached per activity set: changing the parameters so that a cluster gains or loses one activity triggers a new request for that cluster. The parent/sibling context is not part of the cache key, so a cached name can be reused in a different context.
 - In the expand/collapse view, edge frequencies between subprocesses are sums of leaf DFG edges. The level-by-level view uses log projection, so a subprocess's inner view can show different numbers (see above).
 - On large graphs, the title of an expanded subprocess can be crossed by an edge.
 - If no resolution yields ≤ N clusters, a view can still have more than N children. Each such case is reported in `warnings`.

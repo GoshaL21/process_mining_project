@@ -5,22 +5,30 @@
         --(3) recursive Leiden/Louvain--> activity tree
         --(4) abstraction + log projection--> nodes with parents + per-view DFGs
         --(6) metrics
-(5, LLM naming, is added later; fallback names are used for now.)
+        --(5) optional LLM naming of subprocesses (labels only)
 """
 
 from __future__ import annotations
 
+from app.llm import NamingService
 from app.schemas import DecomposeParams, ProcessGraph
 from decomposition.abstraction import build_views, tree_to_nodes
 from decomposition.clustering import ClusteringConfig, TreeNode, build_activity_tree
 from decomposition.dfg import activity_node_id, build_flat_dfg, discover_dfg
+from decomposition.naming_step import name_subprocesses
 from decomposition.weights import build_similarity_graph
 from importers.base import ACTIVITY_COL, CASE_COL, ImportResult, summarize_log
 from metrics import compute_graph_metrics
 
 
-def run_pipeline(data: ImportResult, params: DecomposeParams) -> ProcessGraph:
-    """Run the decomposition pipeline for one dataset."""
+def run_pipeline(
+    data: ImportResult, params: DecomposeParams, namer: NamingService | None = None
+) -> ProcessGraph:
+    """Run the decomposition pipeline for one dataset.
+
+    ``namer`` is used only if ``params.llm_naming`` is set; it renames
+    subprocesses after the decomposition is final.
+    """
     if data.log is None:
         # Model-only import (e.g. BPMN): the importer already produced the graph.
         if data.graph is None:
@@ -59,8 +67,6 @@ def run_pipeline(data: ImportResult, params: DecomposeParams) -> ProcessGraph:
                 f"No subprocesses created: {len(activities)} activities already fit in one view "
                 f"(max_cluster_size={params.max_cluster_size})."
             )
-        if params.llm_naming:
-            warnings.append("LLM naming is not implemented yet; using fallback names.")
 
     if params.mode == "flat":
         nodes = flat_nodes
@@ -70,6 +76,13 @@ def run_pipeline(data: ImportResult, params: DecomposeParams) -> ProcessGraph:
 
     labels = {n.id: n.label for n in nodes}
     views = build_views(tree, log, labels, edge_threshold=params.edge_threshold)
+
+    if params.mode == "decomposed" and params.llm_naming:
+        if namer is None:
+            warnings.append("LLM naming requested but no naming service is configured; fallback names used.")
+        else:
+            context = f"{num_cases} cases, {len(activities)} activities"
+            warnings.extend(name_subprocesses(nodes, views, namer, context))
 
     graph = ProcessGraph(
         dataset_id=params.dataset_id,

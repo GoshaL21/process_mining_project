@@ -31,7 +31,7 @@ from app.schemas import END_NODE_ID, ROOT_VIEW_ID, START_NODE_ID, Edge, Hierarch
 from decomposition.clustering import TreeNode
 from decomposition.dfg import activity_node_id, edge_id
 from importers.base import ACTIVITY_COL, CASE_COL
-from llm.naming import fallback_name
+from app.llm.naming import fallback_name
 
 ViewDfg = tuple[Counter[tuple[str, str]], Counter[str], Counter[str]]
 
@@ -62,7 +62,11 @@ def tree_to_nodes(
                         parent=parent,
                         frequency=sum(activity_counts.get(a, 0) for a in acts),
                         depth=depth,
-                        meta={"num_activities": len(acts), "naming": "fallback"},
+                        meta={
+                            "num_activities": len(acts),
+                            "activities": sorted(acts, key=lambda a: (-activity_counts.get(a, 0), a)),
+                            "naming": "fallback",
+                        },
                     )
                 )
                 hierarchy.children[c.id] = [child_id(x) for x in c.children]

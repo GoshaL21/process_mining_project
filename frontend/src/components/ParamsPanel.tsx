@@ -1,5 +1,5 @@
 /** Sliders and selects for the decomposition parameters (POST /decompose). */
-import type { DecomposeParams, EdgeWeights } from "../types/graph";
+import type { DecomposeParams, EdgeWeights, HealthResponse } from "../types/graph";
 
 export type Params = Omit<DecomposeParams, "dataset_id">;
 
@@ -8,9 +8,11 @@ interface Props {
   onChange: (p: Params) => void;
   onApply: () => void;
   disabled: boolean;
+  /** LLM status from GET /health; null while unknown. */
+  llm: HealthResponse["llm"] | null;
 }
 
-export default function ParamsPanel({ params, onChange, onApply, disabled }: Props) {
+export default function ParamsPanel({ params, onChange, onApply, disabled, llm }: Props) {
   const set = <K extends keyof Params>(key: K, value: Params[K]) => onChange({ ...params, [key]: value });
   const setW = (key: keyof EdgeWeights, value: number) => set("weights", { ...params.weights, [key]: value });
   const weightSum = params.weights.directly_follows + params.weights.co_occurrence + params.weights.name_similarity;
@@ -37,6 +39,25 @@ export default function ParamsPanel({ params, onChange, onApply, disabled }: Pro
             <option value="louvain">Louvain</option>
           </select>
         </label>
+      </fieldset>
+      <fieldset>
+        <legend>Naming</legend>
+        <label className="checkbox">
+          <input
+            type="checkbox"
+            data-testid="llm-toggle"
+            checked={params.llm_naming}
+            onChange={(e) => set("llm_naming", e.target.checked)}
+          />
+          LLM names <span className="llm-badge">✦ LLM</span>
+        </label>
+        <p className="hint">
+          {llm === null
+            ? "Checking LLM status…"
+            : llm.configured
+              ? `Model: ${llm.model}. Names only; the clustering is unchanged.`
+              : "No API key on the server: cached names are used where available, otherwise fallback names."}
+        </p>
       </fieldset>
       <fieldset>
         <legend>Filtering</legend>

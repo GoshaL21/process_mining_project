@@ -4,7 +4,17 @@ from fastapi.testclient import TestClient
 
 
 def test_health(client: TestClient) -> None:
-    assert client.get("/health").json()["status"] == "ok"
+    body = client.get("/health").json()
+    assert body["status"] == "ok"
+    assert body["llm"] == {"configured": False, "model": "test-model"}
+
+
+def test_llm_naming_without_key_never_fails(client: TestClient, repair_dataset_id: str) -> None:
+    resp = client.post("/decompose", json={"dataset_id": repair_dataset_id, "llm_naming": True})
+    assert resp.status_code == 200, resp.text
+    g = resp.json()
+    assert any("no API key" in w for w in g["warnings"])
+    assert all(n["meta"]["naming"] == "fallback" for n in g["nodes"] if n["type"] == "subprocess")
 
 
 def test_upload_returns_summary(client: TestClient, repair_dataset_id: str) -> None:

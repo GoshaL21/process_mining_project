@@ -1,5 +1,5 @@
 /** Thin typed wrapper around the backend REST API. */
-import type { DecomposeParams, MetricsResponse, ProcessGraph, UploadResponse } from "../types/graph";
+import type { DecomposeParams, HealthResponse, MetricsResponse, ProcessGraph, UploadResponse } from "../types/graph";
 
 const API_URL: string = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -35,4 +35,8 @@ export async function decompose(params: DecomposeParams): Promise<ProcessGraph> 
 
 export async function getMetrics(datasetId: string): Promise<MetricsResponse> {
   return handle(await fetch(`${API_URL}/metrics/${encodeURIComponent(datasetId)}`));
+}
+
+export async function getHealth(): Promise<HealthResponse> {
+  return handle(await fetch(`${API_URL}/health`));
 }

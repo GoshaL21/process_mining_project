@@ -23,6 +23,25 @@ export interface GraphNode {
   meta: Record<string, unknown>;
 }
 
+/** Keys the backend puts into `meta` of subprocess nodes. */
+export interface SubprocessMeta {
+  num_activities?: number;
+  /** All activities below the subprocess, most frequent first. */
+  activities?: string[];
+  naming?: "llm" | "fallback";
+  /** Name that would be used without the LLM. */
+  fallback_name?: string;
+  llm_model?: string;
+  llm_cached?: boolean;
+  short_description?: string;
+}
+
+export interface HealthResponse {
+  status: string;
+  supported_extensions: string[];
+  llm: { configured: boolean; model: string };
+}
+
 export interface GraphEdge {
   id: string;
   source: string;

@@ -13,6 +13,7 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.llm import NamingService, build_naming_service
 from app.schemas import (
     DatasetInfo,
     DecomposeParams,
@@ -26,6 +27,9 @@ from importers import ImportOptions, LogImportError, get_importer, supported_ext
 
 app = FastAPI(title="Process Model Decomposition API", version="0.1.0")
 
+# Built once from backend/.env; tests replace it with a fake provider.
+naming_service: NamingService = build_naming_service()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","),
@@ -36,7 +40,11 @@ app.add_middleware(
 
 @app.get("/health")
 def health() -> dict[str, object]:
-    return {"status": "ok", "supported_extensions": supported_extensions()}
+    return {
+        "status": "ok",
+        "supported_extensions": supported_extensions(),
+        "llm": {"configured": naming_service.available, "model": naming_service.model},
+    }
 
 
 @app.post("/upload", response_model=UploadResponse)
@@ -99,7 +107,7 @@ def _get_dataset(dataset_id: str):
 def decompose(params: DecomposeParams) -> ProcessGraph:
     """Build the process graph for a dataset. Currently returns the flat DFG."""
     ds = _get_dataset(params.dataset_id)
-    graph = run_pipeline(ds.data, params)
+    graph = run_pipeline(ds.data, params, namer=naming_service)
     ds.last_graph = graph
     return graph
 

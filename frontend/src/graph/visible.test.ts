@@ -90,6 +90,19 @@ describe("hierarchyGraph", () => {
   });
 });
 
+describe("LLM names", () => {
+  it("marks subprocesses named by the LLM, never activities", () => {
+    const g2: ProcessGraph = {
+      ...G,
+      nodes: G.nodes.map((n) => (n.id === "sp::1" ? { ...n, meta: { naming: "llm" } } : n.id === "A" ? { ...n, meta: { naming: "llm" } } : n)),
+    };
+    const vis = hierarchyGraph(g2, new Set(["sp::1"]));
+    expect(vis.nodes.find((n) => n.id === "sp::1")?.llmNamed).toBe(true);
+    expect(vis.nodes.find((n) => n.id === "A")?.llmNamed).toBe(false);
+    expect(vis.nodes.find((n) => n.id === "sp::1.1")?.llmNamed).toBe(false);
+  });
+});
+
 describe("helpers", () => {
   it("flatGraph drops subprocess nodes", () => {
     expect(flatGraph(G).nodes.map((n) => n.id)).toEqual(["__start__", "A", "B", "C", "__end__"]);

@@ -23,3 +23,6 @@ experiments/results/
 
 .DS_Store
 screenshots/
+
+# LLM name cache (local, makes the demo repeatable)
+.cache/

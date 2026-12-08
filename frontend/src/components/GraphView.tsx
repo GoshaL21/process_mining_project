@@ -13,6 +13,9 @@ import type { VisibleGraph } from "../graph/visible";
 
 cytoscape.use(elk);
 
+/** Marker appended to names that came from the LLM. */
+export const LLM_MARK = "✦";
+
 interface Props {
   data: VisibleGraph;
   selectedId: string | null;
@@ -24,10 +27,11 @@ function toElements(data: VisibleGraph): ElementDefinition[] {
   const maxFreq = Math.max(1, ...data.edges.map((e) => e.frequency));
   const hasChildren = new Set(data.nodes.map((n) => n.parent).filter(Boolean));
   const nodes: ElementDefinition[] = data.nodes.map((n) => {
+    const name = n.llmNamed ? `${n.label} ${LLM_MARK}` : n.label;
     let display = n.label;
     if (n.type === "activity") display = `${n.label}\n${n.frequency}`;
-    if (n.type === "subprocess" && n.collapsed) display = `▸ ${n.label}\n${n.numActivities ?? "?"} activities`;
-    if (n.type === "subprocess" && !n.collapsed) display = `▾ ${n.label}`;
+    if (n.type === "subprocess" && n.collapsed) display = `▸ ${name}\n${n.numActivities ?? "?"} activities`;
+    if (n.type === "subprocess" && !n.collapsed) display = `▾ ${name}`;
     const classes = n.type === "subprocess" ? (n.collapsed || !hasChildren.has(n.id) ? "collapsed" : "expanded") : "";
     const titleShift = classes === "expanded" ? titleWidth(display) + 12 : 0;
     return { data: { id: n.id, display, type: n.type, titleShift, ...(n.parent ? { parent: n.parent } : {}) }, classes };

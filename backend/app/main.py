@@ -23,12 +23,14 @@ from app.schemas import (
 )
 from app.store import store
 from decomposition import run_pipeline
-from importers import ImportOptions, LogImportError, get_importer, supported_extensions
+from importers import ImportOptions, LogCache, LogImportError, default_cache, get_importer, load_with_cache, supported_extensions
 
 app = FastAPI(title="Process Model Decomposition API", version="0.1.0")
 
 # Built once from backend/.env; tests replace it with a fake provider.
 naming_service: NamingService = build_naming_service()
+# Parsed-log cache (Parquet): re-uploading the same file skips the slow XES parsing.
+log_cache: LogCache | None = default_cache()
 
 app.add_middleware(
     CORSMiddleware,
@@ -74,7 +76,7 @@ def upload(
         shutil.copyfileobj(file.file, tmp)
         tmp_path = Path(tmp.name)
     try:
-        data = importer.load(tmp_path, options)
+        data, _hit = load_with_cache(importer, tmp_path, options, log_cache)
     except LogImportError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:

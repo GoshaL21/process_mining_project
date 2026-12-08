@@ -6,6 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from importers.base import LogImportError, ImportOptions, Importer, ImportResult
+from importers.cache import LogCache, default_cache, load_with_cache
 from importers.csv_importer import CsvImporter
 from importers.xes_importer import XesImporter
 
@@ -23,9 +24,17 @@ def get_importer(filename: str) -> Importer:
     raise LogImportError(f"Unsupported file type '{filename}'. Supported: {supported_extensions()}")
 
 
-def load_file(path: Path, filename: str, options: ImportOptions | None = None) -> ImportResult:
-    """Pick the importer by ``filename`` and load ``path``."""
-    return get_importer(filename).load(path, options or ImportOptions())
+_DEFAULT = object()
 
 
-__all__ = ["IMPORTERS", "LogImportError", "ImportOptions", "ImportResult", "Importer", "get_importer", "load_file"]
+def load_file(
+    path: Path, filename: str, options: ImportOptions | None = None, cache: LogCache | None | object = _DEFAULT
+) -> ImportResult:
+    """Pick the importer by ``filename`` and load ``path`` through the parsed-log
+    cache (``cache=None`` disables it; default: ``default_cache()``)."""
+    log_cache = default_cache() if cache is _DEFAULT else cache
+    result, _hit = load_with_cache(get_importer(filename), path, options or ImportOptions(), log_cache)  # type: ignore[arg-type]
+    return result
+
+
+__all__ = ["IMPORTERS", "LogCache", "default_cache", "load_with_cache", "LogImportError", "ImportOptions", "ImportResult", "Importer", "get_importer", "load_file"]

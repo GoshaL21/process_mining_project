@@ -22,13 +22,21 @@ def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", blocked)
 
 
+@pytest.fixture(autouse=True)
+def _log_cache_in_tmp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Never read or write the real parsed-log cache (backend/.cache/logs) in tests."""
+    monkeypatch.setenv("LOG_CACHE_DIR", str(tmp_path / "log-cache"))
+
+
 @pytest.fixture(scope="session")
 def client(tmp_path_factory: pytest.TempPathFactory) -> TestClient:
     import app.main as main
     from app.llm import NameCache, NamingService
+    from importers import LogCache
 
     # No API key in tests, whatever backend/.env says; cache in a temp dir.
     main.naming_service = NamingService(None, NameCache(tmp_path_factory.mktemp("llm-cache")), model="test-model")
+    main.log_cache = LogCache(tmp_path_factory.mktemp("log-cache"))
     return TestClient(main.app)
 
 

@@ -56,6 +56,9 @@ class Importer(ABC):
 
     format_name: str = "unknown"
     extensions: tuple[str, ...] = ()
+    # Bump when the parsed output changes (e.g. new normalisation rules):
+    # it is part of the parsed-log cache key (importers/cache.py).
+    version: str = "1"
 
     def can_handle(self, filename: str) -> bool:
         name = filename.lower()

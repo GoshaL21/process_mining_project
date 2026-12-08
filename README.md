@@ -154,6 +154,7 @@ their order from the file.
 1. Subclass `importers.base.Importer`.
 2. Fill `ImportResult.log` (event logs) or `ImportResult.graph` (models such as BPMN).
 3. Register it in `importers/__init__.py`.
+4. Bump the importer's `version` whenever its output changes, so cached logs are re-parsed.
 
 Nothing else needs to change.
 
@@ -204,4 +205,4 @@ The tests use a fake provider and block real network access, so `pytest` never c
 - On large graphs, the title of an expanded subprocess can be crossed by an edge.
 - If no resolution yields ≤ N clusters, a view can still have more than N children. Each such case is reported in `warnings`.
 - The resolution search stops at the first resolution that gives 2..N clusters, so the start resolution can change the result (on Sepsis, 3 or 6 top-level nodes). See experiments/RESULTS.md.
-- Large logs: pm4py's XES parsing dominates (BPI 2017 takes 37 s, BPI 2019 takes 58 s and about 4.7 GB RAM). In the UI, the flat view of BPI 2019 (42 nodes, 498 edges) blocks the browser for about 35 s while ELK lays it out.
+- Large logs: the first import of a large XES is slow (BPI 2017 takes 37 s, BPI 2019 takes 58 s and about 4.7 GB RAM); later imports come from the Parquet cache. In the UI, the flat view of BPI 2019 (42 nodes, 498 edges) blocks the browser for about 35 s while ELK lays it out.

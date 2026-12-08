@@ -30,7 +30,9 @@ from app.llm.provider import LLMProvider
 
 PROMPT_VERSION = "naming_v1"
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
-MIN_NAME_WORDS, MAX_NAME_WORDS = 2, 4
+# The prompt asks for 2-4 words; validation accepts 1-5 so that a slightly
+# shorter/longer but sensible name is not thrown away.
+MIN_NAME_WORDS, MAX_NAME_WORDS = 1, 5
 MAX_NAME_CHARS = 60
 MAX_DESCRIPTION_CHARS = 240
 
@@ -109,7 +111,7 @@ _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
 
 def clean_name(raw: object) -> str | None:
-    """Normalise a proposed name; None if it breaks the rules (2-4 words, short, one line)."""
+    """Normalise a proposed name; None if it breaks the rules (1-5 words, <= 60 chars, one line)."""
     if not isinstance(raw, str):
         return None
     name = " ".join(raw.replace("\n", " ").split()).strip(" \"'.")

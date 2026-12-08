@@ -1,0 +1,2215 @@
+{
+ "dataset_id": "sepsis",
+ "view": "decomposed",
+ "nodes": [
+  {
+   "id": "__start__",
+   "label": "Start",
+   "type": "start",
+   "parent": null,
+   "frequency": 1050,
+   "depth": 0,
+   "meta": {}
+  },
+  {
+   "id": "sp::1",
+   "label": "Admission NC +9",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 3951,
+   "depth": 0,
+   "meta": {
+    "num_activities": 10,
+    "activities": [
+     "Admission NC",
+     "IV Antibiotics",
+     "IV Liquid",
+     "Release A",
+     "Return ER",
+     "Admission IC",
+     "Release B",
+     "Release C",
+     "Release D",
+     "Release E"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "sp::1.1",
+   "label": "Admission IC +3",
+   "type": "subprocess",
+   "parent": "sp::1",
+   "frequency": 203,
+   "depth": 1,
+   "meta": {
+    "num_activities": 4,
+    "activities": [
+     "Admission IC",
+     "Release B",
+     "Release D",
+     "Release E"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Admission IC",
+   "label": "Admission IC",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 117,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::Release B",
+   "label": "Release B",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 56,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::Release D",
+   "label": "Release D",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 24,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::Release E",
+   "label": "Release E",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 6,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "sp::1.2",
+   "label": "Admission NC +3",
+   "type": "subprocess",
+   "parent": "sp::1",
+   "frequency": 2783,
+   "depth": 1,
+   "meta": {
+    "num_activities": 4,
+    "activities": [
+     "Admission NC",
+     "IV Antibiotics",
+     "IV Liquid",
+     "Release C"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Admission NC",
+   "label": "Admission NC",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 1182,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::IV Antibiotics",
+   "label": "IV Antibiotics",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 823,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::IV Liquid",
+   "label": "IV Liquid",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 753,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::Release C",
+   "label": "Release C",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 25,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "sp::1.3",
+   "label": "Release A +1",
+   "type": "subprocess",
+   "parent": "sp::1",
+   "frequency": 965,
+   "depth": 1,
+   "meta": {
+    "num_activities": 2,
+    "activities": [
+     "Release A",
+     "Return ER"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Release A",
+   "label": "Release A",
+   "type": "activity",
+   "parent": "sp::1.3",
+   "frequency": 671,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::Return ER",
+   "label": "Return ER",
+   "type": "activity",
+   "parent": "sp::1.3",
+   "frequency": 294,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "sp::2",
+   "label": "Leucocytes +2",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 8111,
+   "depth": 0,
+   "meta": {
+    "num_activities": 3,
+    "activities": [
+     "Leucocytes",
+     "CRP",
+     "LacticAcid"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::CRP",
+   "label": "CRP",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 3262,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::LacticAcid",
+   "label": "LacticAcid",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 1466,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Leucocytes",
+   "label": "Leucocytes",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 3383,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::3",
+   "label": "ER Triage +2",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 3152,
+   "depth": 0,
+   "meta": {
+    "num_activities": 3,
+    "activities": [
+     "ER Triage",
+     "ER Registration",
+     "ER Sepsis Triage"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::ER Registration",
+   "label": "ER Registration",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 1050,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::ER Sepsis Triage",
+   "label": "ER Sepsis Triage",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 1049,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::ER Triage",
+   "label": "ER Triage",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 1053,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "__end__",
+   "label": "End",
+   "type": "end",
+   "parent": null,
+   "frequency": 1050,
+   "depth": 0,
+   "meta": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "act::Leucocytes->act::CRP",
+   "source": "act::Leucocytes",
+   "target": "act::CRP",
+   "frequency": 1778,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Leucocytes",
+   "source": "act::CRP",
+   "target": "act::Leucocytes",
+   "frequency": 1445,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::ER Registration",
+   "source": "__start__",
+   "target": "act::ER Registration",
+   "frequency": 995,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::ER Triage",
+   "source": "act::ER Registration",
+   "target": "act::ER Triage",
+   "frequency": 971,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::ER Sepsis Triage",
+   "source": "act::ER Triage",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 905,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::LacticAcid",
+   "source": "act::CRP",
+   "target": "act::LacticAcid",
+   "frequency": 629,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::Leucocytes",
+   "source": "act::LacticAcid",
+   "target": "act::Leucocytes",
+   "frequency": 565,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::IV Antibiotics",
+   "source": "act::IV Liquid",
+   "target": "act::IV Antibiotics",
+   "frequency": 501,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::Admission NC",
+   "source": "act::IV Antibiotics",
+   "target": "act::Admission NC",
+   "frequency": 489,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Leucocytes",
+   "source": "act::Leucocytes",
+   "target": "act::Leucocytes",
+   "frequency": 458,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::LacticAcid",
+   "source": "act::Leucocytes",
+   "target": "act::LacticAcid",
+   "frequency": 435,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Leucocytes",
+   "source": "act::Admission NC",
+   "target": "act::Leucocytes",
+   "frequency": 408,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::CRP",
+   "source": "act::LacticAcid",
+   "target": "act::CRP",
+   "frequency": 404,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release A->__end__",
+   "source": "act::Release A",
+   "target": "__end__",
+   "frequency": 393,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::CRP",
+   "source": "act::Admission NC",
+   "target": "act::CRP",
+   "frequency": 369,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Release A",
+   "source": "act::CRP",
+   "target": "act::Release A",
+   "frequency": 322,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::CRP",
+   "source": "act::CRP",
+   "target": "act::CRP",
+   "frequency": 317,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Return ER->__end__",
+   "source": "act::Return ER",
+   "target": "__end__",
+   "frequency": 291,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::IV Liquid",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::IV Liquid",
+   "frequency": 285,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release A->act::Return ER",
+   "source": "act::Release A",
+   "target": "act::Return ER",
+   "frequency": 276,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::Leucocytes",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::Leucocytes",
+   "frequency": 269,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Release A",
+   "source": "act::Leucocytes",
+   "target": "act::Release A",
+   "frequency": 225,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::CRP",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::CRP",
+   "frequency": 192,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Admission NC",
+   "source": "act::CRP",
+   "target": "act::Admission NC",
+   "frequency": 187,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Admission NC",
+   "source": "act::Admission NC",
+   "target": "act::Admission NC",
+   "frequency": 175,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Admission NC",
+   "source": "act::Leucocytes",
+   "target": "act::Admission NC",
+   "frequency": 153,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::LacticAcid",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::LacticAcid",
+   "frequency": 148,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::IV Liquid",
+   "source": "act::LacticAcid",
+   "target": "act::IV Liquid",
+   "frequency": 124,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Release A",
+   "source": "act::Admission NC",
+   "target": "act::Release A",
+   "frequency": 117,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::IV Liquid",
+   "source": "act::CRP",
+   "target": "act::IV Liquid",
+   "frequency": 111,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::Admission NC",
+   "source": "act::LacticAcid",
+   "target": "act::Admission NC",
+   "frequency": 102,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::IV Liquid",
+   "source": "act::Leucocytes",
+   "target": "act::IV Liquid",
+   "frequency": 102,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::IV Antibiotics",
+   "source": "act::LacticAcid",
+   "target": "act::IV Antibiotics",
+   "frequency": 89,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->__end__",
+   "source": "act::IV Antibiotics",
+   "target": "__end__",
+   "frequency": 87,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::LacticAcid",
+   "source": "act::LacticAcid",
+   "target": "act::LacticAcid",
+   "frequency": 83,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::IV Antibiotics",
+   "source": "act::CRP",
+   "target": "act::IV Antibiotics",
+   "frequency": 81,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::IV Antibiotics",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::IV Antibiotics",
+   "frequency": 76,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::IV Antibiotics",
+   "source": "act::Leucocytes",
+   "target": "act::IV Antibiotics",
+   "frequency": 73,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::IV Liquid",
+   "source": "act::IV Antibiotics",
+   "target": "act::IV Liquid",
+   "frequency": 62,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::Leucocytes",
+   "source": "act::IV Liquid",
+   "target": "act::Leucocytes",
+   "frequency": 55,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release B->__end__",
+   "source": "act::Release B",
+   "target": "__end__",
+   "frequency": 55,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::Leucocytes",
+   "source": "act::IV Antibiotics",
+   "target": "act::Leucocytes",
+   "frequency": 53,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::Leucocytes",
+   "source": "act::ER Triage",
+   "target": "act::Leucocytes",
+   "frequency": 52,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::Admission NC",
+   "source": "act::IV Liquid",
+   "target": "act::Admission NC",
+   "frequency": 52,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->__end__",
+   "source": "act::ER Sepsis Triage",
+   "target": "__end__",
+   "frequency": 49,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::CRP",
+   "source": "act::ER Triage",
+   "target": "act::CRP",
+   "frequency": 48,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::CRP",
+   "source": "act::IV Antibiotics",
+   "target": "act::CRP",
+   "frequency": 48,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::Admission IC",
+   "source": "act::IV Antibiotics",
+   "target": "act::Admission IC",
+   "frequency": 46,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::CRP",
+   "source": "act::IV Liquid",
+   "target": "act::CRP",
+   "frequency": 46,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->__end__",
+   "source": "act::Leucocytes",
+   "target": "__end__",
+   "frequency": 44,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::ER Sepsis Triage",
+   "source": "act::LacticAcid",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 42,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission IC->act::LacticAcid",
+   "source": "act::Admission IC",
+   "target": "act::LacticAcid",
+   "frequency": 41,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->__end__",
+   "source": "act::CRP",
+   "target": "__end__",
+   "frequency": 41,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission IC->act::Leucocytes",
+   "source": "act::Admission IC",
+   "target": "act::Leucocytes",
+   "frequency": 38,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::LacticAcid",
+   "source": "act::IV Liquid",
+   "target": "act::LacticAcid",
+   "frequency": 36,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::ER Sepsis Triage",
+   "source": "act::Leucocytes",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 36,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::ER Sepsis Triage",
+   "source": "act::CRP",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 35,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission IC->act::CRP",
+   "source": "act::Admission IC",
+   "target": "act::CRP",
+   "frequency": 32,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::LacticAcid",
+   "source": "act::ER Triage",
+   "target": "act::LacticAcid",
+   "frequency": 29,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::LacticAcid",
+   "source": "act::IV Antibiotics",
+   "target": "act::LacticAcid",
+   "frequency": 28,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::LacticAcid",
+   "source": "act::Admission NC",
+   "target": "act::LacticAcid",
+   "frequency": 27,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->__end__",
+   "source": "act::LacticAcid",
+   "target": "__end__",
+   "frequency": 24,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::ER Triage",
+   "source": "act::IV Liquid",
+   "target": "act::ER Triage",
+   "frequency": 23,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::IV Liquid",
+   "source": "act::Admission NC",
+   "target": "act::IV Liquid",
+   "frequency": 22,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::IV Liquid",
+   "source": "act::ER Registration",
+   "target": "act::IV Liquid",
+   "frequency": 22,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::Leucocytes",
+   "source": "act::ER Registration",
+   "target": "act::Leucocytes",
+   "frequency": 21,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Admission IC",
+   "source": "act::Admission NC",
+   "target": "act::Admission IC",
+   "frequency": 20,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Release B",
+   "source": "act::CRP",
+   "target": "act::Release B",
+   "frequency": 19,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::Admission NC",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::Admission NC",
+   "frequency": 19,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release C->__end__",
+   "source": "act::Release C",
+   "target": "__end__",
+   "frequency": 19,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Admission IC",
+   "source": "act::Leucocytes",
+   "target": "act::Admission IC",
+   "frequency": 18,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::Leucocytes",
+   "source": "__start__",
+   "target": "act::Leucocytes",
+   "frequency": 18,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Release B",
+   "source": "act::Admission NC",
+   "target": "act::Release B",
+   "frequency": 17,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Admission IC",
+   "source": "act::CRP",
+   "target": "act::Admission IC",
+   "frequency": 17,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::ER Triage",
+   "source": "act::CRP",
+   "target": "act::ER Triage",
+   "frequency": 16,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::ER Registration",
+   "source": "act::IV Liquid",
+   "target": "act::ER Registration",
+   "frequency": 15,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::ER Registration",
+   "source": "act::CRP",
+   "target": "act::ER Registration",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::CRP",
+   "source": "act::ER Registration",
+   "target": "act::CRP",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::ER Triage",
+   "source": "act::LacticAcid",
+   "target": "act::ER Triage",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::ER Registration",
+   "source": "act::Leucocytes",
+   "target": "act::ER Registration",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Release B",
+   "source": "act::Leucocytes",
+   "target": "act::Release B",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::IV Liquid",
+   "source": "__start__",
+   "target": "act::IV Liquid",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->__end__",
+   "source": "act::Admission NC",
+   "target": "__end__",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release D->__end__",
+   "source": "act::Release D",
+   "target": "__end__",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Release C",
+   "source": "act::CRP",
+   "target": "act::Release C",
+   "frequency": 13,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Release D",
+   "source": "act::CRP",
+   "target": "act::Release D",
+   "frequency": 12,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->__end__",
+   "source": "act::IV Liquid",
+   "target": "__end__",
+   "frequency": 12,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::ER Sepsis Triage",
+   "source": "act::ER Registration",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::IV Liquid",
+   "source": "act::ER Triage",
+   "target": "act::IV Liquid",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::ER Triage",
+   "source": "act::Leucocytes",
+   "target": "act::ER Triage",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Release D",
+   "source": "act::Leucocytes",
+   "target": "act::Release D",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::LacticAcid",
+   "source": "act::ER Registration",
+   "target": "act::LacticAcid",
+   "frequency": 10,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::Admission IC",
+   "source": "act::LacticAcid",
+   "target": "act::Admission IC",
+   "frequency": 10,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release D->act::Return ER",
+   "source": "act::Release D",
+   "target": "act::Return ER",
+   "frequency": 10,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::CRP",
+   "source": "__start__",
+   "target": "act::CRP",
+   "frequency": 10,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Release C",
+   "source": "act::Leucocytes",
+   "target": "act::Release C",
+   "frequency": 8,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::ER Sepsis Triage",
+   "source": "act::IV Liquid",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::ER Sepsis Triage",
+   "source": "__start__",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::ER Triage",
+   "source": "act::IV Antibiotics",
+   "target": "act::ER Triage",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release C->act::Return ER",
+   "source": "act::Release C",
+   "target": "act::Return ER",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::ER Triage",
+   "source": "__start__",
+   "target": "act::ER Triage",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::ER Sepsis Triage",
+   "source": "act::Admission NC",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::ER Registration",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::ER Registration",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::ER Triage",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::ER Triage",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::ER Registration",
+   "source": "act::ER Triage",
+   "target": "act::ER Registration",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release E->__end__",
+   "source": "act::Release E",
+   "target": "__end__",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission IC->act::Admission NC",
+   "source": "act::Admission IC",
+   "target": "act::Admission NC",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Release C",
+   "source": "act::Admission NC",
+   "target": "act::Release C",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::Release B",
+   "source": "act::LacticAcid",
+   "target": "act::Release B",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::CRP->act::Release E",
+   "source": "act::CRP",
+   "target": "act::Release E",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::Admission IC",
+   "source": "act::IV Liquid",
+   "target": "act::Admission IC",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::Release A",
+   "source": "act::LacticAcid",
+   "target": "act::Release A",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Return ER->act::CRP",
+   "source": "act::Return ER",
+   "target": "act::CRP",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::IV Antibiotics",
+   "source": "act::Admission NC",
+   "target": "act::IV Antibiotics",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::Release A",
+   "source": "act::IV Antibiotics",
+   "target": "act::Release A",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::Release A",
+   "source": "act::IV Liquid",
+   "target": "act::Release A",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Release E",
+   "source": "act::Leucocytes",
+   "target": "act::Release E",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->__end__",
+   "source": "act::ER Triage",
+   "target": "__end__",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission IC->act::Admission IC",
+   "source": "act::Admission IC",
+   "target": "act::Admission IC",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission IC->act::ER Sepsis Triage",
+   "source": "act::Admission IC",
+   "target": "act::ER Sepsis Triage",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::ER Triage",
+   "source": "act::Admission NC",
+   "target": "act::ER Triage",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Admission NC->act::Release D",
+   "source": "act::Admission NC",
+   "target": "act::Release D",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Registration->act::Admission IC",
+   "source": "act::ER Registration",
+   "target": "act::Admission IC",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Sepsis Triage->act::Admission IC",
+   "source": "act::ER Sepsis Triage",
+   "target": "act::Admission IC",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::ER Triage->act::IV Antibiotics",
+   "source": "act::ER Triage",
+   "target": "act::IV Antibiotics",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::ER Registration",
+   "source": "act::IV Antibiotics",
+   "target": "act::ER Registration",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Antibiotics->act::Release B",
+   "source": "act::IV Antibiotics",
+   "target": "act::Release B",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::IV Liquid->act::Release B",
+   "source": "act::IV Liquid",
+   "target": "act::Release B",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::ER Registration",
+   "source": "act::LacticAcid",
+   "target": "act::ER Registration",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::LacticAcid->act::Release E",
+   "source": "act::LacticAcid",
+   "target": "act::Release E",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Leucocytes->act::Return ER",
+   "source": "act::Leucocytes",
+   "target": "act::Return ER",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release A->act::CRP",
+   "source": "act::Release A",
+   "target": "act::CRP",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release A->act::Leucocytes",
+   "source": "act::Release A",
+   "target": "act::Leucocytes",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release B->act::Admission NC",
+   "source": "act::Release B",
+   "target": "act::Admission NC",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Release E->act::Return ER",
+   "source": "act::Release E",
+   "target": "act::Return ER",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  }
+ ],
+ "hierarchy": {
+  "roots": [
+   "sp::1",
+   "sp::2",
+   "sp::3"
+  ],
+  "children": {
+   "sp::1": [
+    "sp::1.1",
+    "sp::1.2",
+    "sp::1.3"
+   ],
+   "sp::1.1": [
+    "act::Admission IC",
+    "act::Release B",
+    "act::Release D",
+    "act::Release E"
+   ],
+   "sp::1.2": [
+    "act::Admission NC",
+    "act::IV Antibiotics",
+    "act::IV Liquid",
+    "act::Release C"
+   ],
+   "sp::1.3": [
+    "act::Release A",
+    "act::Return ER"
+   ],
+   "sp::2": [
+    "act::CRP",
+    "act::LacticAcid",
+    "act::Leucocytes"
+   ],
+   "sp::3": [
+    "act::ER Registration",
+    "act::ER Sepsis Triage",
+    "act::ER Triage"
+   ]
+  }
+ },
+ "views": {
+  "root": {
+   "id": "root",
+   "label": "Top level",
+   "node_ids": [
+    "__start__",
+    "sp::1",
+    "sp::2",
+    "sp::3",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "root::sp::2->sp::1",
+     "source": "sp::2",
+     "target": "sp::1",
+     "frequency": 1705,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::2",
+     "source": "sp::1",
+     "target": "sp::2",
+     "frequency": 1186,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::__start__->sp::3",
+     "source": "__start__",
+     "target": "sp::3",
+     "frequency": 1008,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->__end__",
+     "source": "sp::1",
+     "target": "__end__",
+     "frequency": 890,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::2",
+     "source": "sp::3",
+     "target": "sp::2",
+     "frequency": 783,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::1",
+     "source": "sp::3",
+     "target": "sp::1",
+     "frequency": 416,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::3",
+     "source": "sp::2",
+     "target": "sp::3",
+     "frequency": 183,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->__end__",
+     "source": "sp::2",
+     "target": "__end__",
+     "frequency": 109,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::3",
+     "source": "sp::1",
+     "target": "sp::3",
+     "frequency": 59,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->__end__",
+     "source": "sp::3",
+     "target": "__end__",
+     "frequency": 51,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::__start__->sp::2",
+     "source": "__start__",
+     "target": "sp::2",
+     "frequency": 28,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::__start__->sp::1",
+     "source": "__start__",
+     "target": "sp::1",
+     "frequency": 14,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 6,
+    "density": 0.6667
+   }
+  },
+  "sp::1": {
+   "id": "sp::1",
+   "label": "Admission NC +9",
+   "node_ids": [
+    "__start__",
+    "sp::1.1",
+    "sp::1.2",
+    "sp::1.3",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1::__start__->sp::1.2",
+     "source": "__start__",
+     "target": "sp::1.2",
+     "frequency": 919,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.3->__end__",
+     "source": "sp::1.3",
+     "target": "__end__",
+     "frequency": 688,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->sp::1.3",
+     "source": "sp::1.2",
+     "target": "sp::1.3",
+     "frequency": 676,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->sp::1.1",
+     "source": "sp::1.2",
+     "target": "sp::1.1",
+     "frequency": 179,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->__end__",
+     "source": "sp::1.2",
+     "target": "__end__",
+     "frequency": 162,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->sp::1.2",
+     "source": "sp::1.1",
+     "target": "sp::1.2",
+     "frequency": 98,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->__end__",
+     "source": "sp::1.1",
+     "target": "__end__",
+     "frequency": 77,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->sp::1.3",
+     "source": "sp::1.1",
+     "target": "sp::1.3",
+     "frequency": 12,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->sp::1.1",
+     "source": "__start__",
+     "target": "sp::1.1",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 4,
+    "density": 0.4444
+   }
+  },
+  "sp::1.1": {
+   "id": "sp::1.1",
+   "label": "Admission IC +3",
+   "node_ids": [
+    "__start__",
+    "act::Admission IC",
+    "act::Release B",
+    "act::Release D",
+    "act::Release E",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1.1::__start__->act::Admission IC",
+     "source": "__start__",
+     "target": "act::Admission IC",
+     "frequency": 110,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Admission IC->__end__",
+     "source": "act::Admission IC",
+     "target": "__end__",
+     "frequency": 90,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Release B->__end__",
+     "source": "act::Release B",
+     "target": "__end__",
+     "frequency": 56,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::__start__->act::Release B",
+     "source": "__start__",
+     "target": "act::Release B",
+     "frequency": 43,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Release D->__end__",
+     "source": "act::Release D",
+     "target": "__end__",
+     "frequency": 24,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::__start__->act::Release D",
+     "source": "__start__",
+     "target": "act::Release D",
+     "frequency": 19,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Admission IC->act::Release B",
+     "source": "act::Admission IC",
+     "target": "act::Release B",
+     "frequency": 13,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Admission IC->act::Admission IC",
+     "source": "act::Admission IC",
+     "target": "act::Admission IC",
+     "frequency": 7,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Release E->__end__",
+     "source": "act::Release E",
+     "target": "__end__",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Admission IC->act::Release D",
+     "source": "act::Admission IC",
+     "target": "act::Release D",
+     "frequency": 5,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::__start__->act::Release E",
+     "source": "__start__",
+     "target": "act::Release E",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::Admission IC->act::Release E",
+     "source": "act::Admission IC",
+     "target": "act::Release E",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 4,
+    "num_edges": 4,
+    "density": 0.25
+   }
+  },
+  "sp::1.2": {
+   "id": "sp::1.2",
+   "label": "Admission NC +3",
+   "node_ids": [
+    "__start__",
+    "act::Admission NC",
+    "act::IV Antibiotics",
+    "act::IV Liquid",
+    "act::Release C",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1.2::act::Admission NC->__end__",
+     "source": "act::Admission NC",
+     "target": "__end__",
+     "frequency": 749,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Liquid->act::IV Antibiotics",
+     "source": "act::IV Liquid",
+     "target": "act::IV Antibiotics",
+     "frequency": 659,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::__start__->act::IV Liquid",
+     "source": "__start__",
+     "target": "act::IV Liquid",
+     "frequency": 655,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Antibiotics->act::Admission NC",
+     "source": "act::IV Antibiotics",
+     "target": "act::Admission NC",
+     "frequency": 632,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::Admission NC->act::Admission NC",
+     "source": "act::Admission NC",
+     "target": "act::Admission NC",
+     "frequency": 376,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::__start__->act::IV Antibiotics",
+     "source": "__start__",
+     "target": "act::IV Antibiotics",
+     "frequency": 160,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Antibiotics->__end__",
+     "source": "act::IV Antibiotics",
+     "target": "__end__",
+     "frequency": 122,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::__start__->act::Admission NC",
+     "source": "__start__",
+     "target": "act::Admission NC",
+     "frequency": 110,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Antibiotics->act::IV Liquid",
+     "source": "act::IV Antibiotics",
+     "target": "act::IV Liquid",
+     "frequency": 69,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Liquid->act::Admission NC",
+     "source": "act::IV Liquid",
+     "target": "act::Admission NC",
+     "frequency": 64,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::Admission NC->act::IV Liquid",
+     "source": "act::Admission NC",
+     "target": "act::IV Liquid",
+     "frequency": 29,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Liquid->__end__",
+     "source": "act::IV Liquid",
+     "target": "__end__",
+     "frequency": 29,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::Release C->__end__",
+     "source": "act::Release C",
+     "target": "__end__",
+     "frequency": 25,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::Admission NC->act::Release C",
+     "source": "act::Admission NC",
+     "target": "act::Release C",
+     "frequency": 24,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::Admission NC->act::IV Antibiotics",
+     "source": "act::Admission NC",
+     "target": "act::IV Antibiotics",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::IV Liquid->act::Release C",
+     "source": "act::IV Liquid",
+     "target": "act::Release C",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 4,
+    "num_edges": 9,
+    "density": 0.5625
+   }
+  },
+  "sp::1.3": {
+   "id": "sp::1.3",
+   "label": "Release A +1",
+   "node_ids": [
+    "__start__",
+    "act::Release A",
+    "act::Return ER",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1.3::__start__->act::Release A",
+     "source": "__start__",
+     "target": "act::Release A",
+     "frequency": 671,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.3::act::Release A->__end__",
+     "source": "act::Release A",
+     "target": "__end__",
+     "frequency": 394,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.3::act::Return ER->__end__",
+     "source": "act::Return ER",
+     "target": "__end__",
+     "frequency": 294,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.3::act::Release A->act::Return ER",
+     "source": "act::Release A",
+     "target": "act::Return ER",
+     "frequency": 277,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.3::__start__->act::Return ER",
+     "source": "__start__",
+     "target": "act::Return ER",
+     "frequency": 17,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 2,
+    "num_edges": 1,
+    "density": 0.25
+   }
+  },
+  "sp::2": {
+   "id": "sp::2",
+   "label": "Leucocytes +2",
+   "node_ids": [
+    "__start__",
+    "act::CRP",
+    "act::LacticAcid",
+    "act::Leucocytes",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::2::act::Leucocytes->act::CRP",
+     "source": "act::Leucocytes",
+     "target": "act::CRP",
+     "frequency": 1912,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::CRP->act::Leucocytes",
+     "source": "act::CRP",
+     "target": "act::Leucocytes",
+     "frequency": 1612,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::LacticAcid->act::Leucocytes",
+     "source": "act::LacticAcid",
+     "target": "act::Leucocytes",
+     "frequency": 708,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::CRP->act::LacticAcid",
+     "source": "act::CRP",
+     "target": "act::LacticAcid",
+     "frequency": 661,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Leucocytes->act::Leucocytes",
+     "source": "act::Leucocytes",
+     "target": "act::Leucocytes",
+     "frequency": 619,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::LacticAcid->act::CRP",
+     "source": "act::LacticAcid",
+     "target": "act::CRP",
+     "frequency": 537,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::CRP->__end__",
+     "source": "act::CRP",
+     "target": "__end__",
+     "frequency": 512,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::CRP->act::CRP",
+     "source": "act::CRP",
+     "target": "act::CRP",
+     "frequency": 477,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Leucocytes->act::LacticAcid",
+     "source": "act::Leucocytes",
+     "target": "act::LacticAcid",
+     "frequency": 459,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::Leucocytes",
+     "source": "__start__",
+     "target": "act::Leucocytes",
+     "frequency": 444,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Leucocytes->__end__",
+     "source": "act::Leucocytes",
+     "target": "__end__",
+     "frequency": 393,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::CRP",
+     "source": "__start__",
+     "target": "act::CRP",
+     "frequency": 336,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::LacticAcid",
+     "source": "__start__",
+     "target": "act::LacticAcid",
+     "frequency": 233,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::LacticAcid->act::LacticAcid",
+     "source": "act::LacticAcid",
+     "target": "act::LacticAcid",
+     "frequency": 113,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::LacticAcid->__end__",
+     "source": "act::LacticAcid",
+     "target": "__end__",
+     "frequency": 108,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 9,
+    "density": 1.0
+   }
+  },
+  "sp::3": {
+   "id": "sp::3",
+   "label": "ER Triage +2",
+   "node_ids": [
+    "__start__",
+    "act::ER Registration",
+    "act::ER Sepsis Triage",
+    "act::ER Triage",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::3::__start__->act::ER Registration",
+     "source": "__start__",
+     "target": "act::ER Registration",
+     "frequency": 1037,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Registration->act::ER Triage",
+     "source": "act::ER Registration",
+     "target": "act::ER Triage",
+     "frequency": 1034,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Sepsis Triage->__end__",
+     "source": "act::ER Sepsis Triage",
+     "target": "__end__",
+     "frequency": 1029,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Triage->act::ER Sepsis Triage",
+     "source": "act::ER Triage",
+     "target": "act::ER Sepsis Triage",
+     "frequency": 1027,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Triage->__end__",
+     "source": "act::ER Triage",
+     "target": "__end__",
+     "frequency": 20,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Registration->act::ER Sepsis Triage",
+     "source": "act::ER Registration",
+     "target": "act::ER Sepsis Triage",
+     "frequency": 15,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Sepsis Triage->act::ER Triage",
+     "source": "act::ER Sepsis Triage",
+     "target": "act::ER Triage",
+     "frequency": 13,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Sepsis Triage->act::ER Registration",
+     "source": "act::ER Sepsis Triage",
+     "target": "act::ER Registration",
+     "frequency": 7,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::__start__->act::ER Sepsis Triage",
+     "source": "__start__",
+     "target": "act::ER Sepsis Triage",
+     "frequency": 7,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Triage->act::ER Registration",
+     "source": "act::ER Triage",
+     "target": "act::ER Registration",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::__start__->act::ER Triage",
+     "source": "__start__",
+     "target": "act::ER Triage",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::ER Registration->__end__",
+     "source": "act::ER Registration",
+     "target": "__end__",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 6,
+    "density": 0.6667
+   }
+  }
+ },
+ "metrics": {
+  "num_nodes": 18,
+  "num_edges": 135,
+  "num_activities": 16,
+  "density": 0.4412,
+  "num_subprocesses": 6,
+  "hierarchy_depth": 2,
+  "top_level_nodes": 3,
+  "top_level_edges": 6,
+  "max_nodes_per_view": 4,
+  "max_edges_per_view": 9,
+  "modularity": 0.2667,
+  "crossing_edges": 90
+ },
+ "log_summary": {
+  "num_cases": 1050,
+  "num_events": 15214,
+  "num_activities": 16,
+  "num_variants": 846
+ },
+ "params": {
+  "dataset_id": "sepsis",
+  "mode": "decomposed",
+  "weights": {
+   "directly_follows": 0.8,
+   "co_occurrence": 0.2,
+   "name_similarity": 0.0
+  },
+  "max_cluster_size": 7,
+  "max_depth": 3,
+  "activity_threshold": 0.0,
+  "edge_threshold": 0.0,
+  "algorithm": "leiden",
+  "resolution": 1.0,
+  "llm_naming": false,
+  "random_seed": 42
+ },
+ "warnings": []
+}

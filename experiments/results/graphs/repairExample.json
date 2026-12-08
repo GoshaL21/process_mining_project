@@ -1,0 +1,681 @@
+{
+ "dataset_id": "repairExample",
+ "view": "decomposed",
+ "nodes": [
+  {
+   "id": "__start__",
+   "label": "Start",
+   "type": "start",
+   "parent": null,
+   "frequency": 1104,
+   "depth": 0,
+   "meta": {}
+  },
+  {
+   "id": "sp::1",
+   "label": "Test Repair +5",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 5525,
+   "depth": 0,
+   "meta": {
+    "num_activities": 6,
+    "activities": [
+     "Test Repair",
+     "Inform User",
+     "Archive Repair",
+     "Repair (Simple)",
+     "Repair (Complex)",
+     "Restart Repair"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Archive Repair",
+   "label": "Archive Repair",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 1000,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Inform User",
+   "label": "Inform User",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 1102,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Repair (Complex)",
+   "label": "Repair (Complex)",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 724,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Repair (Simple)",
+   "label": "Repair (Simple)",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 785,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Restart Repair",
+   "label": "Restart Repair",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 406,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Test Repair",
+   "label": "Test Repair",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 1508,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::2",
+   "label": "Register +1",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 2208,
+   "depth": 0,
+   "meta": {
+    "num_activities": 2,
+    "activities": [
+     "Analyze Defect",
+     "Register"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Analyze Defect",
+   "label": "Analyze Defect",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 1104,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Register",
+   "label": "Register",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 1104,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "__end__",
+   "label": "End",
+   "type": "end",
+   "parent": null,
+   "frequency": 1104,
+   "depth": 0,
+   "meta": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "act::Register->act::Analyze Defect",
+   "source": "act::Register",
+   "target": "act::Analyze Defect",
+   "frequency": 1104,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::Register",
+   "source": "__start__",
+   "target": "act::Register",
+   "frequency": 1104,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Archive Repair->__end__",
+   "source": "act::Archive Repair",
+   "target": "__end__",
+   "frequency": 1000,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Test Repair->act::Archive Repair",
+   "source": "act::Test Repair",
+   "target": "act::Archive Repair",
+   "frequency": 785,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Repair (Simple)->act::Test Repair",
+   "source": "act::Repair (Simple)",
+   "target": "act::Test Repair",
+   "frequency": 680,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Repair (Complex)->act::Test Repair",
+   "source": "act::Repair (Complex)",
+   "target": "act::Test Repair",
+   "frequency": 644,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Analyze Defect->act::Inform User",
+   "source": "act::Analyze Defect",
+   "target": "act::Inform User",
+   "frequency": 537,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Inform User->act::Repair (Complex)",
+   "source": "act::Inform User",
+   "target": "act::Repair (Complex)",
+   "frequency": 395,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Test Repair->act::Restart Repair",
+   "source": "act::Test Repair",
+   "target": "act::Restart Repair",
+   "frequency": 341,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Analyze Defect->act::Repair (Simple)",
+   "source": "act::Analyze Defect",
+   "target": "act::Repair (Simple)",
+   "frequency": 318,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Test Repair->act::Inform User",
+   "source": "act::Test Repair",
+   "target": "act::Inform User",
+   "frequency": 307,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Restart Repair->act::Repair (Simple)",
+   "source": "act::Restart Repair",
+   "target": "act::Repair (Simple)",
+   "frequency": 251,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Analyze Defect->act::Repair (Complex)",
+   "source": "act::Analyze Defect",
+   "target": "act::Repair (Complex)",
+   "frequency": 248,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Inform User->act::Repair (Simple)",
+   "source": "act::Inform User",
+   "target": "act::Repair (Simple)",
+   "frequency": 216,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Inform User->act::Archive Repair",
+   "source": "act::Inform User",
+   "target": "act::Archive Repair",
+   "frequency": 215,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Inform User->act::Test Repair",
+   "source": "act::Inform User",
+   "target": "act::Test Repair",
+   "frequency": 184,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Repair (Simple)->act::Inform User",
+   "source": "act::Repair (Simple)",
+   "target": "act::Inform User",
+   "frequency": 105,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Restart Repair->act::Repair (Complex)",
+   "source": "act::Restart Repair",
+   "target": "act::Repair (Complex)",
+   "frequency": 81,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Repair (Complex)->act::Inform User",
+   "source": "act::Repair (Complex)",
+   "target": "act::Inform User",
+   "frequency": 79,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Test Repair->__end__",
+   "source": "act::Test Repair",
+   "target": "__end__",
+   "frequency": 75,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Restart Repair->act::Inform User",
+   "source": "act::Restart Repair",
+   "target": "act::Inform User",
+   "frequency": 74,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Inform User->act::Restart Repair",
+   "source": "act::Inform User",
+   "target": "act::Restart Repair",
+   "frequency": 65,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Inform User->__end__",
+   "source": "act::Inform User",
+   "target": "__end__",
+   "frequency": 27,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Repair (Complex)->__end__",
+   "source": "act::Repair (Complex)",
+   "target": "__end__",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Analyze Defect->__end__",
+   "source": "act::Analyze Defect",
+   "target": "__end__",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  }
+ ],
+ "hierarchy": {
+  "roots": [
+   "sp::1",
+   "sp::2"
+  ],
+  "children": {
+   "sp::1": [
+    "act::Archive Repair",
+    "act::Inform User",
+    "act::Repair (Complex)",
+    "act::Repair (Simple)",
+    "act::Restart Repair",
+    "act::Test Repair"
+   ],
+   "sp::2": [
+    "act::Analyze Defect",
+    "act::Register"
+   ]
+  }
+ },
+ "views": {
+  "root": {
+   "id": "root",
+   "label": "Top level",
+   "node_ids": [
+    "__start__",
+    "sp::1",
+    "sp::2",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "root::__start__->sp::2",
+     "source": "__start__",
+     "target": "sp::2",
+     "frequency": 1104,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::1",
+     "source": "sp::2",
+     "target": "sp::1",
+     "frequency": 1103,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->__end__",
+     "source": "sp::1",
+     "target": "__end__",
+     "frequency": 1103,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->__end__",
+     "source": "sp::2",
+     "target": "__end__",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 2,
+    "num_edges": 1,
+    "density": 0.25
+   }
+  },
+  "sp::1": {
+   "id": "sp::1",
+   "label": "Test Repair +5",
+   "node_ids": [
+    "__start__",
+    "act::Archive Repair",
+    "act::Inform User",
+    "act::Repair (Complex)",
+    "act::Repair (Simple)",
+    "act::Restart Repair",
+    "act::Test Repair",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1::act::Archive Repair->__end__",
+     "source": "act::Archive Repair",
+     "target": "__end__",
+     "frequency": 1000,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Test Repair->act::Archive Repair",
+     "source": "act::Test Repair",
+     "target": "act::Archive Repair",
+     "frequency": 785,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Repair (Simple)->act::Test Repair",
+     "source": "act::Repair (Simple)",
+     "target": "act::Test Repair",
+     "frequency": 680,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Repair (Complex)->act::Test Repair",
+     "source": "act::Repair (Complex)",
+     "target": "act::Test Repair",
+     "frequency": 644,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Inform User",
+     "source": "__start__",
+     "target": "act::Inform User",
+     "frequency": 537,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Inform User->act::Repair (Complex)",
+     "source": "act::Inform User",
+     "target": "act::Repair (Complex)",
+     "frequency": 395,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Test Repair->act::Restart Repair",
+     "source": "act::Test Repair",
+     "target": "act::Restart Repair",
+     "frequency": 341,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Repair (Simple)",
+     "source": "__start__",
+     "target": "act::Repair (Simple)",
+     "frequency": 318,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Test Repair->act::Inform User",
+     "source": "act::Test Repair",
+     "target": "act::Inform User",
+     "frequency": 307,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Restart Repair->act::Repair (Simple)",
+     "source": "act::Restart Repair",
+     "target": "act::Repair (Simple)",
+     "frequency": 251,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Repair (Complex)",
+     "source": "__start__",
+     "target": "act::Repair (Complex)",
+     "frequency": 248,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Inform User->act::Repair (Simple)",
+     "source": "act::Inform User",
+     "target": "act::Repair (Simple)",
+     "frequency": 216,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Inform User->act::Archive Repair",
+     "source": "act::Inform User",
+     "target": "act::Archive Repair",
+     "frequency": 215,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Inform User->act::Test Repair",
+     "source": "act::Inform User",
+     "target": "act::Test Repair",
+     "frequency": 184,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Repair (Simple)->act::Inform User",
+     "source": "act::Repair (Simple)",
+     "target": "act::Inform User",
+     "frequency": 105,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Restart Repair->act::Repair (Complex)",
+     "source": "act::Restart Repair",
+     "target": "act::Repair (Complex)",
+     "frequency": 81,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Repair (Complex)->act::Inform User",
+     "source": "act::Repair (Complex)",
+     "target": "act::Inform User",
+     "frequency": 79,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Test Repair->__end__",
+     "source": "act::Test Repair",
+     "target": "__end__",
+     "frequency": 75,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Restart Repair->act::Inform User",
+     "source": "act::Restart Repair",
+     "target": "act::Inform User",
+     "frequency": 74,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Inform User->act::Restart Repair",
+     "source": "act::Inform User",
+     "target": "act::Restart Repair",
+     "frequency": 65,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Inform User->__end__",
+     "source": "act::Inform User",
+     "target": "__end__",
+     "frequency": 27,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Repair (Complex)->__end__",
+     "source": "act::Repair (Complex)",
+     "target": "__end__",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 6,
+    "num_edges": 15,
+    "density": 0.4167
+   }
+  },
+  "sp::2": {
+   "id": "sp::2",
+   "label": "Register +1",
+   "node_ids": [
+    "__start__",
+    "act::Analyze Defect",
+    "act::Register",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::2::act::Register->act::Analyze Defect",
+     "source": "act::Register",
+     "target": "act::Analyze Defect",
+     "frequency": 1104,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::Register",
+     "source": "__start__",
+     "target": "act::Register",
+     "frequency": 1104,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Analyze Defect->__end__",
+     "source": "act::Analyze Defect",
+     "target": "__end__",
+     "frequency": 1104,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 2,
+    "num_edges": 1,
+    "density": 0.25
+   }
+  }
+ },
+ "metrics": {
+  "num_nodes": 10,
+  "num_edges": 25,
+  "num_activities": 8,
+  "density": 0.2778,
+  "num_subprocesses": 2,
+  "hierarchy_depth": 1,
+  "top_level_nodes": 2,
+  "top_level_edges": 1,
+  "max_nodes_per_view": 6,
+  "max_edges_per_view": 15,
+  "modularity": 0.2083,
+  "crossing_edges": 3
+ },
+ "log_summary": {
+  "num_cases": 1104,
+  "num_events": 7733,
+  "num_activities": 8,
+  "num_variants": 62
+ },
+ "params": {
+  "dataset_id": "repairExample",
+  "mode": "decomposed",
+  "weights": {
+   "directly_follows": 0.8,
+   "co_occurrence": 0.2,
+   "name_similarity": 0.0
+  },
+  "max_cluster_size": 7,
+  "max_depth": 3,
+  "activity_threshold": 0.0,
+  "edge_threshold": 0.0,
+  "algorithm": "leiden",
+  "resolution": 1.0,
+  "llm_naming": false,
+  "random_seed": 42
+ },
+ "warnings": []
+}

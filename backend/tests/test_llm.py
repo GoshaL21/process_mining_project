@@ -62,6 +62,8 @@ def test_prompt_file_is_versioned_and_renders() -> None:
         ('```json\n{"clusters": [{"id": "sp::1", "name": "Order Handling", "short_description": "x"}]}\n```', {"sp::1": ("Order Handling", "x")}),
         ('{"name": "Order Handling", "short_description": "x"}', {"sp::1": ("Order Handling", "x")}),  # single-cluster shape
         ('{"clusters": [{"id": "sp::1", "name": "  Order   Handling. ", "short_description": 5}]}', {"sp::1": ("Order Handling", "")}),
+        ('{"clusters": [{"id": "sp::1", "name": "Repair"}]}', {"sp::1": ("Repair", "")}),  # 1 word is accepted
+        ('{"clusters": [{"id": "sp::1", "name": "Order Intake And Credit Check"}]}', {"sp::1": ("Order Intake And Credit Check", "")}),  # 5 words
     ],
 )
 def test_parse_reply_accepts_valid(raw: str, expected: dict) -> None:
@@ -75,8 +77,8 @@ def test_parse_reply_accepts_valid(raw: str, expected: dict) -> None:
         "not json at all",
         '{"names": []}',
         '{"clusters": [{"id": "sp::9", "name": "Order Handling"}]}',  # unknown id
-        '{"clusters": [{"id": "sp::1", "name": "Handling"}]}',  # 1 word
-        '{"clusters": [{"id": "sp::1", "name": "One Two Three Four Five"}]}',  # 5 words
+        '{"clusters": [{"id": "sp::1", "name": ""}]}',  # empty
+        '{"clusters": [{"id": "sp::1", "name": "One Two Three Four Five Six"}]}',  # 6 words
         '{"clusters": [{"id": "sp::1", "name": 42}]}',
         '{"clusters": [{"id": "sp::1", "name": "' + "Very " * 10 + 'Long"}]}',
     ],
@@ -87,7 +89,7 @@ def test_parse_reply_rejects_invalid(raw: str) -> None:
 
 
 def test_parse_reply_keeps_valid_entries_of_partly_bad_reply() -> None:
-    raw = json.dumps({"clusters": [{"id": "sp::1", "name": "Order Handling"}, {"id": "sp::2", "name": "x"}]})
+    raw = json.dumps({"clusters": [{"id": "sp::1", "name": "Order Handling"}, {"id": "sp::2", "name": ""}]})
     valid, problems = parse_reply(raw, ["sp::1", "sp::2"])
     assert set(valid) == {"sp::1"} and problems
 

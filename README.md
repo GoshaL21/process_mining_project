@@ -19,15 +19,16 @@ backend/
   importers/      file -> ImportResult; one class per format (csv, xes; bpmn later)
   decomposition/  pipeline.py: dfg.py (step 1), weights.py (2), clustering.py (3), abstraction.py (4)
   metrics/        graph metrics for before/after comparison
-  app/llm/        optional LLM naming: provider interface, OpenRouter client, cache, prompts/
+  app/llm/        optional LLM naming: provider interface, OpenRouter client, cache
+    prompts/naming_v1.txt  the naming prompt (versioned; quoted in the report)
   tests/          pytest suite (runs on data/samples/repairExample.csv)
 frontend/         React + Vite + TypeScript + Cytoscape.js (ELK layout) UI
   src/types/graph.ts   TypeScript mirror of backend/app/schemas.py
   src/graph/visible.ts what is drawn for a given expand/collapse state (unit-tested)
   src/components/      GraphView (Cytoscape), ParamsPanel, SidePanel
   scripts/ui-smoke.mjs headless UI check and screenshots
-data/samples/     small sample logs (large logs go in data/, gitignored)
-experiments/      batch scripts for the report
+data/samples/     small sample logs (public logs go in data/logs/, gitignored; see data/README.md)
+experiments/      batch scripts, results and plots for the report (see experiments/README.md, RESULTS.md)
 ```
 
 ## Requirements
@@ -172,8 +173,8 @@ cp backend/.env.example backend/.env   # then set OPENROUTER_API_KEY (and LLM_MO
 - **Input per cluster:** activities (most frequent first), its 5 most frequent
   inner transitions, the parent and sibling subprocesses (provisional names).
 - **Output:** strict JSON `{"clusters": [{"id", "name", "short_description"}]}`
-  (temperature 0). Names must have 2–4 words and ≤ 60 characters; anything
-  else is rejected for that cluster.
+  (temperature 0). The prompt asks for 2–4 words; the validator accepts 1–5
+  words and ≤ 60 characters, anything else falls back for that cluster.
 - **Few requests:** all clusters go into one request (`LLM_BATCH_SIZE`, default 25 per request).
 - **Cache:** `backend/.cache/llm_names.json`, keyed by the cluster's activity set
   + model + prompt version. A second run makes no requests and works offline.
@@ -183,7 +184,7 @@ cp backend/.env.example backend/.env   # then set OPENROUTER_API_KEY (and LLM_MO
   appears under *Notes*.
 - **In the UI:** LLM names carry a ✦ marker; the side panel shows the
   description, the name without the LLM and the full activity list.
-- **Prompt:** versioned in [backend/app/llm/prompts/naming_v1.txt](backend/app/llm/prompts/naming_v1.txt).
+- **Prompt file:** [backend/app/llm/prompts/naming_v1.txt](backend/app/llm/prompts/naming_v1.txt) (system part + user template, quoted as-is in the report).
   To change it, add `naming_v2.txt` and bump `PROMPT_VERSION` in `app/llm/naming.py`
   (this also invalidates the cache).
 
@@ -202,3 +203,5 @@ The tests use a fake provider and block real network access, so `pytest` never c
 - In the expand/collapse view, edge frequencies between subprocesses are sums of leaf DFG edges. The level-by-level view uses log projection, so a subprocess's inner view can show different numbers (see above).
 - On large graphs, the title of an expanded subprocess can be crossed by an edge.
 - If no resolution yields ≤ N clusters, a view can still have more than N children. Each such case is reported in `warnings`.
+- The resolution search stops at the first resolution that gives 2..N clusters, so the start resolution can change the result (on Sepsis, 3 or 6 top-level nodes). See experiments/RESULTS.md.
+- Large logs: pm4py's XES parsing dominates (BPI 2017 takes 37 s, BPI 2019 takes 58 s and about 4.7 GB RAM). In the UI, the flat view of BPI 2019 (42 nodes, 498 edges) blocks the browser for about 35 s while ELK lays it out.

@@ -1,0 +1,8 @@
+log,size,cases,events,activities,variants,flat_nodes,flat_edges,flat_density,top_nodes,top_edges,max_nodes_per_view,max_edges_per_view,subprocesses,hierarchy_depth,modularity,crossing_edges,crossing_share,activity_threshold,edge_threshold,warnings
+repairExample,small,1104,7733,8,62,8,19,0.2778,2,1,6,15,2,1,0.2083,3,0.158,0.0,0.0,
+running-example,small,6,42,8,6,8,16,0.2111,2,2,4,9,2,1,0.1528,6,0.375,0.0,0.0,
+sepsis,medium,1050,15214,16,846,16,115,0.4412,3,6,4,9,6,2,0.2667,90,0.783,0.0,0.0,
+road_traffic,medium,150370,561470,11,231,11,70,0.5,3,6,5,18,3,1,0.2249,45,0.643,0.0,0.0,
+bpi2012,large,13087,164506,23,4336,23,138,0.2483,3,6,7,40,6,2,0.4334,65,0.471,0.0,0.0,
+bpi2017,large,31509,475306,24,5623,24,159,0.2708,3,6,7,27,7,2,0.4959,105,0.66,0.0,0.0,
+bpi2019,large,251734,1595923,42,11973,42,498,0.2844,4,8,7,26,14,3,0.0246,397,0.797,0.0,0.0,

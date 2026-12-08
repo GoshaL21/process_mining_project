@@ -1,0 +1,48 @@
+# Event logs used by run_all.py. Paths are relative to the repository root.
+# Large logs live in data/logs/ (gitignored); see data/README.md for downloads.
+#
+# Per log you can set the filter parameters of POST /decompose
+# (activity_threshold, edge_threshold) and the lifecycle transition kept by
+# the importer (default "complete"). Everything else uses the default
+# DecomposeParams, so the results show the method "out of the box".
+
+[defaults]
+llm_naming = false        # true: name subprocesses with the configured LLM (needs backend/.env)
+activity_threshold = 0.0
+edge_threshold = 0.0
+lifecycle = "complete"
+
+[[log]]
+name = "repairExample"
+path = "data/samples/repairExample.csv"
+size = "small"
+
+[[log]]
+name = "running-example"
+path = "data/samples/running-example.xes"
+size = "small"
+
+[[log]]
+name = "sepsis"
+path = "data/logs/sepsis/Sepsis Cases - Event Log.xes.gz"
+size = "medium"
+
+[[log]]
+name = "road_traffic"
+path = "data/logs/road_traffic/Road_Traffic_Fine_Management_Process.xes.gz"
+size = "medium"
+
+[[log]]
+name = "bpi2012"
+path = "data/logs/bpi2012/BPI_Challenge_2012.xes.gz"
+size = "large"
+
+[[log]]
+name = "bpi2017"
+path = "data/logs/bpi2017/BPI Challenge 2017.xes.gz"
+size = "large"
+
+[[log]]
+name = "bpi2019"
+path = "data/logs/bpi2019/BPI_Challenge_2019.xes"
+size = "large"

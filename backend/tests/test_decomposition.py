@@ -167,3 +167,22 @@ def test_metrics_before_after(data) -> None:
     assert dec.modularity is not None and dec.modularity > 0
     assert dec.crossing_edges is not None and dec.crossing_edges < dec.num_edges
     assert dec.hierarchy_depth >= 1 and dec.num_subprocesses >= 1
+
+
+def test_resolution_search_bisects_instead_of_oscillating(monkeypatch) -> None:
+    """Regression (found on Sepsis): k(resolution) jumps from 1 to 7 between two
+    factor steps; a fixed-factor search oscillated forever. Bisection must find
+    the narrow resolution band that gives 2..N clusters."""
+    import decomposition.clustering as clustering
+    from decomposition.weights import SimilarityGraph
+
+    acts = [f"a{i}" for i in range(14)]
+
+    def fake_detect(activities, sim, algorithm, resolution, seed):
+        k = 1 if resolution < 1.0 else (3 if resolution < 1.05 else 7)
+        return [activities[i::k] for i in range(k)]
+
+    monkeypatch.setattr(clustering, "detect_communities", fake_detect)
+    cfg = ClusteringConfig(max_cluster_size=5, resolution=0.5)
+    parts = clustering.split_cluster(acts, SimilarityGraph(activities=acts, weights={}), cfg)
+    assert len(parts) == 3

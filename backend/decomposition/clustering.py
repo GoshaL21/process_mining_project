@@ -25,7 +25,7 @@ from decomposition.weights import SimilarityGraph
 
 Algorithm = Literal["leiden", "louvain"]
 
-_MAX_RESOLUTION_STEPS = 12
+_MAX_RESOLUTION_STEPS = 20
 _RESOLUTION_FACTOR = 1.6
 
 
@@ -106,12 +106,16 @@ def split_cluster(
     """Split ``activities`` into 2..max_cluster_size communities if possible.
 
     Higher resolution -> more, smaller communities. Starting from
-    ``cfg.resolution`` we multiply/divide by a constant until the number of
-    communities k satisfies 2 <= k <= N. If that is impossible we return the
-    split with the fewest communities >= 2, or ``[activities]`` if no split
-    exists at all (e.g. a fully connected clique of equal weights).
+    ``cfg.resolution`` we multiply/divide by a constant until we either hit
+    2 <= k <= N, or have one resolution giving too few (k < 2) and one giving
+    too many (k > N) communities; then we bisect between them (geometric
+    mean), because k can jump over the whole target range between two
+    factor steps. If no resolution works we return the split with the fewest
+    communities >= 2, or ``[activities]`` if no split exists at all.
     """
     resolution = cfg.resolution
+    too_low: float | None = None  # largest resolution seen with k < 2
+    too_high: float | None = None  # smallest resolution seen with k > N
     best: list[list[str]] | None = None
     for _ in range(_MAX_RESOLUTION_STEPS):
         parts = detect_communities(activities, sim, cfg.algorithm, resolution, cfg.seed)
@@ -120,7 +124,14 @@ def split_cluster(
             return parts
         if k >= 2 and (best is None or k < len(best)):
             best = parts
-        resolution = resolution * _RESOLUTION_FACTOR if k < 2 else resolution / _RESOLUTION_FACTOR
+        if k < 2:
+            too_low = resolution if too_low is None else max(too_low, resolution)
+        else:
+            too_high = resolution if too_high is None else min(too_high, resolution)
+        if too_low is not None and too_high is not None:
+            resolution = (too_low * too_high) ** 0.5  # bisect on a log scale
+        else:
+            resolution = resolution * _RESOLUTION_FACTOR if k < 2 else resolution / _RESOLUTION_FACTOR
     return best if best is not None else [activities]
 
 

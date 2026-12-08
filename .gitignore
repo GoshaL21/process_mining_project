@@ -18,11 +18,12 @@ data/*
 !data/README.md
 *.xes.gz
 
-# Experiment outputs
-experiments/results/
+# Experiment outputs are committed (CSVs, plots, graph JSON, report screenshots);
+# ad-hoc smoke-test screenshots are not.
 
 .DS_Store
 screenshots/
+!experiments/results/screenshots/
 
 # LLM name cache (local, makes the demo repeatable)
 .cache/

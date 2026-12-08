@@ -1,6 +1,6 @@
 """Parameter sweep on one medium log (default: Sepsis).
 
-Grid: max activities per view (5, 7, 10) x start resolution (0.5, 1, 2)
+Grid: max activities per view (5, 7, 10) x extra resolution (0.5, 1, 2)
       x weights directly-follows/co-occurrence (1.0/0.0, 0.8/0.2, 0.5/0.5).
 Plus a seed-stability check of the default setting (20 seeds).
 
@@ -8,9 +8,13 @@ Outputs (experiments/results/):
   sweep_<log>.csv, seed_stability_<log>.csv
   plots/sweep_modularity.png       modularity vs max activities per view
   plots/sweep_readability.png      largest view and crossing edges vs max activities per view
-  plots/sweep_resolution_heatmap.png  modularity over start resolution x weights
+  plots/sweep_resolution_heatmap.png  modularity over extra resolution x weights
 
-Usage: backend/.venv/bin/python -I experiments/sweep.py [--log sepsis]
+The "resolution" parameter is an extra point on the fixed resolution grid
+that the clustering searches (see docs/SOURCES.md); before that search it was
+the start of a first-hit search, which is what the baseline sweep measured.
+
+Usage: backend/.venv/bin/python -I experiments/sweep.py [--log sepsis] [--results-dir DIR]
 """
 
 from __future__ import annotations
@@ -54,7 +58,7 @@ def top_partition(graph) -> frozenset[frozenset[str]]:
     return frozenset(frozenset(g) for g in groups.values())
 
 
-def run(log_name: str) -> int:
+def run(log_name: str, out_dir: Path = RESULTS) -> int:
     spec = next(s for s in load_config(ROOT / "experiments" / "config.toml") if s.name == log_name)
     data, _ = import_log(spec)
     rows = []
@@ -66,18 +70,18 @@ def run(log_name: str) -> int:
         )
         g = run_pipeline(data, params)
         m = g.metrics
-        act_edges = sum(1 for e in g.edges if e.source.startswith("act::") and e.target.startswith("act::"))
         rows.append({
             "max_cluster_size": size, "resolution": res, "w_df": w[0], "w_co": w[1],
             "top_nodes": m.top_level_nodes, "max_nodes_per_view": m.max_nodes_per_view,
             "max_edges_per_view": m.max_edges_per_view, "subprocesses": m.num_subprocesses,
             "hierarchy_depth": m.hierarchy_depth, "modularity": m.modularity,
             "crossing_edges": m.crossing_edges,
-            "crossing_share": round(m.crossing_edges / act_edges, 3) if m.crossing_edges is not None and act_edges else None,
+            "crossing_share": m.crossing_share, "crossing_frequency_share": m.crossing_frequency_share,
+            "avg_clicks": m.avg_clicks_to_activity,
             "top_partition": " | ".join(sorted(", ".join(sorted(c)) for c in top_partition(g))),
             "warnings": " | ".join(g.warnings),
         })
-    out = RESULTS / f"sweep_{log_name}.csv"
+    out = out_dir / f"sweep_{log_name}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as fh:
         wr = csv.DictWriter(fh, fieldnames=list(rows[0]))
@@ -90,23 +94,23 @@ def run(log_name: str) -> int:
         g = run_pipeline(data, DecomposeParams(dataset_id=log_name, random_seed=seed))
         parts[seed] = (top_partition(g), g.metrics.modularity)
     distinct = {p for p, _ in parts.values()}
-    with (RESULTS / f"seed_stability_{log_name}.csv").open("w", newline="", encoding="utf-8") as fh:
+    with (out_dir / f"seed_stability_{log_name}.csv").open("w", newline="", encoding="utf-8") as fh:
         wr = csv.writer(fh)
         wr.writerow(["seed", "modularity", "partition_id"])
         ids = {p: i for i, p in enumerate(sorted(distinct, key=lambda p: sorted(sorted(c) for c in p)))}
         for seed, (p, q) in parts.items():
             wr.writerow([seed, q, ids[p]])
 
-    plot(rows, log_name)
+    plot(rows, log_name, out_dir)
     print(f"{len(rows)} runs -> {out.relative_to(ROOT)}; default setting: {len(distinct)} distinct top-level partition(s) over {len(SEEDS)} seeds")
     return 0
 
 
-def plot(rows: list[dict], log_name: str) -> None:
+def plot(rows: list[dict], log_name: str, out_dir: Path = RESULTS) -> None:
     plt = setup_matplotlib()
     import numpy as np
 
-    plots = RESULTS / "plots"
+    plots = out_dir / "plots"
     plots.mkdir(parents=True, exist_ok=True)
     at_res1 = [r for r in rows if r["resolution"] == 1.0]
 
@@ -122,7 +126,7 @@ def plot(rows: list[dict], log_name: str) -> None:
     ax.set_xlim(min(MAX_SIZES) - 0.5, max(MAX_SIZES) + 3.2)
     ax.set_xlabel("Max activities per view (N)")
     ax.set_ylabel("Modularity of top-level clusters")
-    ax.set_title(f"{log_name}: cluster quality vs. view size (start resolution 1.0)")
+    ax.set_title(f"{log_name}: cluster quality vs. view size (resolution 1.0)")
     ax.legend(loc="center left", fontsize=8)  # empty middle band; keeps the lines clear
     fig.savefig(plots / "sweep_modularity.png")
     plt.close(fig)
@@ -145,7 +149,7 @@ def plot(rows: list[dict], log_name: str) -> None:
     for ax in axes:
         ax.set_xticks(MAX_SIZES)
     axes[0].legend(loc="upper left", fontsize=8)
-    fig.suptitle(f"{log_name}: readability vs. coupling (start resolution 1.0)", fontweight="bold", fontsize=11)
+    fig.suptitle(f"{log_name}: readability vs. coupling (resolution 1.0)", fontweight="bold", fontsize=11)
     fig.savefig(plots / "sweep_readability.png")
     plt.close(fig)
 
@@ -156,7 +160,7 @@ def plot(rows: list[dict], log_name: str) -> None:
     im = ax.imshow(grid, cmap="Blues", vmin=0, vmax=max(0.5, float(grid.max())), aspect="auto")
     ax.set_xticks(range(len(RESOLUTIONS)), [f"{r:g}" for r in RESOLUTIONS])
     ax.set_yticks(range(len(WEIGHTS)), [weight_label(w) for w in WEIGHTS])
-    ax.set_xlabel("Start resolution")
+    ax.set_xlabel("Extra resolution")
     ax.grid(False)
     for (i, j), v in np.ndenumerate(grid):
         ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=9,
@@ -170,4 +174,6 @@ def plot(rows: list[dict], log_name: str) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--log", default="sepsis")
-    sys.exit(run(ap.parse_args().log))
+    ap.add_argument("--results-dir", type=Path, default=RESULTS, help="output folder (default: experiments/results)")
+    a = ap.parse_args()
+    sys.exit(run(a.log, a.results_dir.resolve()))

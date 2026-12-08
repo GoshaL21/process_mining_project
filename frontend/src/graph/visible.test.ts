@@ -42,6 +42,7 @@ const G: ProcessGraph = {
   metrics: {
     num_nodes: 5, num_edges: 6, num_activities: 3, density: 0.3, num_subprocesses: 2, hierarchy_depth: 2,
     top_level_nodes: 2, top_level_edges: 1, max_nodes_per_view: 2, max_edges_per_view: 1, modularity: null, crossing_edges: null,
+    crossing_share: null, crossing_frequency_share: null, avg_clicks_to_activity: 1.5,
   },
   log_summary: null,
   params: null,

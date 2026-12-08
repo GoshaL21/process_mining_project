@@ -134,7 +134,7 @@ their order from the file.
 - Start and end nodes have the ids `__start__` and `__end__`.
 - `Node.parent` is the source of truth for the hierarchy; `hierarchy` is a derived index.
 - Edge kinds: `flow` is a real directly-follows edge between leaf nodes (`edges`); `aggregated` is an edge inside a view (`views[...].edges`), between that view's direct children.
-- `metrics.num_nodes`, `num_edges` and `density` describe the leaf DFG, so they are the same before and after. The decomposition shows up in `top_level_*`, `max_*_per_view`, `modularity` and `crossing_edges`.
+- `metrics.num_nodes`, `num_edges` and `density` describe the leaf DFG, so they are the same before and after. The decomposition shows up in `top_level_*`, `max_*_per_view`, `modularity`, `crossing_edges`, `crossing_share` (share of DF edges between different parents), `crossing_frequency_share` (the same, weighted by frequency: share of transitions) and `avg_clicks_to_activity` (mean number of subprocesses to expand before an activity is visible; 0 when flat).
 
 ## Decomposition parameters (`POST /decompose`)
 

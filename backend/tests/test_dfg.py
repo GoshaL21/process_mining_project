@@ -43,4 +43,6 @@ def test_flat_metrics(repair_log) -> None:
     assert (m.num_nodes, m.num_edges, m.num_activities) == (10, 25, 8)
     assert m.density == round(25 / (10 * 9), 4)
     assert m.num_subprocesses == 0 and m.crossing_edges is None
+    assert m.crossing_share is None and m.crossing_frequency_share is None
+    assert m.avg_clicks_to_activity == 0.0  # flat: every activity is visible
     assert m.max_nodes_per_view is None  # no views passed

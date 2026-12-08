@@ -38,6 +38,7 @@ METRIC_COLUMNS = [
     "flat_nodes", "flat_edges", "flat_density",
     "top_nodes", "top_edges", "max_nodes_per_view", "max_edges_per_view",
     "subprocesses", "hierarchy_depth", "modularity", "crossing_edges", "crossing_share",
+    "crossing_frequency_share", "avg_clicks",
     "activity_threshold", "edge_threshold", "warnings",
 ]
 
@@ -57,7 +58,6 @@ def decompose(spec: LogSpec, data, namer) -> tuple[ProcessGraph, ProcessGraph, d
 
 def metric_row(spec: LogSpec, flat: ProcessGraph, graph: ProcessGraph) -> dict[str, object]:
     s, fm, m = graph.log_summary, flat.metrics, graph.metrics
-    activity_edges = sum(1 for e in graph.edges if e.source.startswith("act::") and e.target.startswith("act::"))
     return {
         "log": spec.name, "size": spec.size,
         "cases": s.num_cases, "events": s.num_events, "activities": s.num_activities, "variants": s.num_variants,
@@ -66,7 +66,8 @@ def metric_row(spec: LogSpec, flat: ProcessGraph, graph: ProcessGraph) -> dict[s
         "max_nodes_per_view": m.max_nodes_per_view, "max_edges_per_view": m.max_edges_per_view,
         "subprocesses": m.num_subprocesses, "hierarchy_depth": m.hierarchy_depth,
         "modularity": m.modularity, "crossing_edges": m.crossing_edges,
-        "crossing_share": round(m.crossing_edges / activity_edges, 3) if m.crossing_edges is not None and activity_edges else None,
+        "crossing_share": m.crossing_share, "crossing_frequency_share": m.crossing_frequency_share,
+        "avg_clicks": m.avg_clicks_to_activity,
         "activity_threshold": spec.activity_threshold, "edge_threshold": spec.edge_threshold,
         "warnings": " | ".join(w for w in graph.warnings if "lifecycle" not in w),
     }
@@ -161,7 +162,9 @@ def main() -> int:
     ap.add_argument("--config", type=Path, default=ROOT / "experiments" / "config.toml")
     ap.add_argument("--only", nargs="*", help="log names to run (default: all)")
     ap.add_argument("--screenshots", action="store_true", help="also take UI screenshots")
+    ap.add_argument("--results-dir", type=Path, default=RESULTS, help="output folder (default: experiments/results)")
     args = ap.parse_args()
+    out = args.results_dir.resolve()
 
     specs = [s for s in load_config(args.config) if not args.only or s.name in args.only]
     namer = None
@@ -187,8 +190,8 @@ def main() -> int:
         runtime_rows.append(
             {"log": spec.name, "events": row["events"], **{f"{k}_s": round(timings.get(k, 0.0), 3) for k in STAGES}, "total_s": round(total, 2)}
         )
-        (RESULTS / "graphs").mkdir(parents=True, exist_ok=True)
-        (RESULTS / "graphs" / f"{spec.name}.json").write_text(graph.model_dump_json(indent=1), encoding="utf-8")
+        (out / "graphs").mkdir(parents=True, exist_ok=True)
+        (out / "graphs" / f"{spec.name}.json").write_text(graph.model_dump_json(indent=1), encoding="utf-8")
         md.append(hierarchy_markdown(spec, graph))
 
         slow = [f"{k}={v:.1f}s" for k, v in timings.items() if v > SLOW_SECONDS]
@@ -199,30 +202,30 @@ def main() -> int:
             flush=True,
         )
         if args.screenshots:
-            print(f"       screenshots: {screenshots(spec, RESULTS / 'screenshots' / spec.name)}", flush=True)
+            print(f"       screenshots: {screenshots(spec, out / 'screenshots' / spec.name)}", flush=True)
 
     if not metric_rows:
         print("No logs found.")
         return 1
     order = [s.name for s in load_config(args.config)]
-    metric_rows = merge_rows(RESULTS / "metrics.csv", metric_rows, order)
-    runtime_rows = merge_rows(RESULTS / "runtime.csv", runtime_rows, order)
-    write_csv(RESULTS / "metrics.csv", metric_rows, METRIC_COLUMNS)
-    write_csv(RESULTS / "runtime.csv", runtime_rows, ["log", "events", *[f"{k}_s" for k in STAGES], "total_s"])
+    metric_rows = merge_rows(out / "metrics.csv", metric_rows, order)
+    runtime_rows = merge_rows(out / "runtime.csv", runtime_rows, order)
+    write_csv(out / "metrics.csv", metric_rows, METRIC_COLUMNS)
+    write_csv(out / "runtime.csv", runtime_rows, ["log", "events", *[f"{k}_s" for k in STAGES], "total_s"])
     # hierarchies: one file per log, then concatenated in config order
-    (RESULTS / "hierarchies").mkdir(parents=True, exist_ok=True)
+    (out / "hierarchies").mkdir(parents=True, exist_ok=True)
     for block in md[4:]:
         name = block.split("\n", 1)[0].removeprefix("## ").strip()
-        (RESULTS / "hierarchies" / f"{name}.md").write_text(block, encoding="utf-8")
-    parts = [(RESULTS / "hierarchies" / f"{n}.md") for n in order]
-    (RESULTS / "hierarchies.md").write_text(
+        (out / "hierarchies" / f"{name}.md").write_text(block, encoding="utf-8")
+    parts = [(out / "hierarchies" / f"{n}.md") for n in order]
+    (out / "hierarchies.md").write_text(
         "\n".join(md[:4] + [p.read_text(encoding="utf-8") for p in parts if p.exists()]), encoding="utf-8"
     )
     for r in metric_rows:  # values read back from CSV are strings
         for k in ("flat_nodes", "max_nodes_per_view"):
             r[k] = int(float(r[k]))
-    plot_view_sizes(metric_rows, RESULTS / "plots" / "before_after_view_size.png")
-    print(f"Wrote {RESULTS.relative_to(ROOT)}/metrics.csv, runtime.csv, graphs/, hierarchies.md, plots/")
+    plot_view_sizes(metric_rows, out / "plots" / "before_after_view_size.png")
+    print(f"Wrote {out.relative_to(ROOT)}/metrics.csv, runtime.csv, graphs/, hierarchies.md, plots/")
     return 0
 
 

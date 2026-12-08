@@ -22,6 +22,7 @@ Logs whose file is missing are skipped with a note.
 | `... run_all.py --only sepsis bpi2012` | Only these logs; rows of other logs in the CSVs are kept |
 | `... run_all.py --screenshots` | Also runs `frontend/scripts/ui-smoke.mjs` per log (needs the backend on :8000 and `npm run dev` on :5173) |
 | `backend/.venv/bin/python -I experiments/sweep.py` | Parameter sweep on Sepsis, plus a seed-stability check |
+| `... --results-dir experiments/results/v2` | (both scripts) write to another folder, e.g. to keep a baseline |
 
 `-I` (isolated mode) is optional. It keeps Python from importing anything from
 the current folder, which is a sensible default when reading downloaded files.
@@ -30,11 +31,11 @@ the current folder, which is a sensible default when reading downloaded files.
 thresholds, and the lifecycle transition to keep. `[defaults]` applies to every
 log unless the log overrides it.
 
-## Outputs (`experiments/results/`)
+## Outputs (`experiments/results/`; `results/v2/` holds the run after the fixes of 2026-12-08)
 
 | File | Content |
 |---|---|
-| `metrics.csv` | Per log: size, flat DFG (nodes, edges, density) vs. decomposed (top-level nodes/edges, max nodes/edges per view, subprocesses, depth, modularity, crossing edges and their share) |
+| `metrics.csv` | Per log: size, flat DFG (nodes, edges, density) vs. decomposed (top-level nodes/edges, max nodes/edges per view, subprocesses, depth, modularity, crossing edges, their share of edges and of transitions, average clicks to reach an activity) |
 | `runtime.csv` | Seconds per stage: import, dfg, clustering, abstraction, naming, metrics, total |
 | `graphs/<log>.json` | The full `ProcessGraph` returned by the pipeline (what the UI renders) |
 | `hierarchies.md`, `hierarchies/<log>.md` | The activity tree per log, for judging the clusters by hand |

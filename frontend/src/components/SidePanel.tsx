@@ -22,12 +22,20 @@ const ROWS: Row[] = [
   ["Hierarchy depth", "hierarchy_depth", ""],
   ["Modularity", "modularity", "Quality of the top-level clusters (higher = better)"],
   ["Crossing edges", "crossing_edges", "DF edges between different subprocesses"],
+  ["Crossing edges (share)", "crossing_share", "Share of DF edges that cross a subprocess boundary"],
+  ["Crossing transitions", "crossing_frequency_share", "Share of all transitions (edge frequency) that cross a subprocess boundary"],
+  ["Avg. clicks to an activity", "avg_clicks_to_activity", "Subprocesses to expand before an activity is visible (0 = flat)"],
   ["Leaf nodes", "num_nodes", "Incl. start/end; same before and after"],
   ["Leaf edges", "num_edges", ""],
   ["Leaf density", "density", ""],
 ];
 
-const fmt = (v: unknown) => (v === null || v === undefined ? "–" : String(v));
+const SHARES = new Set<keyof GraphMetrics>(["crossing_share", "crossing_frequency_share"]);
+const fmt = (v: unknown, key?: keyof GraphMetrics) => {
+  if (v === null || v === undefined) return "–";
+  if (key && SHARES.has(key) && typeof v === "number") return `${(100 * v).toFixed(1)}%`;
+  return String(v);
+};
 
 export default function SidePanel({ graph, metrics, selected, isExpanded, onToggle, onOpenLevel, onSelect, warnings }: Props) {
   const byId = new Map(graph?.nodes.map((n) => [n.id, n]) ?? []);
@@ -109,8 +117,8 @@ export default function SidePanel({ graph, metrics, selected, isExpanded, onTogg
               {ROWS.map(([label, key, hint]) => (
                 <tr key={key} title={hint}>
                   <td>{label}</td>
-                  <td>{fmt(metrics.flat[key])}</td>
-                  <td>{fmt(metrics.decomposed?.[key])}</td>
+                  <td>{fmt(metrics.flat[key], key)}</td>
+                  <td>{fmt(metrics.decomposed?.[key], key)}</td>
                 </tr>
               ))}
             </tbody>

@@ -106,7 +106,14 @@ class GraphMetrics(BaseModel):
     max_nodes_per_view: int | None = None
     max_edges_per_view: int | None = None
     modularity: float | None = None
-    crossing_edges: int | None = None
+    crossing_edges: int | None = Field(None, description="Activity-to-activity DF edges whose ends have different parents.")
+    crossing_share: float | None = Field(None, description="crossing_edges / all activity-to-activity DF edges.")
+    crossing_frequency_share: float | None = Field(
+        None, description="Share of DF frequency (transitions) on crossing edges: the weighted crossing_share."
+    )
+    avg_clicks_to_activity: float = Field(
+        0.0, description="Mean number of subprocesses to expand (= ancestors) to see an activity; 0 for a flat DFG."
+    )
 
 
 class LogSummary(BaseModel):

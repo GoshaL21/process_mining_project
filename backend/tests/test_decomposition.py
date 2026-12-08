@@ -164,6 +164,34 @@ def test_metrics_before_after(data) -> None:
     assert dec.modularity is not None and dec.modularity > 0
     assert dec.crossing_edges is not None and dec.crossing_edges < dec.num_edges
     assert dec.hierarchy_depth >= 1 and dec.num_subprocesses >= 1
+    assert 0 < dec.crossing_share < 1 and 0 < dec.crossing_frequency_share < 1
+    assert 0 < dec.avg_clicks_to_activity <= dec.hierarchy_depth
+
+
+def test_crossing_shares_and_clicks_on_a_hand_made_graph() -> None:
+    from app.schemas import Edge, Node
+    from metrics import compute_graph_metrics
+
+    nodes = [
+        Node(id="sp::1", label="P", type="subprocess"),
+        Node(id="sp::1.1", label="Q", type="subprocess", parent="sp::1"),
+        Node(id="act::a", label="a", type="activity", parent="sp::1.1"),
+        Node(id="act::b", label="b", type="activity", parent="sp::1.1"),
+        Node(id="act::c", label="c", type="activity", parent="sp::1"),
+        Node(id="act::d", label="d", type="activity"),
+        Node(id=START_NODE_ID, label="start", type="start"),
+    ]
+    edges = [
+        Edge(id="1", source="act::a", target="act::b", frequency=90),  # inside Q
+        Edge(id="2", source="act::b", target="act::c", frequency=6),  # Q -> P: crosses
+        Edge(id="3", source="act::c", target="act::d", frequency=4),  # P -> top: crosses
+        Edge(id="4", source=START_NODE_ID, target="act::a", frequency=100),  # start edges are ignored
+    ]
+    m = compute_graph_metrics(nodes, edges)
+    assert m.crossing_edges == 2
+    assert m.crossing_share == round(2 / 3, 4)
+    assert m.crossing_frequency_share == round(10 / 100, 4)  # weighted: few transitions cross
+    assert m.avg_clicks_to_activity == round((2 + 2 + 1 + 0) / 4, 3)
 
 
 def test_resolution_search_bisects_instead_of_oscillating(monkeypatch) -> None:

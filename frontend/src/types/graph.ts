@@ -89,7 +89,14 @@ export interface GraphMetrics {
   max_nodes_per_view: number | null;
   max_edges_per_view: number | null;
   modularity: number | null;
+  /** Activity-to-activity DF edges whose ends have different parents. */
   crossing_edges: number | null;
+  /** crossing_edges / all activity-to-activity DF edges. */
+  crossing_share: number | null;
+  /** Share of DF frequency (transitions) on crossing edges. */
+  crossing_frequency_share: number | null;
+  /** Mean number of subprocesses to expand to see an activity (0 = flat). */
+  avg_clicks_to_activity: number;
 }
 
 export interface LogSummary {

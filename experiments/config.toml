@@ -46,3 +46,7 @@ size = "large"
 name = "bpi2019"
 path = "data/logs/bpi2019/BPI_Challenge_2019.xes"
 size = "large"
+# Drop activities with < 0.1 % of the most frequent activity's events (< 314 of
+# 314,097): about a dozen rare changes and SRM states (2-244 events each) that
+# otherwise end up in grab-bag clusters (see RESULTS.md, baseline).
+activity_threshold = 0.001

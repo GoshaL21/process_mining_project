@@ -181,7 +181,7 @@ def test_llm_naming_changes_labels_but_not_the_decomposition(data, tmp_path: Pat
     assert all(named.views[n.id].label == n.label for n in subs)
     # the prompt contains activities, transitions and context
     user = fake.calls[0][1]
-    assert "Register" in user and "frequent_transitions" in user and "siblings" in user
+    assert "Test Repair" in user and "frequent_transitions" in user and "siblings" in user
 
 
 def test_llm_naming_without_service_warns(data) -> None:

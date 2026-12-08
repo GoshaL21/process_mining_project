@@ -142,7 +142,7 @@ their order from the file.
 |---|---|---|
 | `mode` | `decomposed` | `flat` = plain DFG (the "before" view) |
 | `weights` | `{directly_follows: .8, co_occurrence: .2, name_similarity: 0}` | Coefficients of the combined activity similarity |
-| `max_cluster_size` | 7 | A view is split while it has more activities than this |
+| `max_cluster_size` | 7 | N. The top level is split while it has more than N activities; a subprocess only when it has more than N + 2 (smaller ones are shown as one view) |
 | `max_depth` | 3 | Maximum nesting of subprocesses |
 | `algorithm` | `leiden` | or `louvain` |
 | `resolution` | 1.0 | Extra point on the resolution grid (13 log-spaced values, 1/16..16) that is searched for the best 2..N split |
@@ -205,5 +205,6 @@ The tests use a fake provider and block real network access, so `pytest` never c
 - In the expand/collapse view, edge frequencies between subprocesses are sums of leaf DFG edges. The level-by-level view uses log projection, so a subprocess's inner view can show different numbers (see above).
 - On large graphs, the title of an expanded subprocess can be crossed by an edge.
 - If no resolution yields ≤ N clusters, a view can still have more than N children. Each such case is reported in `warnings`.
+- Hierarchy cleanup: a subprocess view can hold up to N + 2 activities (it is not split again). A subprocess whose view would have exactly one child subprocess, or at most 2 nodes, is flattened into its parent, unless that would push the parent above N nodes. Flattened activities count as single-activity communities in the top-level modularity, which lowers Q (repairExample: 0.21 → 0.07 with the same clusters).
 - The best split is chosen among the 14 grid resolutions only. A narrow band of resolutions between two grid points can be missed.
 - Large logs: the first import of a large XES is slow (BPI 2017 takes 37 s, BPI 2019 takes 58 s and about 4.7 GB RAM); later imports come from the Parquet cache. In the UI, **show all edges** on BPI 2019's flat view (538 edges) still blocks the browser for about 35 s while ELK lays it out.

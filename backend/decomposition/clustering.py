@@ -10,7 +10,9 @@ Sources:
 * Modularity as the quality of a partition -> Newman & Girvan (2004),
   weighted form Newman (2004).
 * ADDED by us: recursive top-down splitting with a size limit N and a depth
-  limit; the resolution *selection*: run Leiden on a log-spaced grid of
+  limit; hierarchy cleanup (a subprocess with <= N + 2 activities is not
+  split again; thin subprocesses are flattened into their parent, see
+  ``cleanup_tree``); the resolution *selection*: run Leiden on a log-spaced grid of
   resolutions, keep the splits with 2..N clusters and pick the one with the
   best combined score (``split_score``); if no grid point is valid, a
   bisection search for any 2..N split is the fallback.
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import math
 import random
+import re
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -79,6 +82,11 @@ class ClusteringConfig:
     score: ScoreWeights = field(default_factory=ScoreWeights)
     grid_size: int = GRID_SIZE
     grid_span: float = GRID_SPAN
+    # A subprocess (not the root) with at most max_cluster_size + split_slack
+    # activities is shown as one view instead of being split again.
+    split_slack: int = 2
+    # Flatten subprocesses whose view has exactly one child subprocess or <= 2 nodes.
+    flatten_thin: bool = True
 
 
 def detect_communities(
@@ -262,7 +270,69 @@ def build_activity_tree(
     warnings = warnings if warnings is not None else []
     root = TreeNode(id="root")
     _split_into(root, sorted(sim.activities), sim, cfg, depth=0, path="", warnings=warnings)
+    if cfg.flatten_thin:
+        _, renamed = cleanup_tree(root, cfg.max_cluster_size)
+        warnings[:] = [rename_ids(w, renamed) for w in warnings]  # point at the final ids
     return root
+
+
+def rename_ids(text: str, renamed: dict[str, str]) -> str:
+    """Replace quoted subprocess ids in one pass (so sp::3 -> sp::2 -> sp::1 cannot chain)."""
+    if not renamed:
+        return text
+    return re.sub(r"'(sp::[0-9.]+)'", lambda m: f"'{renamed.get(m.group(1), m.group(1))}'", text)
+
+
+def is_thin(node: TreeNode) -> bool:
+    """A subprocess whose view adds a click but little structure: exactly one
+    child subprocess, or at most 2 nodes in total."""
+    n_sub = sum(isinstance(c, TreeNode) for c in node.children)
+    return n_sub == 1 or len(node.children) <= 2
+
+
+def cleanup_tree(root: TreeNode, max_view: int) -> tuple[int, dict[str, str]]:
+    """Flatten thin subprocesses into their parent (ADDED by us).
+
+    Bottom-up, so whole chains collapse. A thin child is replaced by its own
+    children only if the parent's view then still has at most ``max_view``
+    nodes; otherwise it is kept, so the per-view size limit is never broken.
+    Subprocess ids are renumbered afterwards (``sp::1``, ``sp::1.2``, ...).
+    Returns the number of flattened subprocesses and the old -> new id map.
+    """
+
+    def visit(node: TreeNode) -> int:
+        flattened = sum(visit(c) for c in node.children if isinstance(c, TreeNode))
+        changed = True
+        while changed:
+            changed = False
+            for i, child in enumerate(node.children):
+                if not isinstance(child, TreeNode) or not is_thin(child):
+                    continue
+                if len(node.children) - 1 + len(child.children) > max_view:
+                    continue
+                node.children[i : i + 1] = child.children
+                flattened += 1
+                changed = True
+                break
+        return flattened
+
+    flattened = visit(root)
+    renamed: dict[str, str] = {}
+    _renumber(root, "", renamed)
+    return flattened, renamed
+
+
+def _renumber(node: TreeNode, path: str, renamed: dict[str, str]) -> None:
+    counter = 0
+    for child in node.children:
+        if isinstance(child, TreeNode):
+            counter += 1
+            child_path = f"{path}.{counter}" if path else str(counter)
+            new_id = f"sp::{child_path}"
+            if child.id != new_id:
+                renamed[child.id] = new_id
+            child.id = new_id
+            _renumber(child, child_path, renamed)
 
 
 def _split_into(
@@ -274,7 +344,10 @@ def _split_into(
     path: str,
     warnings: list[str],
 ) -> None:
-    if len(activities) <= cfg.max_cluster_size:
+    # The root is split as soon as it exceeds N; a subprocess only beyond N + slack:
+    # splitting a cluster of 8-9 activities into tiny parts adds clicks, not clarity.
+    limit = cfg.max_cluster_size if depth == 0 else cfg.max_cluster_size + cfg.split_slack
+    if len(activities) <= limit:
         node.children = list(activities)
         return
     if depth >= cfg.max_depth:

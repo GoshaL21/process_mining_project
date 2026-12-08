@@ -9,7 +9,7 @@ import pytest
 from app.schemas import END_NODE_ID, ROOT_VIEW_ID, START_NODE_ID, DecomposeParams, EdgeWeights
 from decomposition import run_pipeline
 from decomposition.abstraction import view_dfg
-from decomposition.clustering import ClusteringConfig, build_activity_tree
+from decomposition.clustering import ClusteringConfig, TreeNode, build_activity_tree
 from decomposition.dfg import activity_node_id, discover_dfg
 from decomposition.weights import (
     build_similarity_graph,
@@ -82,12 +82,9 @@ def test_tree_is_a_partition_of_activities(log, algorithm, max_size) -> None:
 def test_tree_respects_size_limit_or_warns(log) -> None:
     tree, warnings = _tree(log, max_cluster_size=3, max_depth=5)
     for t in tree.subtrees():
-        if len(t.children) > 3:
+        limit = 3 if t.id == "root" else 3 + 2  # subprocesses may keep N + split_slack
+        if len(t.children) > limit:
             assert any(t.id in w for w in warnings)
-    # leaf groups never exceed N when depth allows splitting
-    for t in tree.subtrees():
-        leaf_acts = [c for c in t.children if isinstance(c, str)]
-        assert len(leaf_acts) <= 3 or any(t.id in w for w in warnings)
 
 
 def test_depth_limit(log) -> None:
@@ -260,3 +257,131 @@ def test_selection_is_deterministic_and_start_independent(log) -> None:
     assert parts(1.0) == parts(1.0)
     assert parts(0.5) == parts(1.0) == parts(2.0)
 
+
+
+# --------------------------------------------------------------------------- #
+# Hierarchy cleanup (fix 4)
+# --------------------------------------------------------------------------- #
+def _fake_split(monkeypatch, first: int) -> None:
+    """detect_communities: a 12-activity set splits into [first] + [rest];
+    anything smaller splits into halves."""
+    import decomposition.clustering as clustering
+
+    def fake(activities, sim, algorithm, resolution, seed):
+        acts = list(activities)
+        cut = first if len(acts) == 12 else len(acts) // 2
+        return [acts[:cut], acts[cut:]]
+
+    monkeypatch.setattr(clustering, "detect_communities", fake)
+
+
+def _sim(n: int):
+    from decomposition.weights import SimilarityGraph
+
+    acts = [f"a{i:02d}" for i in range(n)]
+    return SimilarityGraph(activities=acts, weights={})
+
+
+@pytest.mark.parametrize("size, split", [(8, False), (9, False), (10, True)])
+def test_subprocess_with_at_most_n_plus_2_activities_is_not_split(monkeypatch, size: int, split: bool) -> None:
+    _fake_split(monkeypatch, first=size)
+    tree = build_activity_tree(_sim(12), ClusteringConfig(max_cluster_size=7, flatten_thin=False))
+    big = tree.children[0]
+    assert isinstance(big, TreeNode) and len(big.activities()) == size
+    assert any(isinstance(c, TreeNode) for c in big.children) == split
+    if not split:
+        assert len(big.children) == size  # shown as one view
+
+
+def test_root_is_still_split_above_n(monkeypatch) -> None:
+    _fake_split(monkeypatch, first=4)
+    tree = build_activity_tree(_sim(8), ClusteringConfig(max_cluster_size=7, flatten_thin=False))
+    assert any(isinstance(c, TreeNode) for c in tree.children)  # 8 > N at the root: split
+
+
+def test_slack_zero_restores_the_old_rule(monkeypatch) -> None:
+    _fake_split(monkeypatch, first=8)
+    tree = build_activity_tree(_sim(12), ClusteringConfig(max_cluster_size=7, split_slack=0, flatten_thin=False))
+    assert any(isinstance(c, TreeNode) for c in tree.children[0].children)
+
+
+def _t(id_: str, *children):
+    return TreeNode(id=id_, children=list(children))
+
+
+def _shape(node):
+    return [(_shape(c) if isinstance(c, TreeNode) else c) for c in node.children]
+
+
+def _ids(node):
+    return [t.id for t in node.subtrees()]
+
+
+def test_flatten_subprocess_with_at_most_two_nodes() -> None:
+    from decomposition.clustering import cleanup_tree
+
+    root = _t("root", _t("sp::1", "a", "b", "c", "d"), _t("sp::2", "e", "f"))
+    flattened, _ = cleanup_tree(root, max_view=7)
+    assert flattened == 1
+    assert _shape(root) == [["a", "b", "c", "d"], "e", "f"]
+
+
+def test_flatten_subprocess_with_exactly_one_child_subprocess() -> None:
+    from decomposition.clustering import cleanup_tree
+
+    root = _t("root", _t("sp::1", _t("sp::1.1", "a", "b", "c"), "d"), _t("sp::2", "e", "f", "g"))
+    cleanup_tree(root, max_view=7)
+    assert _shape(root) == [["a", "b", "c"], "d", ["e", "f", "g"]]
+    assert _ids(root) == ["root", "sp::1", "sp::2"]  # renumbered
+
+
+def test_flatten_collapses_whole_chains_bottom_up() -> None:
+    from decomposition.clustering import cleanup_tree
+
+    root = _t("root", _t("sp::1", _t("sp::1.1", _t("sp::1.1.1", "a", "b", "c"), "d")), "e")
+    flattened, renamed = cleanup_tree(root, max_view=7)
+    assert flattened == 2
+    assert _shape(root) == [["a", "b", "c"], "d", "e"]
+    assert renamed == {"sp::1.1.1": "sp::1"}
+
+
+def test_flatten_never_breaks_the_view_size_limit() -> None:
+    from decomposition.clustering import cleanup_tree
+
+    root = _t("root", _t("sp::1", "a", "b", "c"), _t("sp::2", "d", "e"), "f")
+    flattened, _ = cleanup_tree(root, max_view=3)  # 3 - 1 + 2 = 4 > 3: keep sp::2
+    assert flattened == 0
+    assert _shape(root) == [["a", "b", "c"], ["d", "e"], "f"]
+
+
+def test_cleanup_keeps_warnings_on_final_ids(monkeypatch) -> None:
+    import decomposition.clustering as clustering
+
+    def fake(activities, sim, algorithm, resolution, seed):
+        a = list(activities)
+        if len(a) == 20:
+            return [a[:2], a[2:]]  # thin 2-activity cluster first -> flattened -> ids shift
+        return [a]  # cannot split further -> warning on the big cluster
+
+    monkeypatch.setattr(clustering, "detect_communities", fake)
+    warnings: list[str] = []
+    tree = build_activity_tree(_sim(20), ClusteringConfig(max_cluster_size=7), warnings)
+    ids = {t.id for t in tree.subtrees()}
+    assert warnings and all(any(f"'{i}'" in w for i in ids) for w in warnings)
+
+
+@pytest.mark.parametrize("name", ["repairExample.csv", "repairExample.xes", "running-example.xes"])
+def test_pipeline_has_no_thin_subprocesses(name: str) -> None:
+    from tests.conftest import SAMPLES
+
+    g = run_pipeline(load_file(SAMPLES / name, name), DecomposeParams(dataset_id="x"))
+    for sp in (n for n in g.nodes if n.type == "subprocess"):
+        kids = [n for n in g.nodes if n.parent == sp.id]
+        assert len(kids) > 2 and sum(k.type == "subprocess" for k in kids) != 1
+
+
+def test_rename_ids_does_not_chain() -> None:
+    from decomposition.clustering import rename_ids
+
+    text = "'sp::3' and 'sp::2' and 'sp::2.1'"
+    assert rename_ids(text, {"sp::3": "sp::2", "sp::2": "sp::1", "sp::2.1": "sp::1.1"}) == "'sp::2' and 'sp::1' and 'sp::1.1'"

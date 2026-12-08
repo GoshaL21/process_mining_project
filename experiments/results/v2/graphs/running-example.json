@@ -1,0 +1,601 @@
+{
+ "dataset_id": "running-example",
+ "view": "decomposed",
+ "nodes": [
+  {
+   "id": "__start__",
+   "label": "Start",
+   "type": "start",
+   "parent": null,
+   "frequency": 6,
+   "depth": 0,
+   "meta": {}
+  },
+  {
+   "id": "sp::1",
+   "label": "check ticket +3",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 24,
+   "depth": 0,
+   "meta": {
+    "num_activities": 4,
+    "activities": [
+     "check ticket",
+     "examine casually",
+     "register request",
+     "examine thoroughly"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::check ticket",
+   "label": "check ticket",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 9,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::examine casually",
+   "label": "examine casually",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 6,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::examine thoroughly",
+   "label": "examine thoroughly",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 3,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::register request",
+   "label": "register request",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 6,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::2",
+   "label": "decide +3",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 18,
+   "depth": 0,
+   "meta": {
+    "num_activities": 4,
+    "activities": [
+     "decide",
+     "pay compensation",
+     "reinitiate request",
+     "reject request"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::decide",
+   "label": "decide",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 9,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::pay compensation",
+   "label": "pay compensation",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 3,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::reinitiate request",
+   "label": "reinitiate request",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 3,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::reject request",
+   "label": "reject request",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 3,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "__end__",
+   "label": "End",
+   "type": "end",
+   "parent": null,
+   "frequency": 6,
+   "depth": 0,
+   "meta": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "act::check ticket->act::decide",
+   "source": "act::check ticket",
+   "target": "act::decide",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::register request",
+   "source": "__start__",
+   "target": "act::register request",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::examine casually->act::check ticket",
+   "source": "act::examine casually",
+   "target": "act::check ticket",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::decide->act::pay compensation",
+   "source": "act::decide",
+   "target": "act::pay compensation",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::decide->act::reinitiate request",
+   "source": "act::decide",
+   "target": "act::reinitiate request",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::decide->act::reject request",
+   "source": "act::decide",
+   "target": "act::reject request",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::register request->act::examine casually",
+   "source": "act::register request",
+   "target": "act::examine casually",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::reject request->__end__",
+   "source": "act::reject request",
+   "target": "__end__",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::pay compensation->__end__",
+   "source": "act::pay compensation",
+   "target": "__end__",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::check ticket->act::examine casually",
+   "source": "act::check ticket",
+   "target": "act::examine casually",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::examine casually->act::decide",
+   "source": "act::examine casually",
+   "target": "act::decide",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::examine thoroughly->act::check ticket",
+   "source": "act::examine thoroughly",
+   "target": "act::check ticket",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::register request->act::check ticket",
+   "source": "act::register request",
+   "target": "act::check ticket",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::check ticket->act::examine thoroughly",
+   "source": "act::check ticket",
+   "target": "act::examine thoroughly",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::examine thoroughly->act::decide",
+   "source": "act::examine thoroughly",
+   "target": "act::decide",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::register request->act::examine thoroughly",
+   "source": "act::register request",
+   "target": "act::examine thoroughly",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::reinitiate request->act::check ticket",
+   "source": "act::reinitiate request",
+   "target": "act::check ticket",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::reinitiate request->act::examine casually",
+   "source": "act::reinitiate request",
+   "target": "act::examine casually",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::reinitiate request->act::examine thoroughly",
+   "source": "act::reinitiate request",
+   "target": "act::examine thoroughly",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  }
+ ],
+ "hierarchy": {
+  "roots": [
+   "sp::1",
+   "sp::2"
+  ],
+  "children": {
+   "sp::1": [
+    "act::check ticket",
+    "act::examine casually",
+    "act::examine thoroughly",
+    "act::register request"
+   ],
+   "sp::2": [
+    "act::decide",
+    "act::pay compensation",
+    "act::reinitiate request",
+    "act::reject request"
+   ]
+  }
+ },
+ "views": {
+  "root": {
+   "id": "root",
+   "label": "Top level",
+   "node_ids": [
+    "__start__",
+    "sp::1",
+    "sp::2",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "root::sp::1->sp::2",
+     "source": "sp::1",
+     "target": "sp::2",
+     "frequency": 9,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::__start__->sp::1",
+     "source": "__start__",
+     "target": "sp::1",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->__end__",
+     "source": "sp::2",
+     "target": "__end__",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::1",
+     "source": "sp::2",
+     "target": "sp::1",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 2,
+    "num_edges": 2,
+    "density": 0.5
+   }
+  },
+  "sp::1": {
+   "id": "sp::1",
+   "label": "check ticket +3",
+   "node_ids": [
+    "__start__",
+    "act::check ticket",
+    "act::examine casually",
+    "act::examine thoroughly",
+    "act::register request",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1::__start__->act::register request",
+     "source": "__start__",
+     "target": "act::register request",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::examine casually->act::check ticket",
+     "source": "act::examine casually",
+     "target": "act::check ticket",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::check ticket->__end__",
+     "source": "act::check ticket",
+     "target": "__end__",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::register request->act::examine casually",
+     "source": "act::register request",
+     "target": "act::examine casually",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::examine thoroughly->act::check ticket",
+     "source": "act::examine thoroughly",
+     "target": "act::check ticket",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::register request->act::check ticket",
+     "source": "act::register request",
+     "target": "act::check ticket",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::check ticket->act::examine casually",
+     "source": "act::check ticket",
+     "target": "act::examine casually",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::check ticket->act::examine thoroughly",
+     "source": "act::check ticket",
+     "target": "act::examine thoroughly",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::register request->act::examine thoroughly",
+     "source": "act::register request",
+     "target": "act::examine thoroughly",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::check ticket->act::check ticket",
+     "source": "act::check ticket",
+     "target": "act::check ticket",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::examine casually->act::examine casually",
+     "source": "act::examine casually",
+     "target": "act::examine casually",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::examine casually->__end__",
+     "source": "act::examine casually",
+     "target": "__end__",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::examine thoroughly->__end__",
+     "source": "act::examine thoroughly",
+     "target": "__end__",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 4,
+    "num_edges": 9,
+    "density": 0.5625
+   }
+  },
+  "sp::2": {
+   "id": "sp::2",
+   "label": "decide +3",
+   "node_ids": [
+    "__start__",
+    "act::decide",
+    "act::pay compensation",
+    "act::reinitiate request",
+    "act::reject request",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::2::__start__->act::decide",
+     "source": "__start__",
+     "target": "act::decide",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::decide->act::reject request",
+     "source": "act::decide",
+     "target": "act::reject request",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::decide->act::pay compensation",
+     "source": "act::decide",
+     "target": "act::pay compensation",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::decide->act::reinitiate request",
+     "source": "act::decide",
+     "target": "act::reinitiate request",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::reinitiate request->act::decide",
+     "source": "act::reinitiate request",
+     "target": "act::decide",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::reject request->__end__",
+     "source": "act::reject request",
+     "target": "__end__",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::pay compensation->__end__",
+     "source": "act::pay compensation",
+     "target": "__end__",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 4,
+    "num_edges": 4,
+    "density": 0.25
+   }
+  }
+ },
+ "metrics": {
+  "num_nodes": 10,
+  "num_edges": 19,
+  "num_activities": 8,
+  "density": 0.2111,
+  "num_subprocesses": 2,
+  "hierarchy_depth": 1,
+  "top_level_nodes": 2,
+  "top_level_edges": 2,
+  "max_nodes_per_view": 4,
+  "max_edges_per_view": 9,
+  "modularity": 0.1528,
+  "crossing_edges": 6,
+  "crossing_share": 0.375,
+  "crossing_frequency_share": 0.3333,
+  "avg_clicks_to_activity": 1.0
+ },
+ "log_summary": {
+  "num_cases": 6,
+  "num_events": 42,
+  "num_activities": 8,
+  "num_variants": 6
+ },
+ "params": {
+  "dataset_id": "running-example",
+  "mode": "decomposed",
+  "weights": {
+   "directly_follows": 0.8,
+   "co_occurrence": 0.2,
+   "name_similarity": 0.0
+  },
+  "max_cluster_size": 7,
+  "max_depth": 3,
+  "activity_threshold": 0.0,
+  "edge_threshold": 0.0,
+  "algorithm": "leiden",
+  "resolution": 1.0,
+  "selection": {
+   "modularity": 1.0,
+   "crossing": 0.5,
+   "more_clusters": 0.05
+  },
+  "llm_naming": false,
+  "random_seed": 42
+ },
+ "warnings": []
+}

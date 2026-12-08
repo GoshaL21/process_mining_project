@@ -1,0 +1,1358 @@
+{
+ "dataset_id": "road_traffic",
+ "view": "decomposed",
+ "nodes": [
+  {
+   "id": "__start__",
+   "label": "Start",
+   "type": "start",
+   "parent": null,
+   "frequency": 150370,
+   "depth": 0,
+   "meta": {}
+  },
+  {
+   "id": "sp::1",
+   "label": "Insert Date Appeal to Prefecture +4",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 10779,
+   "depth": 0,
+   "meta": {
+    "num_activities": 5,
+    "activities": [
+     "Insert Date Appeal to Prefecture",
+     "Send Appeal to Prefecture",
+     "Receive Result Appeal from Prefecture",
+     "Notify Result Appeal to Offender",
+     "Appeal to Judge"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Appeal to Judge",
+   "label": "Appeal to Judge",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 555,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture",
+   "label": "Insert Date Appeal to Prefecture",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 4188,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender",
+   "label": "Notify Result Appeal to Offender",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 896,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture",
+   "label": "Receive Result Appeal from Prefecture",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 999,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Send Appeal to Prefecture",
+   "label": "Send Appeal to Prefecture",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 4141,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::2",
+   "label": "Insert Fine Notification +2",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 218733,
+   "depth": 0,
+   "meta": {
+    "num_activities": 3,
+    "activities": [
+     "Add penalty",
+     "Insert Fine Notification",
+     "Send for Credit Collection"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Add penalty",
+   "label": "Add penalty",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 79860,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Insert Fine Notification",
+   "label": "Insert Fine Notification",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 79860,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Send for Credit Collection",
+   "label": "Send for Credit Collection",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 59013,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::3",
+   "label": "Create Fine +2",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 331958,
+   "depth": 0,
+   "meta": {
+    "num_activities": 3,
+    "activities": [
+     "Create Fine",
+     "Send Fine",
+     "Payment"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::Create Fine",
+   "label": "Create Fine",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 150370,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Payment",
+   "label": "Payment",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 77601,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::Send Fine",
+   "label": "Send Fine",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 103987,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "__end__",
+   "label": "End",
+   "type": "end",
+   "parent": null,
+   "frequency": 150370,
+   "depth": 0,
+   "meta": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "__start__->act::Create Fine",
+   "source": "__start__",
+   "target": "act::Create Fine",
+   "frequency": 150370,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Create Fine->act::Send Fine",
+   "source": "act::Create Fine",
+   "target": "act::Send Fine",
+   "frequency": 103392,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Fine->act::Insert Fine Notification",
+   "source": "act::Send Fine",
+   "target": "act::Insert Fine Notification",
+   "frequency": 79757,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Fine Notification->act::Add penalty",
+   "source": "act::Insert Fine Notification",
+   "target": "act::Add penalty",
+   "frequency": 72334,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->__end__",
+   "source": "act::Payment",
+   "target": "__end__",
+   "frequency": 67201,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send for Credit Collection->__end__",
+   "source": "act::Send for Credit Collection",
+   "target": "__end__",
+   "frequency": 58997,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Send for Credit Collection",
+   "source": "act::Add penalty",
+   "target": "act::Send for Credit Collection",
+   "frequency": 57182,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Create Fine->act::Payment",
+   "source": "act::Create Fine",
+   "target": "act::Payment",
+   "frequency": 46952,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Fine->__end__",
+   "source": "act::Send Fine",
+   "target": "__end__",
+   "frequency": 20755,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Payment",
+   "source": "act::Add penalty",
+   "target": "act::Payment",
+   "frequency": 18621,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Payment",
+   "source": "act::Payment",
+   "target": "act::Payment",
+   "frequency": 4306,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Add penalty",
+   "source": "act::Payment",
+   "target": "act::Add penalty",
+   "frequency": 3902,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Fine Notification->act::Payment",
+   "source": "act::Insert Fine Notification",
+   "target": "act::Payment",
+   "frequency": 3891,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Fine Notification->act::Insert Date Appeal to Prefecture",
+   "source": "act::Insert Fine Notification",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 3327,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Fine->act::Payment",
+   "source": "act::Send Fine",
+   "target": "act::Payment",
+   "frequency": 3300,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->__end__",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "__end__",
+   "frequency": 3144,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Add penalty",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Add penalty",
+   "frequency": 2933,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Send Appeal to Prefecture",
+   "source": "act::Add penalty",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 2915,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Send for Credit Collection",
+   "source": "act::Payment",
+   "target": "act::Send for Credit Collection",
+   "frequency": 1538,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Send Appeal to Prefecture",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 1159,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Notify Result Appeal to Offender",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Notify Result Appeal to Offender",
+   "frequency": 829,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Insert Date Appeal to Prefecture",
+   "source": "act::Add penalty",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 658,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Receive Result Appeal from Prefecture",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 606,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Send Fine",
+   "source": "act::Payment",
+   "target": "act::Send Fine",
+   "frequency": 569,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->act::Payment",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "act::Payment",
+   "frequency": 391,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Receive Result Appeal from Prefecture",
+   "source": "act::Add penalty",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 351,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Add penalty",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Add penalty",
+   "frequency": 347,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Fine Notification->act::Appeal to Judge",
+   "source": "act::Insert Fine Notification",
+   "target": "act::Appeal to Judge",
+   "frequency": 290,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Add penalty",
+   "source": "act::Appeal to Judge",
+   "target": "act::Add penalty",
+   "frequency": 281,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->act::Send for Credit Collection",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "act::Send for Credit Collection",
+   "frequency": 257,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Fine->act::Insert Date Appeal to Prefecture",
+   "source": "act::Send Fine",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 161,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->act::Appeal to Judge",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "act::Appeal to Judge",
+   "frequency": 145,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->__end__",
+   "source": "act::Appeal to Judge",
+   "target": "__end__",
+   "frequency": 134,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->__end__",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "__end__",
+   "frequency": 86,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Appeal to Judge",
+   "source": "act::Add penalty",
+   "target": "act::Appeal to Judge",
+   "frequency": 80,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Insert Fine Notification",
+   "source": "act::Payment",
+   "target": "act::Insert Fine Notification",
+   "frequency": 74,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Payment",
+   "source": "act::Appeal to Judge",
+   "target": "act::Payment",
+   "frequency": 70,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Add penalty->act::Notify Result Appeal to Offender",
+   "source": "act::Add penalty",
+   "target": "act::Notify Result Appeal to Offender",
+   "frequency": 53,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->__end__",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "__end__",
+   "frequency": 53,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Add penalty",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Add penalty",
+   "frequency": 51,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Payment",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Payment",
+   "frequency": 36,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Receive Result Appeal from Prefecture",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 35,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Send for Credit Collection",
+   "source": "act::Appeal to Judge",
+   "target": "act::Send for Credit Collection",
+   "frequency": 32,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Insert Fine Notification",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Insert Fine Notification",
+   "frequency": 25,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Create Fine->act::Insert Date Appeal to Prefecture",
+   "source": "act::Create Fine",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 22,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Payment",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Payment",
+   "frequency": 20,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Fine Notification->act::Send Appeal to Prefecture",
+   "source": "act::Insert Fine Notification",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 16,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send for Credit Collection->act::Send Appeal to Prefecture",
+   "source": "act::Send for Credit Collection",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 16,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Insert Date Appeal to Prefecture",
+   "source": "act::Appeal to Judge",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 15,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Send Fine",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Send Fine",
+   "frequency": 15,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Send Appeal to Prefecture",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 15,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Payment",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Payment",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Appeal to Judge",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Appeal to Judge",
+   "frequency": 13,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->act::Add penalty",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "act::Add penalty",
+   "frequency": 12,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Fine->act::Appeal to Judge",
+   "source": "act::Send Fine",
+   "target": "act::Appeal to Judge",
+   "frequency": 10,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Notify Result Appeal to Offender",
+   "source": "act::Appeal to Judge",
+   "target": "act::Notify Result Appeal to Offender",
+   "frequency": 9,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Send Appeal to Prefecture",
+   "source": "act::Appeal to Judge",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 9,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Date Appeal to Prefecture->act::Appeal to Judge",
+   "source": "act::Insert Date Appeal to Prefecture",
+   "target": "act::Appeal to Judge",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Send Fine",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Send Fine",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Send Fine",
+   "source": "act::Appeal to Judge",
+   "target": "act::Send Fine",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Create Fine->act::Appeal to Judge",
+   "source": "act::Create Fine",
+   "target": "act::Appeal to Judge",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Send Appeal to Prefecture",
+   "source": "act::Payment",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Appeal to Judge",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Appeal to Judge",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Insert Fine Notification",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Insert Fine Notification",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Notify Result Appeal to Offender",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Notify Result Appeal to Offender",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Fine->act::Send Appeal to Prefecture",
+   "source": "act::Send Fine",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->act::Send Appeal to Prefecture",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "act::Send Appeal to Prefecture",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Send for Credit Collection",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Send for Credit Collection",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Insert Fine Notification->act::Receive Result Appeal from Prefecture",
+   "source": "act::Insert Fine Notification",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Notify Result Appeal to Offender->act::Receive Result Appeal from Prefecture",
+   "source": "act::Notify Result Appeal to Offender",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Appeal to Judge",
+   "source": "act::Payment",
+   "target": "act::Appeal to Judge",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Insert Date Appeal to Prefecture",
+   "source": "act::Payment",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Receive Result Appeal from Prefecture",
+   "source": "act::Payment",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Send Appeal to Prefecture->act::Insert Date Appeal to Prefecture",
+   "source": "act::Send Appeal to Prefecture",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Appeal to Judge->act::Receive Result Appeal from Prefecture",
+   "source": "act::Appeal to Judge",
+   "target": "act::Receive Result Appeal from Prefecture",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Payment->act::Notify Result Appeal to Offender",
+   "source": "act::Payment",
+   "target": "act::Notify Result Appeal to Offender",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Insert Date Appeal to Prefecture",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Insert Date Appeal to Prefecture",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::Receive Result Appeal from Prefecture->act::Send for Credit Collection",
+   "source": "act::Receive Result Appeal from Prefecture",
+   "target": "act::Send for Credit Collection",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  }
+ ],
+ "hierarchy": {
+  "roots": [
+   "sp::1",
+   "sp::2",
+   "sp::3"
+  ],
+  "children": {
+   "sp::1": [
+    "act::Appeal to Judge",
+    "act::Insert Date Appeal to Prefecture",
+    "act::Notify Result Appeal to Offender",
+    "act::Receive Result Appeal from Prefecture",
+    "act::Send Appeal to Prefecture"
+   ],
+   "sp::2": [
+    "act::Add penalty",
+    "act::Insert Fine Notification",
+    "act::Send for Credit Collection"
+   ],
+   "sp::3": [
+    "act::Create Fine",
+    "act::Payment",
+    "act::Send Fine"
+   ]
+  }
+ },
+ "views": {
+  "root": {
+   "id": "root",
+   "label": "Top level",
+   "node_ids": [
+    "__start__",
+    "sp::1",
+    "sp::2",
+    "sp::3",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "root::__start__->sp::3",
+     "source": "__start__",
+     "target": "sp::3",
+     "frequency": 150370,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->__end__",
+     "source": "sp::3",
+     "target": "__end__",
+     "frequency": 87956,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::2",
+     "source": "sp::3",
+     "target": "sp::2",
+     "frequency": 85271,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->__end__",
+     "source": "sp::2",
+     "target": "__end__",
+     "frequency": 58997,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::3",
+     "source": "sp::2",
+     "target": "sp::3",
+     "frequency": 22512,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::1",
+     "source": "sp::2",
+     "target": "sp::1",
+     "frequency": 7708,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::2",
+     "source": "sp::1",
+     "target": "sp::2",
+     "frequency": 3946,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->__end__",
+     "source": "sp::1",
+     "target": "__end__",
+     "frequency": 3417,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::3",
+     "source": "sp::1",
+     "target": "sp::3",
+     "frequency": 557,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::1",
+     "source": "sp::3",
+     "target": "sp::1",
+     "frequency": 212,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 6,
+    "density": 0.6667
+   }
+  },
+  "sp::1": {
+   "id": "sp::1",
+   "label": "Insert Date Appeal to Prefecture +4",
+   "node_ids": [
+    "__start__",
+    "act::Appeal to Judge",
+    "act::Insert Date Appeal to Prefecture",
+    "act::Notify Result Appeal to Offender",
+    "act::Receive Result Appeal from Prefecture",
+    "act::Send Appeal to Prefecture",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1::__start__->act::Insert Date Appeal to Prefecture",
+     "source": "__start__",
+     "target": "act::Insert Date Appeal to Prefecture",
+     "frequency": 4166,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Insert Date Appeal to Prefecture->act::Send Appeal to Prefecture",
+     "source": "act::Insert Date Appeal to Prefecture",
+     "target": "act::Send Appeal to Prefecture",
+     "frequency": 4091,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Send Appeal to Prefecture->__end__",
+     "source": "act::Send Appeal to Prefecture",
+     "target": "__end__",
+     "frequency": 3211,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Send Appeal to Prefecture->act::Receive Result Appeal from Prefecture",
+     "source": "act::Send Appeal to Prefecture",
+     "target": "act::Receive Result Appeal from Prefecture",
+     "frequency": 913,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Receive Result Appeal from Prefecture->act::Notify Result Appeal to Offender",
+     "source": "act::Receive Result Appeal from Prefecture",
+     "target": "act::Notify Result Appeal to Offender",
+     "frequency": 878,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Notify Result Appeal to Offender->__end__",
+     "source": "act::Notify Result Appeal to Offender",
+     "target": "__end__",
+     "frequency": 728,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Appeal to Judge->__end__",
+     "source": "act::Appeal to Judge",
+     "target": "__end__",
+     "frequency": 515,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Appeal to Judge",
+     "source": "__start__",
+     "target": "act::Appeal to Judge",
+     "frequency": 381,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Notify Result Appeal to Offender->act::Appeal to Judge",
+     "source": "act::Notify Result Appeal to Offender",
+     "target": "act::Appeal to Judge",
+     "frequency": 148,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Receive Result Appeal from Prefecture->__end__",
+     "source": "act::Receive Result Appeal from Prefecture",
+     "target": "__end__",
+     "frequency": 92,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Insert Date Appeal to Prefecture->act::Receive Result Appeal from Prefecture",
+     "source": "act::Insert Date Appeal to Prefecture",
+     "target": "act::Receive Result Appeal from Prefecture",
+     "frequency": 68,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Insert Date Appeal to Prefecture->__end__",
+     "source": "act::Insert Date Appeal to Prefecture",
+     "target": "__end__",
+     "frequency": 21,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Notify Result Appeal to Offender->act::Send Appeal to Prefecture",
+     "source": "act::Notify Result Appeal to Offender",
+     "target": "act::Send Appeal to Prefecture",
+     "frequency": 18,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Appeal to Judge->act::Insert Date Appeal to Prefecture",
+     "source": "act::Appeal to Judge",
+     "target": "act::Insert Date Appeal to Prefecture",
+     "frequency": 17,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Receive Result Appeal from Prefecture->act::Send Appeal to Prefecture",
+     "source": "act::Receive Result Appeal from Prefecture",
+     "target": "act::Send Appeal to Prefecture",
+     "frequency": 15,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Receive Result Appeal from Prefecture",
+     "source": "__start__",
+     "target": "act::Receive Result Appeal from Prefecture",
+     "frequency": 15,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Receive Result Appeal from Prefecture->act::Appeal to Judge",
+     "source": "act::Receive Result Appeal from Prefecture",
+     "target": "act::Appeal to Judge",
+     "frequency": 13,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Appeal to Judge->act::Send Appeal to Prefecture",
+     "source": "act::Appeal to Judge",
+     "target": "act::Send Appeal to Prefecture",
+     "frequency": 13,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Appeal to Judge->act::Notify Result Appeal to Offender",
+     "source": "act::Appeal to Judge",
+     "target": "act::Notify Result Appeal to Offender",
+     "frequency": 9,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Send Appeal to Prefecture->act::Notify Result Appeal to Offender",
+     "source": "act::Send Appeal to Prefecture",
+     "target": "act::Notify Result Appeal to Offender",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Insert Date Appeal to Prefecture->act::Appeal to Judge",
+     "source": "act::Insert Date Appeal to Prefecture",
+     "target": "act::Appeal to Judge",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Send Appeal to Prefecture->act::Appeal to Judge",
+     "source": "act::Send Appeal to Prefecture",
+     "target": "act::Appeal to Judge",
+     "frequency": 5,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Send Appeal to Prefecture->act::Insert Date Appeal to Prefecture",
+     "source": "act::Send Appeal to Prefecture",
+     "target": "act::Insert Date Appeal to Prefecture",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Send Appeal to Prefecture",
+     "source": "__start__",
+     "target": "act::Send Appeal to Prefecture",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Notify Result Appeal to Offender->act::Receive Result Appeal from Prefecture",
+     "source": "act::Notify Result Appeal to Offender",
+     "target": "act::Receive Result Appeal from Prefecture",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Appeal to Judge->act::Receive Result Appeal from Prefecture",
+     "source": "act::Appeal to Judge",
+     "target": "act::Receive Result Appeal from Prefecture",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::Receive Result Appeal from Prefecture->act::Insert Date Appeal to Prefecture",
+     "source": "act::Receive Result Appeal from Prefecture",
+     "target": "act::Insert Date Appeal to Prefecture",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::Notify Result Appeal to Offender",
+     "source": "__start__",
+     "target": "act::Notify Result Appeal to Offender",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 5,
+    "num_edges": 18,
+    "density": 0.72
+   }
+  },
+  "sp::2": {
+   "id": "sp::2",
+   "label": "Insert Fine Notification +2",
+   "node_ids": [
+    "__start__",
+    "act::Add penalty",
+    "act::Insert Fine Notification",
+    "act::Send for Credit Collection",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::2::act::Insert Fine Notification->act::Add penalty",
+     "source": "act::Insert Fine Notification",
+     "target": "act::Add penalty",
+     "frequency": 79860,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::Insert Fine Notification",
+     "source": "__start__",
+     "target": "act::Insert Fine Notification",
+     "frequency": 79860,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Add penalty->act::Send for Credit Collection",
+     "source": "act::Add penalty",
+     "target": "act::Send for Credit Collection",
+     "frequency": 59013,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Send for Credit Collection->__end__",
+     "source": "act::Send for Credit Collection",
+     "target": "__end__",
+     "frequency": 59013,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::Add penalty->__end__",
+     "source": "act::Add penalty",
+     "target": "__end__",
+     "frequency": 20847,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 2,
+    "density": 0.2222
+   }
+  },
+  "sp::3": {
+   "id": "sp::3",
+   "label": "Create Fine +2",
+   "node_ids": [
+    "__start__",
+    "act::Create Fine",
+    "act::Payment",
+    "act::Send Fine",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::3::__start__->act::Create Fine",
+     "source": "__start__",
+     "target": "act::Create Fine",
+     "frequency": 150370,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Create Fine->act::Send Fine",
+     "source": "act::Create Fine",
+     "target": "act::Send Fine",
+     "frequency": 103418,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Send Fine->__end__",
+     "source": "act::Send Fine",
+     "target": "__end__",
+     "frequency": 81067,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Payment->__end__",
+     "source": "act::Payment",
+     "target": "__end__",
+     "frequency": 69303,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Create Fine->act::Payment",
+     "source": "act::Create Fine",
+     "target": "act::Payment",
+     "frequency": 46952,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Send Fine->act::Payment",
+     "source": "act::Send Fine",
+     "target": "act::Payment",
+     "frequency": 22920,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Payment->act::Payment",
+     "source": "act::Payment",
+     "target": "act::Payment",
+     "frequency": 7729,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::Payment->act::Send Fine",
+     "source": "act::Payment",
+     "target": "act::Send Fine",
+     "frequency": 569,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 5,
+    "density": 0.5556
+   }
+  }
+ },
+ "metrics": {
+  "num_nodes": 13,
+  "num_edges": 78,
+  "num_activities": 11,
+  "density": 0.5,
+  "num_subprocesses": 3,
+  "hierarchy_depth": 1,
+  "top_level_nodes": 3,
+  "top_level_edges": 6,
+  "max_nodes_per_view": 5,
+  "max_edges_per_view": 18,
+  "modularity": 0.2249,
+  "crossing_edges": 45,
+  "crossing_share": 0.6429,
+  "crossing_frequency_share": 0.2924,
+  "avg_clicks_to_activity": 1.0
+ },
+ "log_summary": {
+  "num_cases": 150370,
+  "num_events": 561470,
+  "num_activities": 11,
+  "num_variants": 231
+ },
+ "params": {
+  "dataset_id": "road_traffic",
+  "mode": "decomposed",
+  "weights": {
+   "directly_follows": 0.8,
+   "co_occurrence": 0.2,
+   "name_similarity": 0.0
+  },
+  "max_cluster_size": 7,
+  "max_depth": 3,
+  "activity_threshold": 0.0,
+  "edge_threshold": 0.0,
+  "algorithm": "leiden",
+  "resolution": 1.0,
+  "selection": {
+   "modularity": 1.0,
+   "crossing": 0.5,
+   "more_clusters": 0.05
+  },
+  "llm_naming": false,
+  "random_seed": 42
+ },
+ "warnings": []
+}

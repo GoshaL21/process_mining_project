@@ -50,3 +50,10 @@ size = "large"
 # 314,097): about a dozen rare changes and SRM states (2-244 events each) that
 # otherwise end up in grab-bag clusters (see RESULTS.md, baseline).
 activity_threshold = 0.001
+
+[[log]]
+# Same file without the activity filter: separates the effect of the filter
+# from the effect of the method changes when comparing with the baseline.
+name = "bpi2019_nofilter"
+path = "data/logs/bpi2019/BPI_Challenge_2019.xes"
+size = "large"

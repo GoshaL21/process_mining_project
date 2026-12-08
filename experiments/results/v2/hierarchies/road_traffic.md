@@ -1,0 +1,16 @@
+## road_traffic
+
+- **Insert Date Appeal to Prefecture +4** (`sp::1`, 5 activities, view: 5 nodes / 18 edges)
+  - Appeal to Judge (555)
+  - Insert Date Appeal to Prefecture (4188)
+  - Notify Result Appeal to Offender (896)
+  - Receive Result Appeal from Prefecture (999)
+  - Send Appeal to Prefecture (4141)
+- **Insert Fine Notification +2** (`sp::2`, 3 activities, view: 3 nodes / 2 edges)
+  - Add penalty (79860)
+  - Insert Fine Notification (79860)
+  - Send for Credit Collection (59013)
+- **Create Fine +2** (`sp::3`, 3 activities, view: 3 nodes / 5 edges)
+  - Create Fine (150370)
+  - Payment (77601)
+  - Send Fine (103987)

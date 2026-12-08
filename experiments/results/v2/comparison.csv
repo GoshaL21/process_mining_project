@@ -1,0 +1,89 @@
+log,metric,baseline,new
+repairExample,Activities,8,8
+repairExample,Top-level nodes / edges,2 / 1,3 / 2
+repairExample,Max nodes / edges per view,6 / 15,6 / 15
+repairExample,Subprocesses,2,1
+repairExample,Hierarchy depth,1,1
+repairExample,Avg. clicks to an activity,1.00,0.75
+repairExample,Modularity Q,0.21,0.07
+repairExample,Crossing DF edges (share),16 %,16 %
+repairExample,Crossing transitions (weighted share),17 %,17 %
+repairExample,"Runtime, first import (s)",0.1,0.1
+repairExample,"Runtime, cached import (s)",–,0.1
+running-example,Activities,8,8
+running-example,Top-level nodes / edges,2 / 2,2 / 2
+running-example,Max nodes / edges per view,4 / 9,4 / 9
+running-example,Subprocesses,2,2
+running-example,Hierarchy depth,1,1
+running-example,Avg. clicks to an activity,1.00,1.00
+running-example,Modularity Q,0.15,0.15
+running-example,Crossing DF edges (share),38 %,38 %
+running-example,Crossing transitions (weighted share),33 %,33 %
+running-example,"Runtime, first import (s)",0.0,0.1
+running-example,"Runtime, cached import (s)",–,0.0
+sepsis,Activities,16,16
+sepsis,Top-level nodes / edges,3 / 6,3 / 6
+sepsis,Max nodes / edges per view,4 / 9,4 / 9
+sepsis,Subprocesses,6,5
+sepsis,Hierarchy depth,2,2
+sepsis,Avg. clicks to an activity,1.62,1.50
+sepsis,Modularity Q,0.27,0.27
+sepsis,Crossing DF edges (share),78 %,78 %
+sepsis,Crossing transitions (weighted share),32 %,32 %
+sepsis,"Runtime, first import (s)",0.5,0.5
+sepsis,"Runtime, cached import (s)",–,0.1
+road_traffic,Activities,11,11
+road_traffic,Top-level nodes / edges,3 / 6,3 / 6
+road_traffic,Max nodes / edges per view,5 / 18,5 / 18
+road_traffic,Subprocesses,3,3
+road_traffic,Hierarchy depth,1,1
+road_traffic,Avg. clicks to an activity,1.00,1.00
+road_traffic,Modularity Q,0.22,0.22
+road_traffic,Crossing DF edges (share),64 %,64 %
+road_traffic,Crossing transitions (weighted share),29 %,29 %
+road_traffic,"Runtime, first import (s)",22.2,20.4
+road_traffic,"Runtime, cached import (s)",–,5.4
+bpi2012,Activities,23,23
+bpi2012,Top-level nodes / edges,3 / 6,3 / 6
+bpi2012,Max nodes / edges per view,7 / 40,9 / 40
+bpi2012,Subprocesses,6,3
+bpi2012,Hierarchy depth,2,1
+bpi2012,Avg. clicks to an activity,1.39,1.00
+bpi2012,Modularity Q,0.43,0.43
+bpi2012,Crossing DF edges (share),47 %,38 %
+bpi2012,Crossing transitions (weighted share),26 %,14 %
+bpi2012,"Runtime, first import (s)",7.2,6.8
+bpi2012,"Runtime, cached import (s)",–,1.0
+bpi2017,Activities,24,24
+bpi2017,Top-level nodes / edges,3 / 6,3 / 6
+bpi2017,Max nodes / edges per view,7 / 27,7 / 27
+bpi2017,Subprocesses,7,5
+bpi2017,Hierarchy depth,2,2
+bpi2017,Avg. clicks to an activity,1.50,1.33
+bpi2017,Modularity Q,0.50,0.50
+bpi2017,Crossing DF edges (share),66 %,65 %
+bpi2017,Crossing transitions (weighted share),21 %,21 %
+bpi2017,"Runtime, first import (s)",41.7,39.6
+bpi2017,"Runtime, cached import (s)",–,2.9
+bpi2019,Activities,42,30
+bpi2019,Top-level nodes / edges,4 / 8,4 / 12
+bpi2019,Max nodes / edges per view,7 / 26,7 / 26
+bpi2019,Subprocesses,14,7
+bpi2019,Hierarchy depth,3,2
+bpi2019,Avg. clicks to an activity,2.17,1.43
+bpi2019,Modularity Q,0.02,0.20
+bpi2019,Crossing DF edges (share),80 %,75 %
+bpi2019,Crossing transitions (weighted share),27 %,27 %
+bpi2019,"Runtime, first import (s)",80.0,70.0
+bpi2019,"Runtime, cached import (s)",–,13.5
+bpi2019_nofilter,Activities,42,42
+bpi2019_nofilter,Top-level nodes / edges,4 / 8,7 / 25
+bpi2019_nofilter,Max nodes / edges per view,7 / 26,7 / 26
+bpi2019_nofilter,Subprocesses,14,11
+bpi2019_nofilter,Hierarchy depth,3,2
+bpi2019_nofilter,Avg. clicks to an activity,2.17,1.41
+bpi2019_nofilter,Modularity Q,0.02,0.20
+bpi2019_nofilter,Crossing DF edges (share),80 %,78 %
+bpi2019_nofilter,Crossing transitions (weighted share),27 %,27 %
+bpi2019_nofilter,"Runtime, first import (s)",80.0,–
+bpi2019_nofilter,"Runtime, cached import (s)",–,15.4

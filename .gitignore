@@ -25,6 +25,7 @@ data/*
 .DS_Store
 screenshots/
 !experiments/results/screenshots/
+!experiments/results/*/screenshots/
 
 # LLM name cache (local, makes the demo repeatable)
 .cache/

@@ -1,0 +1,2670 @@
+{
+ "dataset_id": "bpi2012",
+ "view": "decomposed",
+ "nodes": [
+  {
+   "id": "__start__",
+   "label": "Start",
+   "type": "start",
+   "parent": null,
+   "frequency": 13087,
+   "depth": 0,
+   "meta": {}
+  },
+  {
+   "id": "sp::1",
+   "label": "W_Completeren aanvraag +8",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 84623,
+   "depth": 0,
+   "meta": {
+    "num_activities": 9,
+    "activities": [
+     "W_Completeren aanvraag",
+     "W_Nabellen offertes",
+     "O_CREATED",
+     "O_SELECTED",
+     "O_SENT",
+     "A_ACCEPTED",
+     "A_FINALIZED",
+     "O_CANCELLED",
+     "A_CANCELLED"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_ACCEPTED",
+   "label": "A_ACCEPTED",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 5113,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_CANCELLED",
+   "label": "A_CANCELLED",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 2807,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_FINALIZED",
+   "label": "A_FINALIZED",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 5015,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_CANCELLED",
+   "label": "O_CANCELLED",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 3655,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_CREATED",
+   "label": "O_CREATED",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 7030,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_SELECTED",
+   "label": "O_SELECTED",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 7030,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_SENT",
+   "label": "O_SENT",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 7030,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Completeren aanvraag",
+   "label": "W_Completeren aanvraag",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 23967,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Nabellen offertes",
+   "label": "W_Nabellen offertes",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 22976,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::2",
+   "label": "W_Nabellen incomplete dossiers +6",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 31737,
+   "depth": 0,
+   "meta": {
+    "num_activities": 7,
+    "activities": [
+     "W_Nabellen incomplete dossiers",
+     "W_Valideren aanvraag",
+     "O_SENT_BACK",
+     "A_ACTIVATED",
+     "A_APPROVED",
+     "A_REGISTERED",
+     "O_ACCEPTED"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_ACTIVATED",
+   "label": "A_ACTIVATED",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 2246,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_APPROVED",
+   "label": "A_APPROVED",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 2246,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_REGISTERED",
+   "label": "A_REGISTERED",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 2246,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_ACCEPTED",
+   "label": "O_ACCEPTED",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 2243,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_SENT_BACK",
+   "label": "O_SENT_BACK",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 3454,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers",
+   "label": "W_Nabellen incomplete dossiers",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 11407,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Valideren aanvraag",
+   "label": "W_Valideren aanvraag",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 7895,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::3",
+   "label": "A_SUBMITTED +6",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 48146,
+   "depth": 0,
+   "meta": {
+    "num_activities": 7,
+    "activities": [
+     "A_PARTLYSUBMITTED",
+     "A_SUBMITTED",
+     "A_DECLINED",
+     "A_PREACCEPTED",
+     "W_Afhandelen leads",
+     "O_DECLINED",
+     "W_Beoordelen fraude"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_DECLINED",
+   "label": "A_DECLINED",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 7635,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_PARTLYSUBMITTED",
+   "label": "A_PARTLYSUBMITTED",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 13087,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_PREACCEPTED",
+   "label": "A_PREACCEPTED",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 7367,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_SUBMITTED",
+   "label": "A_SUBMITTED",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 13087,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_DECLINED",
+   "label": "O_DECLINED",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 802,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Afhandelen leads",
+   "label": "W_Afhandelen leads",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 5898,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Beoordelen fraude",
+   "label": "W_Beoordelen fraude",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 270,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "__end__",
+   "label": "End",
+   "type": "end",
+   "parent": null,
+   "frequency": 13087,
+   "depth": 0,
+   "meta": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "act::W_Nabellen offertes->act::W_Nabellen offertes",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 13521,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_SUBMITTED->act::A_PARTLYSUBMITTED",
+   "source": "act::A_SUBMITTED",
+   "target": "act::A_PARTLYSUBMITTED",
+   "frequency": 13087,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::A_SUBMITTED",
+   "source": "__start__",
+   "target": "act::A_SUBMITTED",
+   "frequency": 13087,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::W_Completeren aanvraag",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 12619,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::W_Nabellen incomplete dossiers",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 8620,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CREATED->act::O_SENT",
+   "source": "act::O_CREATED",
+   "target": "act::O_SENT",
+   "frequency": 7030,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PARTLYSUBMITTED->act::A_PREACCEPTED",
+   "source": "act::A_PARTLYSUBMITTED",
+   "target": "act::A_PREACCEPTED",
+   "frequency": 6959,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PARTLYSUBMITTED->act::A_DECLINED",
+   "source": "act::A_PARTLYSUBMITTED",
+   "target": "act::A_DECLINED",
+   "frequency": 5301,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SENT->act::W_Completeren aanvraag",
+   "source": "act::O_SENT",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 5015,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::W_Nabellen offertes",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 3554,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->__end__",
+   "source": "act::A_DECLINED",
+   "target": "__end__",
+   "frequency": 3429,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SENT_BACK->act::W_Nabellen offertes",
+   "source": "act::O_SENT_BACK",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 3254,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SELECTED->act::O_CREATED",
+   "source": "act::O_SELECTED",
+   "target": "act::O_CREATED",
+   "frequency": 3149,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_FINALIZED->act::O_CREATED",
+   "source": "act::A_FINALIZED",
+   "target": "act::O_CREATED",
+   "frequency": 2907,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SELECTED->act::A_FINALIZED",
+   "source": "act::O_SELECTED",
+   "target": "act::A_FINALIZED",
+   "frequency": 2907,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACCEPTED->act::O_SELECTED",
+   "source": "act::A_ACCEPTED",
+   "target": "act::O_SELECTED",
+   "frequency": 2879,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PREACCEPTED->act::W_Completeren aanvraag",
+   "source": "act::A_PREACCEPTED",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 2793,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->__end__",
+   "source": "act::W_Valideren aanvraag",
+   "target": "__end__",
+   "frequency": 2749,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::A_ACCEPTED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::A_ACCEPTED",
+   "frequency": 2737,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::O_SENT_BACK",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::O_SENT_BACK",
+   "frequency": 2693,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PREACCEPTED->act::W_Afhandelen leads",
+   "source": "act::A_PREACCEPTED",
+   "target": "act::W_Afhandelen leads",
+   "frequency": 2515,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::W_Afhandelen leads",
+   "source": "act::A_DECLINED",
+   "target": "act::W_Afhandelen leads",
+   "frequency": 2234,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->__end__",
+   "source": "act::W_Afhandelen leads",
+   "target": "__end__",
+   "frequency": 2234,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::W_Valideren aanvraag",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 2114,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_FINALIZED->act::O_SELECTED",
+   "source": "act::A_FINALIZED",
+   "target": "act::O_SELECTED",
+   "frequency": 2108,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACCEPTED->act::A_FINALIZED",
+   "source": "act::A_ACCEPTED",
+   "target": "act::A_FINALIZED",
+   "frequency": 2089,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::W_Nabellen incomplete dossiers",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 1988,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->__end__",
+   "source": "act::W_Completeren aanvraag",
+   "target": "__end__",
+   "frequency": 1939,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::W_Valideren aanvraag",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 1928,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PREACCEPTED->act::A_ACCEPTED",
+   "source": "act::A_PREACCEPTED",
+   "target": "act::A_ACCEPTED",
+   "frequency": 1765,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SENT->act::W_Nabellen offertes",
+   "source": "act::O_SENT",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 1619,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::W_Completeren aanvraag",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 1597,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->__end__",
+   "source": "act::W_Nabellen offertes",
+   "target": "__end__",
+   "frequency": 1291,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::O_CANCELLED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::O_CANCELLED",
+   "frequency": 1133,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::W_Completeren aanvraag",
+   "source": "act::A_DECLINED",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 1113,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->act::O_SELECTED",
+   "source": "act::O_CANCELLED",
+   "target": "act::O_SELECTED",
+   "frequency": 1041,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::A_CANCELLED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::A_CANCELLED",
+   "frequency": 989,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->act::O_CREATED",
+   "source": "act::O_CANCELLED",
+   "target": "act::O_CREATED",
+   "frequency": 974,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SELECTED->act::O_CANCELLED",
+   "source": "act::O_SELECTED",
+   "target": "act::O_CANCELLED",
+   "frequency": 974,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACTIVATED->act::W_Valideren aanvraag",
+   "source": "act::A_ACTIVATED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 941,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::W_Valideren aanvraag",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 879,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_CANCELLED->act::O_CANCELLED",
+   "source": "act::A_CANCELLED",
+   "target": "act::O_CANCELLED",
+   "frequency": 864,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_APPROVED->act::A_ACTIVATED",
+   "source": "act::A_APPROVED",
+   "target": "act::A_ACTIVATED",
+   "frequency": 789,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_ACCEPTED->act::A_REGISTERED",
+   "source": "act::O_ACCEPTED",
+   "target": "act::A_REGISTERED",
+   "frequency": 771,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->act::A_CANCELLED",
+   "source": "act::O_CANCELLED",
+   "target": "act::A_CANCELLED",
+   "frequency": 767,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PARTLYSUBMITTED->act::W_Afhandelen leads",
+   "source": "act::A_PARTLYSUBMITTED",
+   "target": "act::W_Afhandelen leads",
+   "frequency": 760,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_CANCELLED->act::W_Completeren aanvraag",
+   "source": "act::A_CANCELLED",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 750,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::A_CANCELLED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::A_CANCELLED",
+   "frequency": 732,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::A_DECLINED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::A_DECLINED",
+   "frequency": 685,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_APPROVED->act::A_REGISTERED",
+   "source": "act::A_APPROVED",
+   "target": "act::A_REGISTERED",
+   "frequency": 682,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_REGISTERED->act::A_ACTIVATED",
+   "source": "act::A_REGISTERED",
+   "target": "act::A_ACTIVATED",
+   "frequency": 670,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_CANCELLED->__end__",
+   "source": "act::A_CANCELLED",
+   "target": "__end__",
+   "frequency": 655,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_ACCEPTED->act::A_APPROVED",
+   "source": "act::O_ACCEPTED",
+   "target": "act::A_APPROVED",
+   "frequency": 654,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::A_ACCEPTED",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::A_ACCEPTED",
+   "frequency": 611,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_REGISTERED->act::W_Valideren aanvraag",
+   "source": "act::A_REGISTERED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 604,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::A_DECLINED",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::A_DECLINED",
+   "frequency": 602,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_REGISTERED->act::A_APPROVED",
+   "source": "act::A_REGISTERED",
+   "target": "act::A_APPROVED",
+   "frequency": 581,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_ACCEPTED->act::A_ACTIVATED",
+   "source": "act::O_ACCEPTED",
+   "target": "act::A_ACTIVATED",
+   "frequency": 566,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::O_SENT_BACK",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::O_SENT_BACK",
+   "frequency": 561,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACTIVATED->act::A_REGISTERED",
+   "source": "act::A_ACTIVATED",
+   "target": "act::A_REGISTERED",
+   "frequency": 546,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->act::W_Nabellen offertes",
+   "source": "act::O_CANCELLED",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 512,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACTIVATED->act::A_APPROVED",
+   "source": "act::A_ACTIVATED",
+   "target": "act::A_APPROVED",
+   "frequency": 478,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_APPROVED->act::O_ACCEPTED",
+   "source": "act::A_APPROVED",
+   "target": "act::O_ACCEPTED",
+   "frequency": 474,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_CANCELLED->act::W_Nabellen offertes",
+   "source": "act::A_CANCELLED",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 467,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::O_CANCELLED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::O_CANCELLED",
+   "frequency": 466,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->__end__",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "__end__",
+   "frequency": 453,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::O_SELECTED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::O_SELECTED",
+   "frequency": 449,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::O_ACCEPTED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::O_ACCEPTED",
+   "frequency": 448,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::O_ACCEPTED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::O_ACCEPTED",
+   "frequency": 444,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_DECLINED->act::A_DECLINED",
+   "source": "act::O_DECLINED",
+   "target": "act::A_DECLINED",
+   "frequency": 419,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::A_PREACCEPTED",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::A_PREACCEPTED",
+   "frequency": 403,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::O_SELECTED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::O_SELECTED",
+   "frequency": 389,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::O_DECLINED",
+   "source": "act::A_DECLINED",
+   "target": "act::O_DECLINED",
+   "frequency": 383,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::W_Afhandelen leads",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::W_Afhandelen leads",
+   "frequency": 369,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::O_ACCEPTED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::O_ACCEPTED",
+   "frequency": 350,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::W_Valideren aanvraag",
+   "source": "act::A_DECLINED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 348,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_REGISTERED->act::O_ACCEPTED",
+   "source": "act::A_REGISTERED",
+   "target": "act::O_ACCEPTED",
+   "frequency": 332,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_DECLINED->act::W_Valideren aanvraag",
+   "source": "act::O_DECLINED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 320,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->__end__",
+   "source": "act::O_CANCELLED",
+   "target": "__end__",
+   "frequency": 279,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_APPROVED->act::W_Valideren aanvraag",
+   "source": "act::A_APPROVED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 275,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_ACCEPTED->act::W_Valideren aanvraag",
+   "source": "act::O_ACCEPTED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 230,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SENT->act::W_Valideren aanvraag",
+   "source": "act::O_SENT",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 205,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SENT_BACK->act::W_Nabellen incomplete dossiers",
+   "source": "act::O_SENT_BACK",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 200,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::A_DECLINED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::A_DECLINED",
+   "frequency": 199,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::A_APPROVED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::A_APPROVED",
+   "frequency": 199,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::O_DECLINED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::O_DECLINED",
+   "frequency": 196,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACTIVATED->act::O_ACCEPTED",
+   "source": "act::A_ACTIVATED",
+   "target": "act::O_ACCEPTED",
+   "frequency": 192,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_SENT->act::W_Nabellen incomplete dossiers",
+   "source": "act::O_SENT",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 191,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::O_SENT_BACK",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::O_SENT_BACK",
+   "frequency": 190,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::A_APPROVED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::A_APPROVED",
+   "frequency": 168,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::A_APPROVED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::A_APPROVED",
+   "frequency": 165,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PREACCEPTED->act::A_DECLINED",
+   "source": "act::A_PREACCEPTED",
+   "target": "act::A_DECLINED",
+   "frequency": 160,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::O_CANCELLED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::O_CANCELLED",
+   "frequency": 154,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PREACCEPTED->act::A_CANCELLED",
+   "source": "act::A_PREACCEPTED",
+   "target": "act::A_CANCELLED",
+   "frequency": 134,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::O_DECLINED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::O_DECLINED",
+   "frequency": 126,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::A_DECLINED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::A_DECLINED",
+   "frequency": 113,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::O_SELECTED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::O_SELECTED",
+   "frequency": 99,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::O_DECLINED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::O_DECLINED",
+   "frequency": 90,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACTIVATED->act::W_Nabellen incomplete dossiers",
+   "source": "act::A_ACTIVATED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 89,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::W_Beoordelen fraude",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::W_Beoordelen fraude",
+   "frequency": 89,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::A_REGISTERED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::A_REGISTERED",
+   "frequency": 89,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::A_REGISTERED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::A_REGISTERED",
+   "frequency": 89,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::A_ACTIVATED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::A_ACTIVATED",
+   "frequency": 85,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACCEPTED->act::W_Completeren aanvraag",
+   "source": "act::A_ACCEPTED",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 74,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::A_ACTIVATED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::A_ACTIVATED",
+   "frequency": 74,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->act::W_Nabellen incomplete dossiers",
+   "source": "act::O_CANCELLED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 70,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::A_CANCELLED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::A_CANCELLED",
+   "frequency": 69,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::A_REGISTERED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::A_REGISTERED",
+   "frequency": 68,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_PARTLYSUBMITTED->act::W_Beoordelen fraude",
+   "source": "act::A_PARTLYSUBMITTED",
+   "target": "act::W_Beoordelen fraude",
+   "frequency": 67,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen incomplete dossiers->act::A_DECLINED",
+   "source": "act::W_Nabellen incomplete dossiers",
+   "target": "act::A_DECLINED",
+   "frequency": 67,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::A_DECLINED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::A_DECLINED",
+   "frequency": 64,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::O_CANCELLED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::O_CANCELLED",
+   "frequency": 64,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::O_SELECTED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::O_SELECTED",
+   "frequency": 64,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::A_CANCELLED",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::A_CANCELLED",
+   "frequency": 61,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::A_ACTIVATED",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::A_ACTIVATED",
+   "frequency": 61,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_REGISTERED->act::W_Nabellen incomplete dossiers",
+   "source": "act::A_REGISTERED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 58,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_CANCELLED->act::W_Nabellen incomplete dossiers",
+   "source": "act::A_CANCELLED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 57,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::W_Beoordelen fraude",
+   "source": "act::A_DECLINED",
+   "target": "act::W_Beoordelen fraude",
+   "frequency": 57,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->__end__",
+   "source": "act::W_Beoordelen fraude",
+   "target": "__end__",
+   "frequency": 57,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::W_Nabellen incomplete dossiers",
+   "source": "act::A_DECLINED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 50,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACCEPTED->act::A_CANCELLED",
+   "source": "act::A_ACCEPTED",
+   "target": "act::A_CANCELLED",
+   "frequency": 46,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_DECLINED->act::W_Nabellen incomplete dossiers",
+   "source": "act::O_DECLINED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 36,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::W_Beoordelen fraude",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::W_Beoordelen fraude",
+   "frequency": 33,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_DECLINED->act::W_Nabellen offertes",
+   "source": "act::O_DECLINED",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 27,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_APPROVED->act::W_Nabellen incomplete dossiers",
+   "source": "act::A_APPROVED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 26,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_ACCEPTED->act::A_DECLINED",
+   "source": "act::A_ACCEPTED",
+   "target": "act::A_DECLINED",
+   "frequency": 25,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::W_Valideren aanvraag",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 25,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_ACCEPTED->act::W_Nabellen incomplete dossiers",
+   "source": "act::O_ACCEPTED",
+   "target": "act::W_Nabellen incomplete dossiers",
+   "frequency": 22,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_DECLINED->act::W_Nabellen offertes",
+   "source": "act::A_DECLINED",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 21,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Afhandelen leads->act::W_Beoordelen fraude",
+   "source": "act::W_Afhandelen leads",
+   "target": "act::W_Beoordelen fraude",
+   "frequency": 21,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::W_Afhandelen leads",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::W_Afhandelen leads",
+   "frequency": 20,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::A_FINALIZED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::A_FINALIZED",
+   "frequency": 19,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_CANCELLED->act::W_Valideren aanvraag",
+   "source": "act::A_CANCELLED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_CANCELLED->act::W_Valideren aanvraag",
+   "source": "act::O_CANCELLED",
+   "target": "act::W_Valideren aanvraag",
+   "frequency": 12,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::O_SENT_BACK",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::O_SENT_BACK",
+   "frequency": 10,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::A_CANCELLED",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::A_CANCELLED",
+   "frequency": 9,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::O_DECLINED",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::O_DECLINED",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::A_PREACCEPTED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::A_PREACCEPTED",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Nabellen offertes->act::W_Completeren aanvraag",
+   "source": "act::W_Nabellen offertes",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::O_ACCEPTED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::O_ACCEPTED",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Completeren aanvraag->act::W_Beoordelen fraude",
+   "source": "act::W_Completeren aanvraag",
+   "target": "act::W_Beoordelen fraude",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::W_Completeren aanvraag",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::W_Completeren aanvraag",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::A_ACTIVATED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::A_ACTIVATED",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::A_APPROVED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::A_APPROVED",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::A_REGISTERED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::A_REGISTERED",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::O_DECLINED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::O_DECLINED",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Beoordelen fraude->act::O_SELECTED",
+   "source": "act::W_Beoordelen fraude",
+   "target": "act::O_SELECTED",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Valideren aanvraag->act::W_Nabellen offertes",
+   "source": "act::W_Valideren aanvraag",
+   "target": "act::W_Nabellen offertes",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_REGISTERED->__end__",
+   "source": "act::A_REGISTERED",
+   "target": "__end__",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  }
+ ],
+ "hierarchy": {
+  "roots": [
+   "sp::1",
+   "sp::2",
+   "sp::3"
+  ],
+  "children": {
+   "sp::1": [
+    "act::A_ACCEPTED",
+    "act::A_CANCELLED",
+    "act::A_FINALIZED",
+    "act::O_CANCELLED",
+    "act::O_CREATED",
+    "act::O_SELECTED",
+    "act::O_SENT",
+    "act::W_Completeren aanvraag",
+    "act::W_Nabellen offertes"
+   ],
+   "sp::2": [
+    "act::A_ACTIVATED",
+    "act::A_APPROVED",
+    "act::A_REGISTERED",
+    "act::O_ACCEPTED",
+    "act::O_SENT_BACK",
+    "act::W_Nabellen incomplete dossiers",
+    "act::W_Valideren aanvraag"
+   ],
+   "sp::3": [
+    "act::A_DECLINED",
+    "act::A_PARTLYSUBMITTED",
+    "act::A_PREACCEPTED",
+    "act::A_SUBMITTED",
+    "act::O_DECLINED",
+    "act::W_Afhandelen leads",
+    "act::W_Beoordelen fraude"
+   ]
+  }
+ },
+ "views": {
+  "root": {
+   "id": "root",
+   "label": "Top level",
+   "node_ids": [
+    "__start__",
+    "sp::1",
+    "sp::2",
+    "sp::3",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "root::__start__->sp::3",
+     "source": "__start__",
+     "target": "sp::3",
+     "frequency": 13087,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::1",
+     "source": "sp::3",
+     "target": "sp::1",
+     "frequency": 8125,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::2",
+     "source": "sp::1",
+     "target": "sp::2",
+     "frequency": 6561,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->__end__",
+     "source": "sp::3",
+     "target": "__end__",
+     "frequency": 5720,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->__end__",
+     "source": "sp::1",
+     "target": "__end__",
+     "frequency": 4164,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::1",
+     "source": "sp::2",
+     "target": "sp::1",
+     "frequency": 3714,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->__end__",
+     "source": "sp::2",
+     "target": "__end__",
+     "frequency": 3203,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::3",
+     "source": "sp::1",
+     "target": "sp::3",
+     "frequency": 1114,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::2",
+     "source": "sp::3",
+     "target": "sp::2",
+     "frequency": 785,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::3",
+     "source": "sp::2",
+     "target": "sp::3",
+     "frequency": 429,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 6,
+    "density": 0.6667
+   }
+  },
+  "sp::1": {
+   "id": "sp::1",
+   "label": "W_Completeren aanvraag +8",
+   "node_ids": [
+    "__start__",
+    "act::A_ACCEPTED",
+    "act::A_CANCELLED",
+    "act::A_FINALIZED",
+    "act::O_CANCELLED",
+    "act::O_CREATED",
+    "act::O_SELECTED",
+    "act::O_SENT",
+    "act::W_Completeren aanvraag",
+    "act::W_Nabellen offertes",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1::act::W_Nabellen offertes->act::W_Nabellen offertes",
+     "source": "act::W_Nabellen offertes",
+     "target": "act::W_Nabellen offertes",
+     "frequency": 16253,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::W_Completeren aanvraag",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::W_Completeren aanvraag",
+     "frequency": 13302,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_CREATED->act::O_SENT",
+     "source": "act::O_CREATED",
+     "target": "act::O_SENT",
+     "frequency": 7030,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SENT->act::W_Completeren aanvraag",
+     "source": "act::O_SENT",
+     "target": "act::W_Completeren aanvraag",
+     "frequency": 5015,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::W_Completeren aanvraag",
+     "source": "__start__",
+     "target": "act::W_Completeren aanvraag",
+     "frequency": 4797,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::W_Nabellen offertes",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::W_Nabellen offertes",
+     "frequency": 4125,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Nabellen offertes->__end__",
+     "source": "act::W_Nabellen offertes",
+     "target": "__end__",
+     "frequency": 4009,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SELECTED->act::O_CREATED",
+     "source": "act::O_SELECTED",
+     "target": "act::O_CREATED",
+     "frequency": 3149,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SELECTED->act::A_FINALIZED",
+     "source": "act::O_SELECTED",
+     "target": "act::A_FINALIZED",
+     "frequency": 2907,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_FINALIZED->act::O_CREATED",
+     "source": "act::A_FINALIZED",
+     "target": "act::O_CREATED",
+     "frequency": 2907,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_ACCEPTED->act::O_SELECTED",
+     "source": "act::A_ACCEPTED",
+     "target": "act::O_SELECTED",
+     "frequency": 2879,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::A_ACCEPTED",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::A_ACCEPTED",
+     "frequency": 2737,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::A_ACCEPTED",
+     "source": "__start__",
+     "target": "act::A_ACCEPTED",
+     "frequency": 2376,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_FINALIZED->act::O_SELECTED",
+     "source": "act::A_FINALIZED",
+     "target": "act::O_SELECTED",
+     "frequency": 2108,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_ACCEPTED->act::A_FINALIZED",
+     "source": "act::A_ACCEPTED",
+     "target": "act::A_FINALIZED",
+     "frequency": 2089,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->__end__",
+     "source": "act::W_Completeren aanvraag",
+     "target": "__end__",
+     "frequency": 1940,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SENT->act::W_Nabellen offertes",
+     "source": "act::O_SENT",
+     "target": "act::W_Nabellen offertes",
+     "frequency": 1619,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Nabellen offertes->act::O_CANCELLED",
+     "source": "act::W_Nabellen offertes",
+     "target": "act::O_CANCELLED",
+     "frequency": 1314,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_CANCELLED->act::O_SELECTED",
+     "source": "act::O_CANCELLED",
+     "target": "act::O_SELECTED",
+     "frequency": 1041,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::A_CANCELLED",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::A_CANCELLED",
+     "frequency": 989,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SELECTED->act::O_CANCELLED",
+     "source": "act::O_SELECTED",
+     "target": "act::O_CANCELLED",
+     "frequency": 974,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_CANCELLED->act::O_CREATED",
+     "source": "act::O_CANCELLED",
+     "target": "act::O_CREATED",
+     "frequency": 974,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_CANCELLED->act::O_CANCELLED",
+     "source": "act::A_CANCELLED",
+     "target": "act::O_CANCELLED",
+     "frequency": 864,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Nabellen offertes->act::A_CANCELLED",
+     "source": "act::W_Nabellen offertes",
+     "target": "act::A_CANCELLED",
+     "frequency": 798,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_CANCELLED->act::A_CANCELLED",
+     "source": "act::O_CANCELLED",
+     "target": "act::A_CANCELLED",
+     "frequency": 767,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_CANCELLED->act::W_Completeren aanvraag",
+     "source": "act::A_CANCELLED",
+     "target": "act::W_Completeren aanvraag",
+     "frequency": 750,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_CANCELLED->__end__",
+     "source": "act::A_CANCELLED",
+     "target": "__end__",
+     "frequency": 726,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Nabellen offertes->act::O_SELECTED",
+     "source": "act::W_Nabellen offertes",
+     "target": "act::O_SELECTED",
+     "frequency": 598,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_CANCELLED->act::W_Nabellen offertes",
+     "source": "act::O_CANCELLED",
+     "target": "act::W_Nabellen offertes",
+     "frequency": 512,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_CANCELLED->act::W_Nabellen offertes",
+     "source": "act::A_CANCELLED",
+     "target": "act::W_Nabellen offertes",
+     "frequency": 467,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::O_CANCELLED",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::O_CANCELLED",
+     "frequency": 466,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::O_SELECTED",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::O_SELECTED",
+     "frequency": 389,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_CANCELLED->__end__",
+     "source": "act::O_CANCELLED",
+     "target": "__end__",
+     "frequency": 361,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SENT->__end__",
+     "source": "act::O_SENT",
+     "target": "__end__",
+     "frequency": 332,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::A_CANCELLED",
+     "source": "__start__",
+     "target": "act::A_CANCELLED",
+     "frequency": 195,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_ACCEPTED->act::W_Completeren aanvraag",
+     "source": "act::A_ACCEPTED",
+     "target": "act::W_Completeren aanvraag",
+     "frequency": 99,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_ACCEPTED->act::A_CANCELLED",
+     "source": "act::A_ACCEPTED",
+     "target": "act::A_CANCELLED",
+     "frequency": 46,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SENT->act::O_CANCELLED",
+     "source": "act::O_SENT",
+     "target": "act::O_CANCELLED",
+     "frequency": 37,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Completeren aanvraag->act::A_FINALIZED",
+     "source": "act::W_Completeren aanvraag",
+     "target": "act::A_FINALIZED",
+     "frequency": 19,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SENT->act::O_SELECTED",
+     "source": "act::O_SENT",
+     "target": "act::O_SELECTED",
+     "frequency": 15,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_SENT->act::A_CANCELLED",
+     "source": "act::O_SENT",
+     "target": "act::A_CANCELLED",
+     "frequency": 12,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Nabellen offertes->act::W_Completeren aanvraag",
+     "source": "act::W_Nabellen offertes",
+     "target": "act::W_Completeren aanvraag",
+     "frequency": 4,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 9,
+    "num_edges": 34,
+    "density": 0.4198
+   }
+  },
+  "sp::2": {
+   "id": "sp::2",
+   "label": "W_Nabellen incomplete dossiers +6",
+   "node_ids": [
+    "__start__",
+    "act::A_ACTIVATED",
+    "act::A_APPROVED",
+    "act::A_REGISTERED",
+    "act::O_ACCEPTED",
+    "act::O_SENT_BACK",
+    "act::W_Nabellen incomplete dossiers",
+    "act::W_Valideren aanvraag",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::W_Nabellen incomplete dossiers",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 8957,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::O_SENT_BACK",
+     "source": "__start__",
+     "target": "act::O_SENT_BACK",
+     "frequency": 3254,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->__end__",
+     "source": "act::W_Valideren aanvraag",
+     "target": "__end__",
+     "frequency": 2751,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->act::W_Valideren aanvraag",
+     "source": "act::O_SENT_BACK",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 2565,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::W_Valideren aanvraag",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 2263,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::W_Nabellen incomplete dossiers",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 2055,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::W_Valideren aanvraag",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 1017,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_ACTIVATED->act::W_Valideren aanvraag",
+     "source": "act::A_ACTIVATED",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 941,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_APPROVED->act::A_ACTIVATED",
+     "source": "act::A_APPROVED",
+     "target": "act::A_ACTIVATED",
+     "frequency": 789,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_ACCEPTED->act::A_REGISTERED",
+     "source": "act::O_ACCEPTED",
+     "target": "act::A_REGISTERED",
+     "frequency": 771,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_APPROVED->act::A_REGISTERED",
+     "source": "act::A_APPROVED",
+     "target": "act::A_REGISTERED",
+     "frequency": 682,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_REGISTERED->act::A_ACTIVATED",
+     "source": "act::A_REGISTERED",
+     "target": "act::A_ACTIVATED",
+     "frequency": 670,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_ACCEPTED->act::A_APPROVED",
+     "source": "act::O_ACCEPTED",
+     "target": "act::A_APPROVED",
+     "frequency": 654,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_REGISTERED->act::W_Valideren aanvraag",
+     "source": "act::A_REGISTERED",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 604,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_REGISTERED->act::A_APPROVED",
+     "source": "act::A_REGISTERED",
+     "target": "act::A_APPROVED",
+     "frequency": 581,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_ACCEPTED->act::A_ACTIVATED",
+     "source": "act::O_ACCEPTED",
+     "target": "act::A_ACTIVATED",
+     "frequency": 566,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_ACTIVATED->act::A_REGISTERED",
+     "source": "act::A_ACTIVATED",
+     "target": "act::A_REGISTERED",
+     "frequency": 546,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_ACTIVATED->act::A_APPROVED",
+     "source": "act::A_ACTIVATED",
+     "target": "act::A_APPROVED",
+     "frequency": 478,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_APPROVED->act::O_ACCEPTED",
+     "source": "act::A_APPROVED",
+     "target": "act::O_ACCEPTED",
+     "frequency": 474,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->__end__",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "__end__",
+     "frequency": 457,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::O_ACCEPTED",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::O_ACCEPTED",
+     "frequency": 451,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::O_ACCEPTED",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::O_ACCEPTED",
+     "frequency": 444,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->act::O_ACCEPTED",
+     "source": "act::O_SENT_BACK",
+     "target": "act::O_ACCEPTED",
+     "frequency": 350,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_REGISTERED->act::O_ACCEPTED",
+     "source": "act::A_REGISTERED",
+     "target": "act::O_ACCEPTED",
+     "frequency": 332,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_APPROVED->act::W_Valideren aanvraag",
+     "source": "act::A_APPROVED",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 275,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_ACCEPTED->act::W_Valideren aanvraag",
+     "source": "act::O_ACCEPTED",
+     "target": "act::W_Valideren aanvraag",
+     "frequency": 230,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->act::W_Nabellen incomplete dossiers",
+     "source": "act::O_SENT_BACK",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 200,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::A_APPROVED",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::A_APPROVED",
+     "frequency": 200,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_ACTIVATED->act::O_ACCEPTED",
+     "source": "act::A_ACTIVATED",
+     "target": "act::O_ACCEPTED",
+     "frequency": 192,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::O_SENT_BACK",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::O_SENT_BACK",
+     "frequency": 190,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::A_APPROVED",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::A_APPROVED",
+     "frequency": 168,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->act::A_APPROVED",
+     "source": "act::O_SENT_BACK",
+     "target": "act::A_APPROVED",
+     "frequency": 165,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::A_REGISTERED",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::A_REGISTERED",
+     "frequency": 90,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_ACTIVATED->act::W_Nabellen incomplete dossiers",
+     "source": "act::A_ACTIVATED",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 89,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::A_REGISTERED",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::A_REGISTERED",
+     "frequency": 89,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Nabellen incomplete dossiers->act::A_ACTIVATED",
+     "source": "act::W_Nabellen incomplete dossiers",
+     "target": "act::A_ACTIVATED",
+     "frequency": 85,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::A_ACTIVATED",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::A_ACTIVATED",
+     "frequency": 75,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->act::A_REGISTERED",
+     "source": "act::O_SENT_BACK",
+     "target": "act::A_REGISTERED",
+     "frequency": 68,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->act::A_ACTIVATED",
+     "source": "act::O_SENT_BACK",
+     "target": "act::A_ACTIVATED",
+     "frequency": 61,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_REGISTERED->act::W_Nabellen incomplete dossiers",
+     "source": "act::A_REGISTERED",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 58,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_SENT_BACK->__end__",
+     "source": "act::O_SENT_BACK",
+     "target": "__end__",
+     "frequency": 45,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_APPROVED->act::W_Nabellen incomplete dossiers",
+     "source": "act::A_APPROVED",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 26,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_ACCEPTED->act::W_Nabellen incomplete dossiers",
+     "source": "act::O_ACCEPTED",
+     "target": "act::W_Nabellen incomplete dossiers",
+     "frequency": 22,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Valideren aanvraag->act::O_SENT_BACK",
+     "source": "act::W_Valideren aanvraag",
+     "target": "act::O_SENT_BACK",
+     "frequency": 10,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_REGISTERED->__end__",
+     "source": "act::A_REGISTERED",
+     "target": "__end__",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 7,
+    "num_edges": 40,
+    "density": 0.8163
+   }
+  },
+  "sp::3": {
+   "id": "sp::3",
+   "label": "A_SUBMITTED +6",
+   "node_ids": [
+    "__start__",
+    "act::A_DECLINED",
+    "act::A_PARTLYSUBMITTED",
+    "act::A_PREACCEPTED",
+    "act::A_SUBMITTED",
+    "act::O_DECLINED",
+    "act::W_Afhandelen leads",
+    "act::W_Beoordelen fraude",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::3::act::A_SUBMITTED->act::A_PARTLYSUBMITTED",
+     "source": "act::A_SUBMITTED",
+     "target": "act::A_PARTLYSUBMITTED",
+     "frequency": 13087,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::__start__->act::A_SUBMITTED",
+     "source": "__start__",
+     "target": "act::A_SUBMITTED",
+     "frequency": 13087,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PARTLYSUBMITTED->act::A_PREACCEPTED",
+     "source": "act::A_PARTLYSUBMITTED",
+     "target": "act::A_PREACCEPTED",
+     "frequency": 6959,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PARTLYSUBMITTED->act::A_DECLINED",
+     "source": "act::A_PARTLYSUBMITTED",
+     "target": "act::A_DECLINED",
+     "frequency": 5301,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_DECLINED->__end__",
+     "source": "act::A_DECLINED",
+     "target": "__end__",
+     "frequency": 4961,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PREACCEPTED->__end__",
+     "source": "act::A_PREACCEPTED",
+     "target": "__end__",
+     "frequency": 3891,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Afhandelen leads->__end__",
+     "source": "act::W_Afhandelen leads",
+     "target": "__end__",
+     "frequency": 3766,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PREACCEPTED->act::W_Afhandelen leads",
+     "source": "act::A_PREACCEPTED",
+     "target": "act::W_Afhandelen leads",
+     "frequency": 2515,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_DECLINED->act::W_Afhandelen leads",
+     "source": "act::A_DECLINED",
+     "target": "act::W_Afhandelen leads",
+     "frequency": 2234,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Afhandelen leads->act::A_DECLINED",
+     "source": "act::W_Afhandelen leads",
+     "target": "act::A_DECLINED",
+     "frequency": 1183,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PARTLYSUBMITTED->act::W_Afhandelen leads",
+     "source": "act::A_PARTLYSUBMITTED",
+     "target": "act::W_Afhandelen leads",
+     "frequency": 760,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PREACCEPTED->act::A_DECLINED",
+     "source": "act::A_PREACCEPTED",
+     "target": "act::A_DECLINED",
+     "frequency": 667,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::O_DECLINED->act::A_DECLINED",
+     "source": "act::O_DECLINED",
+     "target": "act::A_DECLINED",
+     "frequency": 419,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Afhandelen leads->act::A_PREACCEPTED",
+     "source": "act::W_Afhandelen leads",
+     "target": "act::A_PREACCEPTED",
+     "frequency": 403,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_DECLINED->act::O_DECLINED",
+     "source": "act::A_DECLINED",
+     "target": "act::O_DECLINED",
+     "frequency": 383,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::O_DECLINED->__end__",
+     "source": "act::O_DECLINED",
+     "target": "__end__",
+     "frequency": 383,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Afhandelen leads->act::W_Afhandelen leads",
+     "source": "act::W_Afhandelen leads",
+     "target": "act::W_Afhandelen leads",
+     "frequency": 369,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PREACCEPTED->act::O_DECLINED",
+     "source": "act::A_PREACCEPTED",
+     "target": "act::O_DECLINED",
+     "frequency": 270,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Afhandelen leads->act::O_DECLINED",
+     "source": "act::W_Afhandelen leads",
+     "target": "act::O_DECLINED",
+     "frequency": 144,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Beoordelen fraude->act::W_Beoordelen fraude",
+     "source": "act::W_Beoordelen fraude",
+     "target": "act::W_Beoordelen fraude",
+     "frequency": 89,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Beoordelen fraude->__end__",
+     "source": "act::W_Beoordelen fraude",
+     "target": "__end__",
+     "frequency": 86,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PARTLYSUBMITTED->act::W_Beoordelen fraude",
+     "source": "act::A_PARTLYSUBMITTED",
+     "target": "act::W_Beoordelen fraude",
+     "frequency": 67,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Beoordelen fraude->act::A_DECLINED",
+     "source": "act::W_Beoordelen fraude",
+     "target": "act::A_DECLINED",
+     "frequency": 65,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_DECLINED->act::W_Beoordelen fraude",
+     "source": "act::A_DECLINED",
+     "target": "act::W_Beoordelen fraude",
+     "frequency": 57,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Afhandelen leads->act::W_Beoordelen fraude",
+     "source": "act::W_Afhandelen leads",
+     "target": "act::W_Beoordelen fraude",
+     "frequency": 33,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_PREACCEPTED->act::W_Beoordelen fraude",
+     "source": "act::A_PREACCEPTED",
+     "target": "act::W_Beoordelen fraude",
+     "frequency": 24,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Beoordelen fraude->act::W_Afhandelen leads",
+     "source": "act::W_Beoordelen fraude",
+     "target": "act::W_Afhandelen leads",
+     "frequency": 20,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Beoordelen fraude->act::A_PREACCEPTED",
+     "source": "act::W_Beoordelen fraude",
+     "target": "act::A_PREACCEPTED",
+     "frequency": 5,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Beoordelen fraude->act::O_DECLINED",
+     "source": "act::W_Beoordelen fraude",
+     "target": "act::O_DECLINED",
+     "frequency": 5,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 7,
+    "num_edges": 23,
+    "density": 0.4694
+   }
+  }
+ },
+ "metrics": {
+  "num_nodes": 25,
+  "num_edges": 149,
+  "num_activities": 23,
+  "density": 0.2483,
+  "num_subprocesses": 3,
+  "hierarchy_depth": 1,
+  "top_level_nodes": 3,
+  "top_level_edges": 6,
+  "max_nodes_per_view": 9,
+  "max_edges_per_view": 40,
+  "modularity": 0.4334,
+  "crossing_edges": 52,
+  "crossing_share": 0.3768,
+  "crossing_frequency_share": 0.1369,
+  "avg_clicks_to_activity": 1.0
+ },
+ "log_summary": {
+  "num_cases": 13087,
+  "num_events": 164506,
+  "num_activities": 23,
+  "num_variants": 4336
+ },
+ "params": {
+  "dataset_id": "bpi2012",
+  "mode": "decomposed",
+  "weights": {
+   "directly_follows": 0.8,
+   "co_occurrence": 0.2,
+   "name_similarity": 0.0
+  },
+  "max_cluster_size": 7,
+  "max_depth": 3,
+  "activity_threshold": 0.0,
+  "edge_threshold": 0.0,
+  "algorithm": "leiden",
+  "resolution": 1.0,
+  "selection": {
+   "modularity": 1.0,
+   "crossing": 0.5,
+   "more_clusters": 0.05
+  },
+  "llm_naming": false,
+  "random_seed": 42
+ },
+ "warnings": []
+}

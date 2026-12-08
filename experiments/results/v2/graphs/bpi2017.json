@@ -1,0 +1,2852 @@
+{
+ "dataset_id": "bpi2017",
+ "view": "decomposed",
+ "nodes": [
+  {
+   "id": "__start__",
+   "label": "Start",
+   "type": "start",
+   "parent": null,
+   "frequency": 31509,
+   "depth": 0,
+   "meta": {}
+  },
+  {
+   "id": "sp::1",
+   "label": "A_Validating +11",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 149371,
+   "depth": 0,
+   "meta": {
+    "num_activities": 12,
+    "activities": [
+     "A_Validating",
+     "O_Returned",
+     "A_Incomplete",
+     "A_Pending",
+     "O_Accepted",
+     "W_Validate application",
+     "O_Refused",
+     "A_Denied",
+     "W_Call incomplete files",
+     "O_Sent (online only)",
+     "W_Call after offers",
+     "W_Assess potential fraud"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "sp::1.1",
+   "label": "A_Validating +4",
+   "type": "subprocess",
+   "parent": "sp::1",
+   "frequency": 103817,
+   "depth": 1,
+   "meta": {
+    "num_activities": 5,
+    "activities": [
+     "A_Validating",
+     "O_Returned",
+     "A_Incomplete",
+     "W_Validate application",
+     "W_Call incomplete files"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_Incomplete",
+   "label": "A_Incomplete",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 23055,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::A_Validating",
+   "label": "A_Validating",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 38816,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Returned",
+   "label": "O_Returned",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 23305,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Call incomplete files",
+   "label": "W_Call incomplete files",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 2793,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Validate application",
+   "label": "W_Validate application",
+   "type": "activity",
+   "parent": "sp::1.1",
+   "frequency": 15848,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "sp::1.2",
+   "label": "O_Refused +2",
+   "type": "subprocess",
+   "parent": "sp::1",
+   "frequency": 8730,
+   "depth": 1,
+   "meta": {
+    "num_activities": 3,
+    "activities": [
+     "O_Refused",
+     "A_Denied",
+     "W_Assess potential fraud"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_Denied",
+   "label": "A_Denied",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 3753,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Refused",
+   "label": "O_Refused",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 4695,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Assess potential fraud",
+   "label": "W_Assess potential fraud",
+   "type": "activity",
+   "parent": "sp::1.2",
+   "frequency": 282,
+   "depth": 2,
+   "meta": {}
+  },
+  {
+   "id": "act::A_Pending",
+   "label": "A_Pending",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 17228,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Accepted",
+   "label": "O_Accepted",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 17228,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Sent (online only)",
+   "label": "O_Sent (online only)",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 2026,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Call after offers",
+   "label": "W_Call after offers",
+   "type": "activity",
+   "parent": "sp::1",
+   "frequency": 342,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::2",
+   "label": "O_Created +6",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 207492,
+   "depth": 0,
+   "meta": {
+    "num_activities": 7,
+    "activities": [
+     "O_Create Offer",
+     "O_Created",
+     "O_Sent (mail and online)",
+     "A_Complete",
+     "O_Cancelled",
+     "W_Complete application",
+     "A_Cancelled"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_Cancelled",
+   "label": "A_Cancelled",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 10431,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_Complete",
+   "label": "A_Complete",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 31362,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Cancelled",
+   "label": "O_Cancelled",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 20898,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Create Offer",
+   "label": "O_Create Offer",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 42995,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Created",
+   "label": "O_Created",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 42995,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::O_Sent (mail and online)",
+   "label": "O_Sent (mail and online)",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 39707,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Complete application",
+   "label": "W_Complete application",
+   "type": "activity",
+   "parent": "sp::2",
+   "frequency": 19104,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "sp::3",
+   "label": "A_Create Application +4",
+   "type": "subprocess",
+   "parent": null,
+   "frequency": 118443,
+   "depth": 0,
+   "meta": {
+    "num_activities": 5,
+    "activities": [
+     "A_Accepted",
+     "A_Concept",
+     "A_Create Application",
+     "A_Submitted",
+     "W_Handle leads"
+    ],
+    "naming": "fallback"
+   }
+  },
+  {
+   "id": "act::A_Accepted",
+   "label": "A_Accepted",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 31509,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_Concept",
+   "label": "A_Concept",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 31509,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_Create Application",
+   "label": "A_Create Application",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 31509,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::A_Submitted",
+   "label": "A_Submitted",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 20423,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "act::W_Handle leads",
+   "label": "W_Handle leads",
+   "type": "activity",
+   "parent": "sp::3",
+   "frequency": 3493,
+   "depth": 1,
+   "meta": {}
+  },
+  {
+   "id": "__end__",
+   "label": "End",
+   "type": "end",
+   "parent": null,
+   "frequency": 31509,
+   "depth": 0,
+   "meta": {}
+  }
+ ],
+ "edges": [
+  {
+   "id": "act::O_Create Offer->act::O_Created",
+   "source": "act::O_Create Offer",
+   "target": "act::O_Created",
+   "frequency": 42995,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::O_Sent (mail and online)",
+   "source": "act::O_Created",
+   "target": "act::O_Sent (mail and online)",
+   "frequency": 36212,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "__start__->act::A_Create Application",
+   "source": "__start__",
+   "target": "act::A_Create Application",
+   "frequency": 31509,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Accepted->act::O_Create Offer",
+   "source": "act::A_Accepted",
+   "target": "act::O_Create Offer",
+   "frequency": 31504,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Concept->act::A_Accepted",
+   "source": "act::A_Concept",
+   "target": "act::A_Accepted",
+   "frequency": 31501,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::O_Returned",
+   "source": "act::A_Validating",
+   "target": "act::O_Returned",
+   "frequency": 21542,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Create Application->act::A_Submitted",
+   "source": "act::A_Create Application",
+   "target": "act::A_Submitted",
+   "frequency": 20423,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Complete application->act::A_Complete",
+   "source": "act::W_Complete application",
+   "target": "act::A_Complete",
+   "frequency": 19032,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::W_Complete application",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::W_Complete application",
+   "frequency": 18697,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::A_Validating",
+   "source": "act::A_Complete",
+   "target": "act::A_Validating",
+   "frequency": 18339,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Accepted->act::A_Pending",
+   "source": "act::O_Accepted",
+   "target": "act::A_Pending",
+   "frequency": 17228,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Submitted->act::A_Concept",
+   "source": "act::A_Submitted",
+   "target": "act::A_Concept",
+   "frequency": 16929,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->__end__",
+   "source": "act::O_Cancelled",
+   "target": "__end__",
+   "frequency": 14051,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::A_Validating",
+   "source": "act::A_Incomplete",
+   "target": "act::A_Validating",
+   "frequency": 12282,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::A_Complete",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::A_Complete",
+   "frequency": 12215,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Create Application->act::A_Concept",
+   "source": "act::A_Create Application",
+   "target": "act::A_Concept",
+   "frequency": 11086,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::A_Incomplete",
+   "source": "act::W_Validate application",
+   "target": "act::A_Incomplete",
+   "frequency": 10790,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Pending->__end__",
+   "source": "act::A_Pending",
+   "target": "__end__",
+   "frequency": 10288,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Cancelled->act::O_Cancelled",
+   "source": "act::A_Cancelled",
+   "target": "act::O_Cancelled",
+   "frequency": 10270,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::A_Cancelled",
+   "source": "act::A_Complete",
+   "target": "act::A_Cancelled",
+   "frequency": 8034,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::A_Incomplete",
+   "source": "act::O_Returned",
+   "target": "act::A_Incomplete",
+   "frequency": 7735,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::O_Accepted",
+   "source": "act::A_Validating",
+   "target": "act::O_Accepted",
+   "frequency": 7136,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::W_Validate application",
+   "source": "act::O_Returned",
+   "target": "act::W_Validate application",
+   "frequency": 6355,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::O_Accepted",
+   "source": "act::O_Returned",
+   "target": "act::O_Accepted",
+   "frequency": 5281,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::O_Accepted",
+   "source": "act::A_Incomplete",
+   "target": "act::O_Accepted",
+   "frequency": 4781,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::W_Validate application",
+   "source": "act::A_Validating",
+   "target": "act::W_Validate application",
+   "frequency": 4488,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::O_Cancelled",
+   "source": "act::O_Cancelled",
+   "target": "act::O_Cancelled",
+   "frequency": 4429,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::A_Incomplete",
+   "source": "act::A_Validating",
+   "target": "act::A_Incomplete",
+   "frequency": 4427,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::O_Create Offer",
+   "source": "act::A_Complete",
+   "target": "act::O_Create Offer",
+   "frequency": 4135,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->__end__",
+   "source": "act::W_Validate application",
+   "target": "__end__",
+   "frequency": 4036,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::O_Create Offer",
+   "source": "act::O_Created",
+   "target": "act::O_Create Offer",
+   "frequency": 3913,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Denied->act::O_Refused",
+   "source": "act::A_Denied",
+   "target": "act::O_Refused",
+   "frequency": 3720,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Pending->act::O_Cancelled",
+   "source": "act::A_Pending",
+   "target": "act::O_Cancelled",
+   "frequency": 3529,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Handle leads->act::A_Concept",
+   "source": "act::W_Handle leads",
+   "target": "act::A_Concept",
+   "frequency": 3493,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Submitted->act::W_Handle leads",
+   "source": "act::A_Submitted",
+   "target": "act::W_Handle leads",
+   "frequency": 3476,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Pending->act::W_Validate application",
+   "source": "act::A_Pending",
+   "target": "act::W_Validate application",
+   "frequency": 3352,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::A_Validating",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::A_Validating",
+   "frequency": 3235,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::O_Sent (mail and online)",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::O_Sent (mail and online)",
+   "frequency": 3111,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::A_Denied",
+   "source": "act::O_Returned",
+   "target": "act::A_Denied",
+   "frequency": 2190,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call incomplete files->act::A_Validating",
+   "source": "act::W_Call incomplete files",
+   "target": "act::A_Validating",
+   "frequency": 2135,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::W_Call incomplete files",
+   "source": "act::A_Incomplete",
+   "target": "act::W_Call incomplete files",
+   "frequency": 2053,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->__end__",
+   "source": "act::O_Refused",
+   "target": "__end__",
+   "frequency": 1977,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::O_Sent (online only)",
+   "source": "act::O_Created",
+   "target": "act::O_Sent (online only)",
+   "frequency": 1920,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::O_Create Offer",
+   "source": "act::A_Incomplete",
+   "target": "act::O_Create Offer",
+   "frequency": 1704,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->act::W_Validate application",
+   "source": "act::O_Refused",
+   "target": "act::W_Validate application",
+   "frequency": 1550,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::A_Validating",
+   "source": "act::O_Returned",
+   "target": "act::A_Validating",
+   "frequency": 1396,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::O_Returned",
+   "source": "act::A_Incomplete",
+   "target": "act::O_Returned",
+   "frequency": 1168,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::A_Denied",
+   "source": "act::A_Validating",
+   "target": "act::A_Denied",
+   "frequency": 1095,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::A_Cancelled",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::A_Cancelled",
+   "frequency": 1038,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->act::O_Refused",
+   "source": "act::O_Refused",
+   "target": "act::O_Refused",
+   "frequency": 975,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::O_Cancelled",
+   "source": "act::W_Validate application",
+   "target": "act::O_Cancelled",
+   "frequency": 889,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::A_Validating",
+   "source": "act::O_Sent (online only)",
+   "target": "act::A_Validating",
+   "frequency": 834,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::O_Cancelled",
+   "source": "act::O_Created",
+   "target": "act::O_Cancelled",
+   "frequency": 760,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::O_Create Offer",
+   "source": "act::O_Cancelled",
+   "target": "act::O_Create Offer",
+   "frequency": 753,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::A_Cancelled",
+   "source": "act::A_Incomplete",
+   "target": "act::A_Cancelled",
+   "frequency": 737,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::O_Create Offer",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::O_Create Offer",
+   "frequency": 675,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call incomplete files->__end__",
+   "source": "act::W_Call incomplete files",
+   "target": "__end__",
+   "frequency": 631,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::W_Call incomplete files",
+   "source": "act::O_Cancelled",
+   "target": "act::W_Call incomplete files",
+   "frequency": 498,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::O_Cancelled",
+   "source": "act::A_Complete",
+   "target": "act::O_Cancelled",
+   "frequency": 470,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::O_Cancelled",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::O_Cancelled",
+   "frequency": 387,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::A_Validating",
+   "source": "act::O_Cancelled",
+   "target": "act::A_Validating",
+   "frequency": 345,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::O_Sent (mail and online)",
+   "source": "act::O_Cancelled",
+   "target": "act::O_Sent (mail and online)",
+   "frequency": 338,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::W_Complete application",
+   "source": "act::O_Sent (online only)",
+   "target": "act::W_Complete application",
+   "frequency": 335,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::O_Returned",
+   "source": "act::O_Sent (online only)",
+   "target": "act::O_Returned",
+   "frequency": 272,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::A_Cancelled",
+   "source": "act::O_Cancelled",
+   "target": "act::A_Cancelled",
+   "frequency": 260,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::O_Returned",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::O_Returned",
+   "frequency": 251,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call after offers->act::A_Validating",
+   "source": "act::W_Call after offers",
+   "target": "act::A_Validating",
+   "frequency": 207,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::W_Call after offers",
+   "source": "act::A_Complete",
+   "target": "act::W_Call after offers",
+   "frequency": 202,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::A_Denied",
+   "source": "act::A_Incomplete",
+   "target": "act::A_Denied",
+   "frequency": 189,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::O_Create Offer",
+   "source": "act::O_Sent (online only)",
+   "target": "act::O_Create Offer",
+   "frequency": 154,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call after offers->__end__",
+   "source": "act::W_Call after offers",
+   "target": "__end__",
+   "frequency": 135,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::A_Cancelled",
+   "source": "act::O_Sent (online only)",
+   "target": "act::A_Cancelled",
+   "frequency": 134,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::A_Cancelled",
+   "source": "act::O_Created",
+   "target": "act::A_Cancelled",
+   "frequency": 119,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Cancelled->__end__",
+   "source": "act::A_Cancelled",
+   "target": "__end__",
+   "frequency": 119,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::A_Complete",
+   "source": "act::O_Sent (online only)",
+   "target": "act::A_Complete",
+   "frequency": 115,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::A_Denied",
+   "source": "act::A_Complete",
+   "target": "act::A_Denied",
+   "frequency": 108,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::O_Create Offer",
+   "source": "act::O_Returned",
+   "target": "act::O_Create Offer",
+   "frequency": 101,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::W_Call after offers",
+   "source": "act::O_Cancelled",
+   "target": "act::W_Call after offers",
+   "frequency": 100,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::O_Cancelled",
+   "source": "act::A_Incomplete",
+   "target": "act::O_Cancelled",
+   "frequency": 97,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->act::W_Assess potential fraud",
+   "source": "act::O_Refused",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 93,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->__end__",
+   "source": "act::W_Assess potential fraud",
+   "target": "__end__",
+   "frequency": 93,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::O_Sent (online only)",
+   "source": "act::O_Sent (online only)",
+   "target": "act::O_Sent (online only)",
+   "frequency": 85,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::A_Cancelled",
+   "source": "act::O_Returned",
+   "target": "act::A_Cancelled",
+   "frequency": 73,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::W_Assess potential fraud",
+   "source": "act::W_Validate application",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 73,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->act::W_Call incomplete files",
+   "source": "act::O_Refused",
+   "target": "act::W_Call incomplete files",
+   "frequency": 68,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::O_Returned",
+   "source": "act::O_Returned",
+   "target": "act::O_Returned",
+   "frequency": 65,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Complete application->__end__",
+   "source": "act::W_Complete application",
+   "target": "__end__",
+   "frequency": 63,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Pending->act::W_Call incomplete files",
+   "source": "act::A_Pending",
+   "target": "act::W_Call incomplete files",
+   "frequency": 59,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::W_Call incomplete files",
+   "source": "act::O_Returned",
+   "target": "act::W_Call incomplete files",
+   "frequency": 55,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::A_Incomplete",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::A_Incomplete",
+   "frequency": 53,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::O_Create Offer",
+   "source": "act::A_Validating",
+   "target": "act::O_Create Offer",
+   "frequency": 51,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::A_Denied",
+   "source": "act::W_Validate application",
+   "target": "act::A_Denied",
+   "frequency": 49,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::O_Sent (mail and online)",
+   "source": "act::A_Complete",
+   "target": "act::O_Sent (mail and online)",
+   "frequency": 41,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::W_Assess potential fraud",
+   "source": "act::O_Returned",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 41,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::A_Denied",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::A_Denied",
+   "frequency": 41,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::W_Complete application",
+   "source": "act::O_Cancelled",
+   "target": "act::W_Complete application",
+   "frequency": 39,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::W_Validate application",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::W_Validate application",
+   "frequency": 38,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::A_Validating",
+   "source": "act::O_Created",
+   "target": "act::A_Validating",
+   "frequency": 35,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::A_Cancelled",
+   "source": "act::A_Validating",
+   "target": "act::A_Cancelled",
+   "frequency": 34,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::A_Denied",
+   "source": "act::O_Cancelled",
+   "target": "act::A_Denied",
+   "frequency": 33,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::W_Assess potential fraud",
+   "source": "act::A_Validating",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 32,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::O_Cancelled",
+   "source": "act::O_Sent (online only)",
+   "target": "act::O_Cancelled",
+   "frequency": 31,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->__end__",
+   "source": "act::A_Complete",
+   "target": "__end__",
+   "frequency": 30,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->__end__",
+   "source": "act::A_Incomplete",
+   "target": "__end__",
+   "frequency": 29,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::W_Validate application",
+   "source": "act::O_Cancelled",
+   "target": "act::W_Validate application",
+   "frequency": 27,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::A_Denied",
+   "source": "act::O_Created",
+   "target": "act::A_Denied",
+   "frequency": 26,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Cancelled->act::W_Call incomplete files",
+   "source": "act::A_Cancelled",
+   "target": "act::W_Call incomplete files",
+   "frequency": 24,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::W_Validate application",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::W_Validate application",
+   "frequency": 23,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Denied->__end__",
+   "source": "act::A_Denied",
+   "target": "__end__",
+   "frequency": 20,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->__end__",
+   "source": "act::O_Sent (mail and online)",
+   "target": "__end__",
+   "frequency": 20,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->act::W_Call after offers",
+   "source": "act::O_Refused",
+   "target": "act::W_Call after offers",
+   "frequency": 19,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::A_Incomplete",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::A_Incomplete",
+   "frequency": 19,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Submitted->act::W_Assess potential fraud",
+   "source": "act::A_Submitted",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 18,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::W_Call incomplete files",
+   "source": "act::O_Sent (online only)",
+   "target": "act::W_Call incomplete files",
+   "frequency": 18,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call incomplete files->act::O_Cancelled",
+   "source": "act::W_Call incomplete files",
+   "target": "act::O_Cancelled",
+   "frequency": 18,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::W_Handle leads",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::W_Handle leads",
+   "frequency": 17,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::O_Accepted",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::O_Accepted",
+   "frequency": 16,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::A_Denied",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::A_Denied",
+   "frequency": 15,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::W_Call incomplete files",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::W_Call incomplete files",
+   "frequency": 14,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Refused->act::W_Complete application",
+   "source": "act::O_Refused",
+   "target": "act::W_Complete application",
+   "frequency": 13,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::A_Incomplete",
+   "source": "act::O_Sent (online only)",
+   "target": "act::A_Incomplete",
+   "frequency": 13,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->__end__",
+   "source": "act::O_Sent (online only)",
+   "target": "__end__",
+   "frequency": 12,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Cancelled->act::W_Call after offers",
+   "source": "act::A_Cancelled",
+   "target": "act::W_Call after offers",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::O_Sent (online only)",
+   "source": "act::O_Cancelled",
+   "target": "act::O_Sent (online only)",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->act::O_Cancelled",
+   "source": "act::O_Returned",
+   "target": "act::O_Cancelled",
+   "frequency": 11,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::W_Validate application",
+   "source": "act::O_Sent (online only)",
+   "target": "act::W_Validate application",
+   "frequency": 9,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::A_Incomplete",
+   "source": "act::O_Cancelled",
+   "target": "act::A_Incomplete",
+   "frequency": 8,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::O_Accepted",
+   "source": "act::O_Sent (online only)",
+   "target": "act::O_Accepted",
+   "frequency": 8,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Cancelled->act::W_Complete application",
+   "source": "act::A_Cancelled",
+   "target": "act::W_Complete application",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::O_Cancelled",
+   "source": "act::A_Validating",
+   "target": "act::O_Cancelled",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::A_Incomplete",
+   "source": "act::O_Created",
+   "target": "act::A_Incomplete",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call incomplete files->act::W_Assess potential fraud",
+   "source": "act::W_Call incomplete files",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 7,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::O_Sent (online only)",
+   "source": "act::A_Incomplete",
+   "target": "act::O_Sent (online only)",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::A_Accepted",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::A_Accepted",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Complete application->act::W_Assess potential fraud",
+   "source": "act::W_Complete application",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::A_Validating",
+   "source": "act::W_Validate application",
+   "target": "act::A_Validating",
+   "frequency": 6,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Concept->act::W_Complete application",
+   "source": "act::A_Concept",
+   "target": "act::W_Complete application",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Denied->act::W_Call after offers",
+   "source": "act::A_Denied",
+   "target": "act::W_Call after offers",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::O_Returned",
+   "source": "act::O_Cancelled",
+   "target": "act::O_Returned",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::A_Denied",
+   "source": "act::O_Sent (online only)",
+   "target": "act::A_Denied",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::W_Assess potential fraud",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 5,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Denied->act::W_Complete application",
+   "source": "act::A_Denied",
+   "target": "act::W_Complete application",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::O_Sent (mail and online)",
+   "source": "act::A_Incomplete",
+   "target": "act::O_Sent (mail and online)",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::O_Accepted",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::O_Accepted",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::O_Create Offer",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::O_Create Offer",
+   "frequency": 4,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Accepted->act::W_Complete application",
+   "source": "act::A_Accepted",
+   "target": "act::W_Complete application",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Concept->act::W_Assess potential fraud",
+   "source": "act::A_Concept",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Denied->act::W_Call incomplete files",
+   "source": "act::A_Denied",
+   "target": "act::W_Call incomplete files",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::A_Incomplete",
+   "source": "act::A_Incomplete",
+   "target": "act::A_Incomplete",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::W_Validate application",
+   "source": "act::W_Validate application",
+   "target": "act::W_Validate application",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->__end__",
+   "source": "act::A_Validating",
+   "target": "__end__",
+   "frequency": 3,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Accepted->act::W_Assess potential fraud",
+   "source": "act::A_Accepted",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::O_Sent (online only)",
+   "source": "act::A_Complete",
+   "target": "act::O_Sent (online only)",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::W_Validate application",
+   "source": "act::O_Created",
+   "target": "act::W_Validate application",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::W_Call after offers",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::W_Call after offers",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::A_Cancelled",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::A_Cancelled",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::A_Validating",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::A_Validating",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::W_Call after offers",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::W_Call after offers",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Call incomplete files->act::A_Denied",
+   "source": "act::W_Call incomplete files",
+   "target": "act::A_Denied",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Complete application->act::A_Accepted",
+   "source": "act::W_Complete application",
+   "target": "act::A_Accepted",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Returned->__end__",
+   "source": "act::O_Returned",
+   "target": "__end__",
+   "frequency": 2,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Complete->act::W_Assess potential fraud",
+   "source": "act::A_Complete",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Denied->act::W_Validate application",
+   "source": "act::A_Denied",
+   "target": "act::W_Validate application",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::W_Assess potential fraud",
+   "source": "act::A_Incomplete",
+   "target": "act::W_Assess potential fraud",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Incomplete->act::W_Call after offers",
+   "source": "act::A_Incomplete",
+   "target": "act::W_Call after offers",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::A_Validating->act::O_Sent (online only)",
+   "source": "act::A_Validating",
+   "target": "act::O_Sent (online only)",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Cancelled->act::O_Accepted",
+   "source": "act::O_Cancelled",
+   "target": "act::O_Accepted",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Created->act::W_Call incomplete files",
+   "source": "act::O_Created",
+   "target": "act::W_Call incomplete files",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (mail and online)->act::O_Sent (online only)",
+   "source": "act::O_Sent (mail and online)",
+   "target": "act::O_Sent (online only)",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::O_Sent (online only)->act::O_Sent (mail and online)",
+   "source": "act::O_Sent (online only)",
+   "target": "act::O_Sent (mail and online)",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::A_Concept",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::A_Concept",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::O_Returned",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::O_Returned",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Assess potential fraud->act::W_Complete application",
+   "source": "act::W_Assess potential fraud",
+   "target": "act::W_Complete application",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Complete application->act::O_Create Offer",
+   "source": "act::W_Complete application",
+   "target": "act::O_Create Offer",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::O_Accepted",
+   "source": "act::W_Validate application",
+   "target": "act::O_Accepted",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  },
+  {
+   "id": "act::W_Validate application->act::O_Returned",
+   "source": "act::W_Validate application",
+   "target": "act::O_Returned",
+   "frequency": 1,
+   "kind": "flow",
+   "weight": null
+  }
+ ],
+ "hierarchy": {
+  "roots": [
+   "sp::1",
+   "sp::2",
+   "sp::3"
+  ],
+  "children": {
+   "sp::1": [
+    "sp::1.1",
+    "sp::1.2",
+    "act::A_Pending",
+    "act::O_Accepted",
+    "act::O_Sent (online only)",
+    "act::W_Call after offers"
+   ],
+   "sp::1.1": [
+    "act::A_Incomplete",
+    "act::A_Validating",
+    "act::O_Returned",
+    "act::W_Call incomplete files",
+    "act::W_Validate application"
+   ],
+   "sp::1.2": [
+    "act::A_Denied",
+    "act::O_Refused",
+    "act::W_Assess potential fraud"
+   ],
+   "sp::2": [
+    "act::A_Cancelled",
+    "act::A_Complete",
+    "act::O_Cancelled",
+    "act::O_Create Offer",
+    "act::O_Created",
+    "act::O_Sent (mail and online)",
+    "act::W_Complete application"
+   ],
+   "sp::3": [
+    "act::A_Accepted",
+    "act::A_Concept",
+    "act::A_Create Application",
+    "act::A_Submitted",
+    "act::W_Handle leads"
+   ]
+  }
+ },
+ "views": {
+  "root": {
+   "id": "root",
+   "label": "Top level",
+   "node_ids": [
+    "__start__",
+    "sp::1",
+    "sp::2",
+    "sp::3",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "root::sp::3->sp::2",
+     "source": "sp::3",
+     "target": "sp::2",
+     "frequency": 31512,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::__start__->sp::3",
+     "source": "__start__",
+     "target": "sp::3",
+     "frequency": 31509,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::1",
+     "source": "sp::2",
+     "target": "sp::1",
+     "frequency": 25276,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->__end__",
+     "source": "sp::1",
+     "target": "__end__",
+     "frequency": 17226,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->__end__",
+     "source": "sp::2",
+     "target": "__end__",
+     "frequency": 14283,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::2",
+     "source": "sp::1",
+     "target": "sp::2",
+     "frequency": 8049,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::1->sp::3",
+     "source": "sp::1",
+     "target": "sp::3",
+     "frequency": 24,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::3->sp::1",
+     "source": "sp::3",
+     "target": "sp::1",
+     "frequency": 23,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "root::sp::2->sp::3",
+     "source": "sp::2",
+     "target": "sp::3",
+     "frequency": 2,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 6,
+    "density": 0.6667
+   }
+  },
+  "sp::1": {
+   "id": "sp::1",
+   "label": "A_Validating +11",
+   "node_ids": [
+    "__start__",
+    "sp::1.1",
+    "sp::1.2",
+    "act::A_Pending",
+    "act::O_Accepted",
+    "act::O_Sent (online only)",
+    "act::W_Call after offers",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1::__start__->sp::1.1",
+     "source": "__start__",
+     "target": "sp::1.1",
+     "frequency": 21151,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Accepted->act::A_Pending",
+     "source": "act::O_Accepted",
+     "target": "act::A_Pending",
+     "frequency": 17228,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->act::O_Accepted",
+     "source": "sp::1.1",
+     "target": "act::O_Accepted",
+     "frequency": 17204,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_Pending->__end__",
+     "source": "act::A_Pending",
+     "target": "__end__",
+     "frequency": 13817,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->__end__",
+     "source": "sp::1.1",
+     "target": "__end__",
+     "frequency": 6059,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->sp::1.2",
+     "source": "sp::1.1",
+     "target": "sp::1.2",
+     "frequency": 3694,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::A_Pending->sp::1.1",
+     "source": "act::A_Pending",
+     "target": "sp::1.1",
+     "frequency": 3411,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->__end__",
+     "source": "sp::1.2",
+     "target": "__end__",
+     "frequency": 2120,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->sp::1.1",
+     "source": "sp::1.2",
+     "target": "sp::1.1",
+     "frequency": 1731,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Sent (online only)->sp::1.1",
+     "source": "act::O_Sent (online only)",
+     "target": "sp::1.1",
+     "frequency": 1504,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->act::O_Sent (online only)",
+     "source": "sp::1.1",
+     "target": "act::O_Sent (online only)",
+     "frequency": 1046,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::O_Sent (online only)",
+     "source": "__start__",
+     "target": "act::O_Sent (online only)",
+     "frequency": 815,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Sent (online only)->__end__",
+     "source": "act::O_Sent (online only)",
+     "target": "__end__",
+     "frequency": 216,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Call after offers->sp::1.1",
+     "source": "act::W_Call after offers",
+     "target": "sp::1.1",
+     "frequency": 207,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->sp::1.2",
+     "source": "__start__",
+     "target": "sp::1.2",
+     "frequency": 192,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::__start__->act::W_Call after offers",
+     "source": "__start__",
+     "target": "act::W_Call after offers",
+     "frequency": 189,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Sent (online only)->act::O_Sent (online only)",
+     "source": "act::O_Sent (online only)",
+     "target": "act::O_Sent (online only)",
+     "frequency": 164,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::W_Call after offers->__end__",
+     "source": "act::W_Call after offers",
+     "target": "__end__",
+     "frequency": 135,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Sent (online only)->act::W_Call after offers",
+     "source": "act::O_Sent (online only)",
+     "target": "act::W_Call after offers",
+     "frequency": 125,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->act::W_Call after offers",
+     "source": "sp::1.2",
+     "target": "act::W_Call after offers",
+     "frequency": 27,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->act::O_Accepted",
+     "source": "sp::1.2",
+     "target": "act::O_Accepted",
+     "frequency": 16,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Sent (online only)->sp::1.2",
+     "source": "act::O_Sent (online only)",
+     "target": "sp::1.2",
+     "frequency": 9,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::act::O_Sent (online only)->act::O_Accepted",
+     "source": "act::O_Sent (online only)",
+     "target": "act::O_Accepted",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.2->act::O_Sent (online only)",
+     "source": "sp::1.2",
+     "target": "act::O_Sent (online only)",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1::sp::1.1->act::W_Call after offers",
+     "source": "sp::1.1",
+     "target": "act::W_Call after offers",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 6,
+    "num_edges": 16,
+    "density": 0.4444
+   }
+  },
+  "sp::1.1": {
+   "id": "sp::1.1",
+   "label": "A_Validating +4",
+   "node_ids": [
+    "__start__",
+    "act::A_Incomplete",
+    "act::A_Validating",
+    "act::O_Returned",
+    "act::W_Call incomplete files",
+    "act::W_Validate application",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1.1::__start__->act::A_Validating",
+     "source": "__start__",
+     "target": "act::A_Validating",
+     "frequency": 21870,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Validating->act::O_Returned",
+     "source": "act::A_Validating",
+     "target": "act::O_Returned",
+     "frequency": 21554,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Incomplete->act::A_Validating",
+     "source": "act::A_Incomplete",
+     "target": "act::A_Validating",
+     "frequency": 13377,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Validate application->act::A_Incomplete",
+     "source": "act::W_Validate application",
+     "target": "act::A_Incomplete",
+     "frequency": 10810,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::O_Returned->act::W_Validate application",
+     "source": "act::O_Returned",
+     "target": "act::W_Validate application",
+     "frequency": 8853,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::O_Returned->act::A_Incomplete",
+     "source": "act::O_Returned",
+     "target": "act::A_Incomplete",
+     "frequency": 7778,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Validating->act::W_Validate application",
+     "source": "act::A_Validating",
+     "target": "act::W_Validate application",
+     "frequency": 6954,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Validating->__end__",
+     "source": "act::A_Validating",
+     "target": "__end__",
+     "frequency": 5844,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Incomplete->__end__",
+     "source": "act::A_Incomplete",
+     "target": "__end__",
+     "frequency": 5301,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::O_Returned->__end__",
+     "source": "act::O_Returned",
+     "target": "__end__",
+     "frequency": 5081,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Validate application->__end__",
+     "source": "act::W_Validate application",
+     "target": "__end__",
+     "frequency": 4990,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Validating->act::A_Incomplete",
+     "source": "act::A_Validating",
+     "target": "act::A_Incomplete",
+     "frequency": 4464,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Incomplete->act::W_Call incomplete files",
+     "source": "act::A_Incomplete",
+     "target": "act::W_Call incomplete files",
+     "frequency": 2720,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Call incomplete files->act::A_Validating",
+     "source": "act::W_Call incomplete files",
+     "target": "act::A_Validating",
+     "frequency": 2139,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Incomplete->act::O_Returned",
+     "source": "act::A_Incomplete",
+     "target": "act::O_Returned",
+     "frequency": 1654,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::O_Returned->act::A_Validating",
+     "source": "act::O_Returned",
+     "target": "act::A_Validating",
+     "frequency": 1424,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Call incomplete files->__end__",
+     "source": "act::W_Call incomplete files",
+     "target": "__end__",
+     "frequency": 654,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::O_Returned->act::O_Returned",
+     "source": "act::O_Returned",
+     "target": "act::O_Returned",
+     "frequency": 96,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::O_Returned->act::W_Call incomplete files",
+     "source": "act::O_Returned",
+     "target": "act::W_Call incomplete files",
+     "frequency": 73,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Validate application->act::W_Validate application",
+     "source": "act::W_Validate application",
+     "target": "act::W_Validate application",
+     "frequency": 41,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Validate application->act::A_Validating",
+     "source": "act::W_Validate application",
+     "target": "act::A_Validating",
+     "frequency": 6,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::A_Incomplete->act::A_Incomplete",
+     "source": "act::A_Incomplete",
+     "target": "act::A_Incomplete",
+     "frequency": 3,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.1::act::W_Validate application->act::O_Returned",
+     "source": "act::W_Validate application",
+     "target": "act::O_Returned",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 5,
+    "num_edges": 17,
+    "density": 0.68
+   }
+  },
+  "sp::1.2": {
+   "id": "sp::1.2",
+   "label": "O_Refused +2",
+   "node_ids": [
+    "__start__",
+    "act::A_Denied",
+    "act::O_Refused",
+    "act::W_Assess potential fraud",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::1.2::act::A_Denied->act::O_Refused",
+     "source": "act::A_Denied",
+     "target": "act::O_Refused",
+     "frequency": 3720,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::__start__->act::A_Denied",
+     "source": "__start__",
+     "target": "act::A_Denied",
+     "frequency": 3697,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::O_Refused->__end__",
+     "source": "act::O_Refused",
+     "target": "__end__",
+     "frequency": 3626,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::O_Refused->act::O_Refused",
+     "source": "act::O_Refused",
+     "target": "act::O_Refused",
+     "frequency": 975,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::W_Assess potential fraud->__end__",
+     "source": "act::W_Assess potential fraud",
+     "target": "__end__",
+     "frequency": 219,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::__start__->act::W_Assess potential fraud",
+     "source": "__start__",
+     "target": "act::W_Assess potential fraud",
+     "frequency": 181,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::O_Refused->act::W_Assess potential fraud",
+     "source": "act::O_Refused",
+     "target": "act::W_Assess potential fraud",
+     "frequency": 93,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::W_Assess potential fraud->act::A_Denied",
+     "source": "act::W_Assess potential fraud",
+     "target": "act::A_Denied",
+     "frequency": 55,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::A_Denied->__end__",
+     "source": "act::A_Denied",
+     "target": "__end__",
+     "frequency": 33,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::W_Assess potential fraud->act::W_Assess potential fraud",
+     "source": "act::W_Assess potential fraud",
+     "target": "act::W_Assess potential fraud",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::1.2::act::O_Refused->act::A_Denied",
+     "source": "act::O_Refused",
+     "target": "act::A_Denied",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 3,
+    "num_edges": 6,
+    "density": 0.6667
+   }
+  },
+  "sp::2": {
+   "id": "sp::2",
+   "label": "O_Created +6",
+   "node_ids": [
+    "__start__",
+    "act::A_Cancelled",
+    "act::A_Complete",
+    "act::O_Cancelled",
+    "act::O_Create Offer",
+    "act::O_Created",
+    "act::O_Sent (mail and online)",
+    "act::W_Complete application",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::2::act::O_Create Offer->act::O_Created",
+     "source": "act::O_Create Offer",
+     "target": "act::O_Created",
+     "frequency": 42995,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->act::O_Sent (mail and online)",
+     "source": "act::O_Created",
+     "target": "act::O_Sent (mail and online)",
+     "frequency": 36217,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::O_Create Offer",
+     "source": "__start__",
+     "target": "act::O_Create Offer",
+     "frequency": 31501,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Complete application->act::A_Complete",
+     "source": "act::W_Complete application",
+     "target": "act::A_Complete",
+     "frequency": 19032,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->act::W_Complete application",
+     "source": "act::O_Sent (mail and online)",
+     "target": "act::W_Complete application",
+     "frequency": 18697,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Complete->__end__",
+     "source": "act::A_Complete",
+     "target": "__end__",
+     "frequency": 15504,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Cancelled->__end__",
+     "source": "act::O_Cancelled",
+     "target": "__end__",
+     "frequency": 14980,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->act::A_Complete",
+     "source": "act::O_Sent (mail and online)",
+     "target": "act::A_Complete",
+     "frequency": 12215,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Cancelled->act::O_Cancelled",
+     "source": "act::A_Cancelled",
+     "target": "act::O_Cancelled",
+     "frequency": 10270,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Complete->act::A_Cancelled",
+     "source": "act::A_Complete",
+     "target": "act::A_Cancelled",
+     "frequency": 8725,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Complete->act::O_Create Offer",
+     "source": "act::A_Complete",
+     "target": "act::O_Create Offer",
+     "frequency": 5581,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Cancelled->act::O_Cancelled",
+     "source": "act::O_Cancelled",
+     "target": "act::O_Cancelled",
+     "frequency": 4471,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->act::O_Create Offer",
+     "source": "act::O_Created",
+     "target": "act::O_Create Offer",
+     "frequency": 4154,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->act::O_Sent (mail and online)",
+     "source": "act::O_Sent (mail and online)",
+     "target": "act::O_Sent (mail and online)",
+     "frequency": 3111,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->act::O_Cancelled",
+     "source": "act::O_Sent (mail and online)",
+     "target": "act::O_Cancelled",
+     "frequency": 2889,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->act::O_Cancelled",
+     "source": "act::O_Created",
+     "target": "act::O_Cancelled",
+     "frequency": 1757,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Complete->act::O_Cancelled",
+     "source": "act::A_Complete",
+     "target": "act::O_Cancelled",
+     "frequency": 1511,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->act::A_Cancelled",
+     "source": "act::O_Sent (mail and online)",
+     "target": "act::A_Cancelled",
+     "frequency": 1163,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->act::O_Create Offer",
+     "source": "act::O_Sent (mail and online)",
+     "target": "act::O_Create Offer",
+     "frequency": 956,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Cancelled->act::O_Create Offer",
+     "source": "act::O_Cancelled",
+     "target": "act::O_Create Offer",
+     "frequency": 795,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Sent (mail and online)->__end__",
+     "source": "act::O_Sent (mail and online)",
+     "target": "__end__",
+     "frequency": 676,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->act::W_Complete application",
+     "source": "act::O_Created",
+     "target": "act::W_Complete application",
+     "frequency": 347,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Cancelled->act::O_Sent (mail and online)",
+     "source": "act::O_Cancelled",
+     "target": "act::O_Sent (mail and online)",
+     "frequency": 338,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->act::A_Cancelled",
+     "source": "act::O_Created",
+     "target": "act::A_Cancelled",
+     "frequency": 273,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Cancelled->act::A_Cancelled",
+     "source": "act::O_Cancelled",
+     "target": "act::A_Cancelled",
+     "frequency": 270,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Cancelled->__end__",
+     "source": "act::A_Cancelled",
+     "target": "__end__",
+     "frequency": 154,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->__end__",
+     "source": "act::O_Created",
+     "target": "__end__",
+     "frequency": 132,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Created->act::A_Complete",
+     "source": "act::O_Created",
+     "target": "act::A_Complete",
+     "frequency": 115,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Complete application->__end__",
+     "source": "act::W_Complete application",
+     "target": "__end__",
+     "frequency": 63,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::O_Cancelled->act::W_Complete application",
+     "source": "act::O_Cancelled",
+     "target": "act::W_Complete application",
+     "frequency": 44,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Complete->act::O_Sent (mail and online)",
+     "source": "act::A_Complete",
+     "target": "act::O_Sent (mail and online)",
+     "frequency": 41,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Complete application->act::O_Create Offer",
+     "source": "act::W_Complete application",
+     "target": "act::O_Create Offer",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::__start__->act::W_Complete application",
+     "source": "__start__",
+     "target": "act::W_Complete application",
+     "frequency": 8,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::A_Cancelled->act::W_Complete application",
+     "source": "act::A_Cancelled",
+     "target": "act::W_Complete application",
+     "frequency": 7,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::2::act::W_Complete application->act::W_Complete application",
+     "source": "act::W_Complete application",
+     "target": "act::W_Complete application",
+     "frequency": 1,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 7,
+    "num_edges": 27,
+    "density": 0.551
+   }
+  },
+  "sp::3": {
+   "id": "sp::3",
+   "label": "A_Create Application +4",
+   "node_ids": [
+    "__start__",
+    "act::A_Accepted",
+    "act::A_Concept",
+    "act::A_Create Application",
+    "act::A_Submitted",
+    "act::W_Handle leads",
+    "__end__"
+   ],
+   "edges": [
+    {
+     "id": "sp::3::act::A_Concept->act::A_Accepted",
+     "source": "act::A_Concept",
+     "target": "act::A_Accepted",
+     "frequency": 31509,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::__start__->act::A_Create Application",
+     "source": "__start__",
+     "target": "act::A_Create Application",
+     "frequency": 31509,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_Accepted->__end__",
+     "source": "act::A_Accepted",
+     "target": "__end__",
+     "frequency": 31509,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_Create Application->act::A_Submitted",
+     "source": "act::A_Create Application",
+     "target": "act::A_Submitted",
+     "frequency": 20423,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_Submitted->act::A_Concept",
+     "source": "act::A_Submitted",
+     "target": "act::A_Concept",
+     "frequency": 16930,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_Create Application->act::A_Concept",
+     "source": "act::A_Create Application",
+     "target": "act::A_Concept",
+     "frequency": 11086,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::A_Submitted->act::W_Handle leads",
+     "source": "act::A_Submitted",
+     "target": "act::W_Handle leads",
+     "frequency": 3493,
+     "kind": "aggregated",
+     "weight": null
+    },
+    {
+     "id": "sp::3::act::W_Handle leads->act::A_Concept",
+     "source": "act::W_Handle leads",
+     "target": "act::A_Concept",
+     "frequency": 3493,
+     "kind": "aggregated",
+     "weight": null
+    }
+   ],
+   "metrics": {
+    "num_nodes": 5,
+    "num_edges": 6,
+    "density": 0.24
+   }
+  }
+ },
+ "metrics": {
+  "num_nodes": 26,
+  "num_edges": 176,
+  "num_activities": 24,
+  "density": 0.2708,
+  "num_subprocesses": 5,
+  "hierarchy_depth": 2,
+  "top_level_nodes": 3,
+  "top_level_edges": 6,
+  "max_nodes_per_view": 7,
+  "max_edges_per_view": 27,
+  "modularity": 0.4959,
+  "crossing_edges": 104,
+  "crossing_share": 0.6541,
+  "crossing_frequency_share": 0.208,
+  "avg_clicks_to_activity": 1.333
+ },
+ "log_summary": {
+  "num_cases": 31509,
+  "num_events": 475306,
+  "num_activities": 24,
+  "num_variants": 5623
+ },
+ "params": {
+  "dataset_id": "bpi2017",
+  "mode": "decomposed",
+  "weights": {
+   "directly_follows": 0.8,
+   "co_occurrence": 0.2,
+   "name_similarity": 0.0
+  },
+  "max_cluster_size": 7,
+  "max_depth": 3,
+  "activity_threshold": 0.0,
+  "edge_threshold": 0.0,
+  "algorithm": "leiden",
+  "resolution": 1.0,
+  "selection": {
+   "modularity": 1.0,
+   "crossing": 0.5,
+   "more_clusters": 0.05
+  },
+  "llm_naming": false,
+  "random_seed": 42
+ },
+ "warnings": []
+}

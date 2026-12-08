@@ -3,6 +3,7 @@ import type { GraphEdge, GraphNode, ProcessGraph } from "../types/graph";
 import {
   expandOneLevel,
   flatGraph,
+  topEdges,
   hierarchyGraph,
   levelGraph,
   representative,
@@ -120,5 +121,23 @@ describe("helpers", () => {
   it("subprocessPath", () => {
     expect(subprocessPath(G, "sp::1.1")).toEqual(["sp::1", "sp::1.1"]);
     expect(subprocessPath(G, "root")).toEqual([]);
+  });
+
+  it("topEdges keeps the most frequent edges and every node", () => {
+    const g = {
+      nodes: flatGraph(G).nodes,
+      edges: [
+        { id: "e1", source: "A", target: "B", frequency: 5, aggregated: false },
+        { id: "e2", source: "B", target: "C", frequency: 9, aggregated: false },
+        { id: "e3", source: "A", target: "C", frequency: 1, aggregated: false },
+        { id: "e4", source: "C", target: "A", frequency: 5, aggregated: false },
+      ],
+    };
+    const cap = topEdges(g, 3);
+    expect(cap.graph.edges.map((e) => e.id)).toEqual(["e2", "e1", "e4"]); // tie 5/5 broken by id
+    expect(cap.graph.nodes).toHaveLength(g.nodes.length);
+    expect([cap.shown, cap.total, cap.minFrequency]).toEqual([3, 4, 5]);
+    expect(cap.frequencyShare).toBeCloseTo(19 / 20);
+    expect(topEdges(g, 10).graph).toBe(g); // under the limit: unchanged
   });
 });

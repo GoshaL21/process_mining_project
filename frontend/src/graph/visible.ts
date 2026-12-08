@@ -104,6 +104,44 @@ export function hierarchyGraph(graph: ProcessGraph, expanded: ReadonlySet<string
   return { nodes, edges: [...merged.values()] };
 }
 
+/** Above this many edges the flat view shows only the most frequent ones by default. */
+export const DENSE_EDGE_LIMIT = 200;
+
+export interface EdgeCap {
+  graph: VisibleGraph;
+  shown: number;
+  total: number;
+  /** Share of all transitions (summed edge frequency) carried by the shown edges. */
+  frequencyShare: number;
+  /** Lowest frequency among the shown edges. */
+  minFrequency: number;
+}
+
+/**
+ * Keep the ``limit`` most frequent edges (ties broken by id, so the result is
+ * deterministic). Nodes are kept even if all their edges are dropped, so the
+ * user still sees every activity. ADDED by us: keeps dense flat DFGs readable
+ * and fast to lay out.
+ */
+export function topEdges(g: VisibleGraph, limit: number = DENSE_EDGE_LIMIT): EdgeCap {
+  const total = g.edges.length;
+  const sum = g.edges.reduce((acc, e) => acc + e.frequency, 0);
+  if (total <= limit) {
+    return { graph: g, shown: total, total, frequencyShare: 1, minFrequency: Math.min(...g.edges.map((e) => e.frequency)) };
+  }
+  const kept = [...g.edges]
+    .sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id))
+    .slice(0, limit);
+  const keptSum = kept.reduce((acc, e) => acc + e.frequency, 0);
+  return {
+    graph: { nodes: g.nodes, edges: kept },
+    shown: kept.length,
+    total,
+    frequencyShare: sum ? keptSum / sum : 1,
+    minFrequency: kept[kept.length - 1].frequency,
+  };
+}
+
 export function flatGraph(graph: ProcessGraph): VisibleGraph {
   return {
     nodes: graph.nodes.filter((n) => n.type !== "subprocess").map((n) => toVisNode(n, false)),

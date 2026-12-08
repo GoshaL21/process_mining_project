@@ -4,12 +4,14 @@ import GraphView from "./components/GraphView";
 import ParamsPanel, { type Params } from "./components/ParamsPanel";
 import SidePanel from "./components/SidePanel";
 import {
+  DENSE_EDGE_LIMIT,
   expandOneLevel,
   flatGraph,
   hierarchyGraph,
   levelGraph,
   subprocessIds,
   subprocessPath,
+  topEdges,
 } from "./graph/visible";
 import {
   DEFAULT_PARAMS,
@@ -35,6 +37,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [llm, setLlm] = useState<HealthResponse["llm"] | null>(null);
+  const [showAllEdges, setShowAllEdges] = useState(false);
 
   useEffect(() => {
     getHealth()
@@ -48,6 +51,7 @@ export default function App() {
     try {
       const g = await decompose({ ...p, mode: "decomposed", dataset_id: datasetId });
       setGraph(g);
+      setShowAllEdges(false);
       setExpanded(new Set());
       setLevelView(ROOT_VIEW_ID);
       setSelectedId(null);
@@ -74,12 +78,25 @@ export default function App() {
     }
   }
 
+  // Dense flat DFGs (> DENSE_EDGE_LIMIT edges) show only their most frequent edges
+  // unless the user set an edge filter or asked for all edges: keeps the view
+  // readable and the layout fast (BPI 2019: 498 edges took ~35 s in ELK).
+  const flatView = useMemo(() => {
+    if (!graph || mode !== "before") return null;
+    const flat = flatGraph(graph);
+    const userFiltered = (graph.params?.edge_threshold ?? 0) > 0;
+    if (showAllEdges || userFiltered || flat.edges.length <= DENSE_EDGE_LIMIT) return { graph: flat, cap: null };
+    const cap = topEdges(flat);
+    return { graph: cap.graph, cap };
+  }, [graph, mode, showAllEdges]);
+
   const visible = useMemo(() => {
     if (!graph) return null;
-    if (mode === "before") return flatGraph(graph);
+    if (flatView) return flatView.graph;
     if (mode === "levels") return levelGraph(graph, levelView);
     return hierarchyGraph(graph, expanded);
-  }, [graph, mode, expanded, levelView]);
+  }, [graph, mode, expanded, levelView, flatView]);
+  const cap = flatView?.cap ?? null;
 
   const toggle = useCallback(
     (id: string) => {
@@ -179,6 +196,17 @@ export default function App() {
             </nav>
           )}
         </div>
+        {cap && (
+          <p className="dense-notice" data-testid="dense-notice">
+            Dense graph: showing the top {Math.round((100 * cap.shown) / cap.total)}% of edges ({cap.shown} of{" "}
+            {cap.total}, frequency ≥ {cap.minFrequency}, {(100 * cap.frequencyShare).toFixed(1)}% of all transitions).
+            Adjust in Filtering → Edge filter, or{" "}
+            <button className="link" onClick={() => setShowAllEdges(true)}>
+              show all edges
+            </button>{" "}
+            (slow layout).
+          </p>
+        )}
         <div className="canvas">
           {visible ? (
             <GraphView data={visible} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />

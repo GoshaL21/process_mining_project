@@ -79,7 +79,7 @@ npm run ui:smoke -- ../data/samples/running-example.xes screenshots --llm   # wi
 1. **Event log:** choose a `.csv` or `.xes` file. It is uploaded and decomposed with the default parameters.
 2. **Parameters:** edge weights, max activities per view (N), max depth, start resolution, algorithm, and the activity and edge filters. Press **Apply** to recompute.
 3. **Views** (tabs above the graph):
-   - **Before: flat DFG**: the plain directly-follows graph.
+   - **Before: flat DFG**: the plain directly-follows graph. If it has more than 200 edges and no edge filter is set, only the 200 most frequent edges are drawn (BPI 2019: 200 of 538 edges, 99.7% of all transitions). A notice says so and offers **show all edges**. This keeps the layout at about 3 s instead of about 35 s.
    - **After: expand / collapse**: starts at the top level. Double-click a subprocess, or use the button in the side panel, to open or close it. **Expand one level**, **Expand all** and **Collapse all** act on the whole graph. Gold edges are aggregated: their frequency is the sum of the leaf edges they stand for.
    - **After: level by level**: one level at a time, showing each subprocess's own DFG built by log projection, with its own start and end. Double-click a subprocess to drill in; the breadcrumb goes back up.
 4. **Side panel:** details of the selected node (for a subprocess: inner size, children, and Expand / Open inner process buttons), the before/after metric table, and the log summary.
@@ -205,4 +205,4 @@ The tests use a fake provider and block real network access, so `pytest` never c
 - On large graphs, the title of an expanded subprocess can be crossed by an edge.
 - If no resolution yields ≤ N clusters, a view can still have more than N children. Each such case is reported in `warnings`.
 - The resolution search stops at the first resolution that gives 2..N clusters, so the start resolution can change the result (on Sepsis, 3 or 6 top-level nodes). See experiments/RESULTS.md.
-- Large logs: the first import of a large XES is slow (BPI 2017 takes 37 s, BPI 2019 takes 58 s and about 4.7 GB RAM); later imports come from the Parquet cache. In the UI, the flat view of BPI 2019 (42 nodes, 498 edges) blocks the browser for about 35 s while ELK lays it out.
+- Large logs: the first import of a large XES is slow (BPI 2017 takes 37 s, BPI 2019 takes 58 s and about 4.7 GB RAM); later imports come from the Parquet cache. In the UI, **show all edges** on BPI 2019's flat view (538 edges) still blocks the browser for about 35 s while ELK lays it out.

@@ -99,6 +99,8 @@ if (sub) {
   check((await nodeIds()).length === top.length, "collapse all restores top level");
   await page.click("text=Before: flat DFG");
   await shot("4-flat");
+  const notice = page.locator('[data-testid="dense-notice"]');
+  if (await notice.count()) summary.denseNotice = (await notice.textContent()).trim();
   await page.click("text=After: level by level");
   await wait();
   await click(sub, true);

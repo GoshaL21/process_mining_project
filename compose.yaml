@@ -1,0 +1,37 @@
+# docker compose up --build
+#   UI   http://localhost:8080
+#   API  http://localhost:8000   (docs at /docs)
+#
+# Ports are published on localhost only (the API has no authentication).
+# Change them with WEB_PORT / API_PORT, e.g.  WEB_PORT=3000 docker compose up
+
+services:
+  backend:
+    build: ./backend
+    env_file:
+      # Optional LLM naming: OPENROUTER_API_KEY, LLM_MODEL (see backend/.env.example).
+      - path: backend/.env
+        required: false
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      # Parsed-log cache (Parquet) and LLM names survive restarts.
+      - backend-cache:/app/.cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  backend-cache:

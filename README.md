@@ -29,9 +29,39 @@ frontend/         React + Vite + TypeScript + Cytoscape.js (ELK layout) UI
   scripts/ui-smoke.mjs headless UI check and screenshots
 data/samples/     small sample logs (public logs go in data/logs/, gitignored; see data/README.md)
 experiments/      batch scripts, results and plots for the report (see experiments/README.md, RESULTS.md)
+compose.yaml      runs backend + frontend in Docker (backend/Dockerfile, frontend/Dockerfile, frontend/nginx.conf)
 ```
 
+## Run with Docker
+
+The quickest way to run the app. It needs only Docker with the Compose plugin.
+
+```bash
+docker compose up --build           # UI: http://localhost:8080, API: http://localhost:8000 (docs at /docs)
+```
+
+`Ctrl+C` stops it. `docker compose down` removes the containers; add `-v` to
+also delete the caches.
+
+- **Two containers:** `backend` (uvicorn) and `frontend` (nginx). nginx serves
+  the built UI and forwards `/api/*` to the backend, so the browser talks to
+  one origin.
+- **Ports** are published on localhost only, because the API has no
+  authentication. If a port is taken: `WEB_PORT=3000 API_PORT=8001 docker compose up`.
+- **LLM naming:** if `backend/.env` exists, it is passed to the backend
+  container (see [LLM naming](#llm-naming-optional)). After changing it, run
+  `docker compose up -d` again.
+- **Caches** (parsed logs, LLM names) are stored in the `backend-cache` volume
+  and survive restarts. Uploaded datasets are kept in memory and do not.
+- **After a code change**, run `docker compose up --build` again. There is no
+  hot reload; for development use the manual setup below.
+- `npm run ui:smoke` needs the Vite dev server (`npm run dev`), not the UI
+  container: it uses a hook that exists only in dev builds. The dev server
+  works with the backend container on port 8000.
+
 ## Requirements
+
+For running without Docker:
 
 - Python 3.11+
 - Node.js 20+
@@ -180,7 +210,9 @@ cp backend/.env.example backend/.env   # then set OPENROUTER_API_KEY (and LLM_MO
 - **Few requests:** all clusters go into one request (`LLM_BATCH_SIZE`, default 25 per request).
 - **Cache:** `backend/.cache/llm_names.json`, keyed by the cluster's activity set
   + model + prompt version. A second run makes no requests and works offline.
-  Delete the file to re-ask the LLM. The cache is gitignored.
+  Delete the file to re-ask the LLM. The cache is gitignored. (In Docker it is
+  in the `backend-cache` volume: `docker compose down -v` deletes it, together
+  with the parsed-log cache.)
 - **Never fails:** without a key, on a timeout, an HTTP error or an invalid
   reply, the affected subprocesses keep their fallback names and a note
   appears under *Notes*.

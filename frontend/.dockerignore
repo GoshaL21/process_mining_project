@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+screenshots/
+
+# VITE_API_URL comes from the build argument, not from a local .env.
+.env
+.env.local
+
+Dockerfile
+.dockerignore

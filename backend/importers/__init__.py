@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from importers.base import LogImportError, ImportOptions, Importer, ImportResult
+from importers.base import ColumnMappingError, LogImportError, ImportOptions, Importer, ImportResult
 from importers.cache import LogCache, default_cache, load_with_cache
 from importers.csv_importer import CsvImporter
 from importers.xes_importer import XesImporter
@@ -37,4 +37,4 @@ def load_file(
     return result
 
 
-__all__ = ["IMPORTERS", "LogCache", "default_cache", "load_with_cache", "LogImportError", "ImportOptions", "ImportResult", "Importer", "get_importer", "load_file"]
+__all__ = ["IMPORTERS", "LogCache", "default_cache", "load_with_cache", "ColumnMappingError", "LogImportError", "ImportOptions", "ImportResult", "Importer", "get_importer", "load_file"]

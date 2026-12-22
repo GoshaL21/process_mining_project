@@ -50,6 +50,21 @@ def test_decompose_returns_hierarchy(client: TestClient, repair_dataset_id: str)
     assert all(e["frequency"] >= 110.4 for e in g["edges"])
 
 
+def test_upload_asks_for_columns_and_accepts_the_answer(client: TestClient) -> None:
+    csv = b"Case ID,Activity,Start Date,End Date\n1,a,9.3.10 8:05,9.3.10 8:10\n1,b,25.3.10 9:00,25.3.10 9:05\n"
+    resp = client.post("/upload", files={"file": ("calls.csv", csv, "text/csv")})
+    assert resp.status_code == 422
+    detail = resp.json()["detail"]
+    assert detail["code"] == "columns_required" and detail["roles"] == ["timestamp"]
+
+    s = detail["suggested"]
+    form = {"case_column": s["case_id"], "activity_column": s["activity"], "timestamp_column": s["timestamp"]}
+    resp = client.post("/upload", files={"file": ("calls.csv", csv, "text/csv")}, data=form)
+    assert resp.status_code == 200, resp.text
+    assert resp.json()["columns"] == {"case_id": "Case ID", "activity": "Activity", "timestamp": "End Date"}
+    assert resp.json()["preview"]["columns"] == ["Case ID", "Activity", "Start Date", "End Date"]
+
+
 def test_decompose_validation(client: TestClient, repair_dataset_id: str) -> None:
     assert client.post("/decompose", json={"dataset_id": "missing"}).status_code == 404
     bad = client.post("/decompose", json={"dataset_id": repair_dataset_id, "max_cluster_size": 1})

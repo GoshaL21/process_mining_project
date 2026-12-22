@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from importers import LogImportError, load_file
-from importers.base import ACTIVITY_COL, CASE_COL, ImportOptions
+from importers import ColumnMappingError, LogImportError, load_file
+from importers.base import ACTIVITY_COL, CASE_COL, TIMESTAMP_COL, ImportOptions
 from tests.conftest import REPAIR_CSV, SAMPLES
 
 
@@ -53,8 +53,83 @@ def test_unknown_column_and_extension(tmp_path: Path) -> None:
 def test_csv_without_detectable_columns(tmp_path: Path) -> None:
     f = tmp_path / "x.csv"
     f.write_text("foo,bar\n1,2\n")
-    with pytest.raises(LogImportError, match="case id"):
+    with pytest.raises(LogImportError, match="case ID, activity and timestamp columns"):
         load_file(f, f.name)
+
+
+CALL_CENTER = """Case ID,Activity,Start Date,End Date,Customer ID
+Case 1,Inbound Call,9.3.10 8:05,9.3.10 8:10,Customer 1
+Case 1,Handle Case,11.3.10 10:30,11.3.10 10:32,Customer 1
+Case 1,Call Outbound,25.3.10 11:45,25.3.10 11:52,Customer 1
+"""
+
+
+def test_undetected_column_asks_with_a_guess_and_a_preview(tmp_path: Path) -> None:
+    f = tmp_path / "calls.csv"
+    f.write_text(CALL_CENTER)
+    with pytest.raises(ColumnMappingError, match="timestamp") as err:
+        load_file(f, f.name)
+    req = err.value.request
+    assert req.roles == ["timestamp"]
+    assert req.suggested == {"case_id": "Case ID", "activity": "Activity", "timestamp": "End Date"}
+    assert req.preview.columns == ["Case ID", "Activity", "Start Date", "End Date", "Customer ID"]
+    assert req.preview.rows[0] == ["Case 1", "Inbound Call", "9.3.10 8:05", "9.3.10 8:10", "Customer 1"]
+
+
+def test_guesses_never_reuse_a_column(tmp_path: Path) -> None:
+    f = tmp_path / "x.csv"
+    f.write_text("order_id,event_time,step\n1,2024-01-01,a\n")
+    with pytest.raises(ColumnMappingError) as err:
+        load_file(f, f.name)
+    assert err.value.request.suggested == {"case_id": "order_id", "activity": "step", "timestamp": "event_time"}
+
+
+@pytest.mark.parametrize(
+    ("options", "roles"),
+    [
+        (ImportOptions(timestamp_column="Customer ID"), ["timestamp"]),  # not a date
+        (ImportOptions(timestamp_column="nope"), ["timestamp"]),
+        (ImportOptions(activity_column="Case ID", timestamp_column="End Date"), ["case_id", "activity"]),  # used twice
+    ],
+)
+def test_unusable_explicit_columns_ask_again(tmp_path: Path, options: ImportOptions, roles: list[str]) -> None:
+    f = tmp_path / "calls.csv"
+    f.write_text(CALL_CENTER)
+    with pytest.raises(ColumnMappingError) as err:
+        load_file(f, f.name, options)
+    assert err.value.request.roles == roles
+
+
+def test_column_without_dates_is_not_suggested_again(tmp_path: Path) -> None:
+    f = tmp_path / "calls.csv"
+    f.write_text("Case ID,Activity,Start Date,End Date\n1,a,9.3.10 8:05,open\n1,b,11.3.10 10:30,open\n")
+    with pytest.raises(ColumnMappingError, match="'End Date' does not contain dates") as err:
+        load_file(f, f.name, ImportOptions(timestamp_column="End Date"))
+    assert err.value.request.suggested == {"case_id": "Case ID", "activity": "Activity", "timestamp": "Start Date"}
+
+
+def test_empty_csv(tmp_path: Path) -> None:
+    f = tmp_path / "x.csv"
+    f.touch()
+    with pytest.raises(LogImportError, match="file is empty"):
+        load_file(f, f.name)
+
+
+@pytest.mark.parametrize(
+    ("dates", "months"),
+    [
+        (["9.3.10 8:05", "11.3.10 9:00", "25.3.10 9:00"], [3, 3, 3]),  # 25 cannot be a month
+        (["9.3.10 8:05", "11.4.10 9:00"], [3, 4]),  # dotted dates are day-first
+        (["9/3/2010 8:05", "9/25/2010 9:00"], [9, 9]),
+        (["2010-03-09 08:05", "2010-03-25 09:00"], [3, 3]),
+    ],
+)
+def test_day_and_month_order_is_decided_per_column(tmp_path: Path, dates: list[str], months: list[int]) -> None:
+    f = tmp_path / "x.csv"
+    f.write_text("case,activity,timestamp\n" + "".join(f"1,a{i},{d}\n" for i, d in enumerate(dates)))
+    log = load_file(f, f.name).log
+    assert log is not None
+    assert log[TIMESTAMP_COL].dt.month.tolist() == months
 
 
 # --------------------------------------------------------------------------- #
@@ -79,6 +154,7 @@ def test_cache_hit_returns_the_same_log(tmp_path: Path) -> None:
     assert list(second.log.columns) == CORE_COLUMNS
     assert second.log.equals(first.log)
     assert second.columns == first.columns and second.warnings == first.warnings
+    assert second.preview == first.preview
     assert second.summary == first.summary
 
 
@@ -114,6 +190,7 @@ def test_corrupt_cache_entry_is_ignored(tmp_path: Path) -> None:
     cache = LogCache(tmp_path / "c")
     imp, opts = get_importer("x.csv"), ImportOptions()
     first, _ = load_with_cache(imp, REPAIR_CSV, opts, cache)
+    assert load_with_cache(imp, REPAIR_CSV, opts, cache)[0].preview == first.preview
     for f in (tmp_path / "c").glob("*.parquet"):
         f.write_bytes(b"not parquet")
     again, hit = load_with_cache(imp, REPAIR_CSV, opts, cache)

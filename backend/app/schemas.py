@@ -209,11 +209,33 @@ class ColumnMapping(BaseModel):
     timestamp: str | None = None
 
 
+ColumnRole = Literal["case_id", "activity", "timestamp"]
+
+
+class ColumnPreview(BaseModel):
+    """Header and first rows of a CSV, so the user can tell the columns apart."""
+
+    columns: list[str]
+    rows: list[list[str]] = Field(description="First rows as text, one value per column.")
+
+
+class ColumnRequest(BaseModel):
+    """``detail`` of the 422 response of POST /upload when the user has to choose
+    the columns: they were not detected, or the chosen ones do not work."""
+
+    code: Literal["columns_required"] = "columns_required"
+    message: str
+    roles: list[ColumnRole] = Field(description="Roles the message is about.")
+    suggested: dict[ColumnRole, str | None] = Field(description="Best guess per role (None = no idea).")
+    preview: ColumnPreview
+
+
 class UploadResponse(BaseModel):
     dataset_id: str
     filename: str
     source_format: str
     columns: ColumnMapping | None = None
+    preview: ColumnPreview | None = Field(None, description="CSV only: lets the UI offer other columns.")
     summary: LogSummary | None = None
     warnings: list[str] = Field(default_factory=list)
 

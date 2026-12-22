@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.schemas import ColumnMapping
+from app.schemas import ColumnMapping, ColumnPreview
 from importers.base import ACTIVITY_COL, CASE_COL, TIMESTAMP_COL, ImportOptions, Importer, ImportResult
 
 log = logging.getLogger(__name__)
@@ -61,7 +61,7 @@ def slim(result: ImportResult) -> ImportResult:
 
 
 class LogCache:
-    """Directory of ``<key>.parquet`` + ``<key>.json`` (columns, warnings, format)."""
+    """Directory of ``<key>.parquet`` + ``<key>.json`` (columns, preview, warnings, format)."""
 
     def __init__(self, directory: Path, max_entries: int = 20) -> None:
         self.directory = directory
@@ -82,6 +82,7 @@ class LogCache:
             source_format=info["source_format"],
             log=df,
             columns=ColumnMapping(**info["columns"]) if info.get("columns") else None,
+            preview=ColumnPreview(**info["preview"]) if info.get("preview") else None,
             warnings=list(info.get("warnings", [])),
         )
 
@@ -99,6 +100,7 @@ class LogCache:
                     {
                         "source_format": result.source_format,
                         "columns": result.columns.model_dump() if result.columns else None,
+                        "preview": result.preview.model_dump() if result.preview else None,
                         "warnings": result.warnings,
                     }
                 ),

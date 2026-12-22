@@ -113,32 +113,49 @@ export interface EdgeCap {
   total: number;
   /** Share of all transitions (summed edge frequency) carried by the shown edges. */
   frequencyShare: number;
-  /** Lowest frequency among the shown edges. */
-  minFrequency: number;
+}
+
+/**
+ * Edges of a tree that reaches every node from `root` (or, reversed, leads every
+ * node to `root`), always following the most frequent edge. Same rule as
+ * `filter_edges` in backend/decomposition/dfg.py. `sorted`: most frequent first.
+ */
+function strongestTree(sorted: VisEdge[], root: string | undefined, reversed: boolean): VisEdge[] {
+  if (root === undefined) return [];
+  const tree: VisEdge[] = [];
+  const reached = new Set([root]);
+  for (;;) {
+    const next = sorted.find((e) => reached.has(reversed ? e.target : e.source) && !reached.has(reversed ? e.source : e.target));
+    if (!next) return tree;
+    tree.push(next);
+    reached.add(reversed ? next.source : next.target);
+  }
 }
 
 /**
  * Keep the ``limit`` most frequent edges (ties broken by id, so the result is
- * deterministic). Nodes are kept even if all their edges are dropped, so the
- * user still sees every activity. ADDED by us: keeps dense flat DFGs readable
- * and fast to lay out.
+ * deterministic). The edges that keep every activity on a path from start to
+ * end come first, so no node is left without edges. ADDED by us: keeps dense
+ * flat DFGs readable and fast to lay out.
  */
 export function topEdges(g: VisibleGraph, limit: number = DENSE_EDGE_LIMIT): EdgeCap {
   const total = g.edges.length;
-  const sum = g.edges.reduce((acc, e) => acc + e.frequency, 0);
-  if (total <= limit) {
-    return { graph: g, shown: total, total, frequencyShare: 1, minFrequency: Math.min(...g.edges.map((e) => e.frequency)) };
+  if (total <= limit) return { graph: g, shown: total, total, frequencyShare: 1 };
+  const sorted = [...g.edges].sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id));
+  const start = g.nodes.find((n) => n.type === "start")?.id;
+  const end = g.nodes.find((n) => n.type === "end")?.id;
+  const kept = new Set([...strongestTree(sorted, start, false), ...strongestTree(sorted, end, true)]);
+  for (const e of sorted) {
+    if (kept.size >= limit) break;
+    kept.add(e);
   }
-  const kept = [...g.edges]
-    .sort((a, b) => b.frequency - a.frequency || a.id.localeCompare(b.id))
-    .slice(0, limit);
-  const keptSum = kept.reduce((acc, e) => acc + e.frequency, 0);
+  const edges = sorted.filter((e) => kept.has(e));
+  const frequency = (list: VisEdge[]) => list.reduce((acc, e) => acc + e.frequency, 0);
   return {
-    graph: { nodes: g.nodes, edges: kept },
-    shown: kept.length,
+    graph: { nodes: g.nodes, edges },
+    shown: edges.length,
     total,
-    frequencyShare: sum ? keptSum / sum : 1,
-    minFrequency: kept[kept.length - 1].frequency,
+    frequencyShare: frequency(edges) / (frequency(sorted) || 1),
   };
 }
 

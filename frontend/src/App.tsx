@@ -1,14 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { decompose, getHealth, getMetrics, uploadLog } from "./api/client";
+/** App shell: header with the view switch, event log + parameters, graph, details. */
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from "react";
+import { ColumnsRequiredError, decompose, getHealth, getMetrics, uploadLog } from "./api/client";
+import ColumnDialog from "./components/ColumnDialog";
+import EmptyState from "./components/EmptyState";
 import GraphView from "./components/GraphView";
+import { AlertIcon, ChevronIcon, CloseIcon, LeftPanelIcon, RightPanelIcon } from "./components/Icons";
+import LogPanel from "./components/LogPanel";
 import ParamsPanel, { type Params } from "./components/ParamsPanel";
 import SidePanel from "./components/SidePanel";
+import { formatCount } from "./format";
 import {
   DENSE_EDGE_LIMIT,
   expandOneLevel,
   flatGraph,
   hierarchyGraph,
   levelGraph,
+  parentMap,
+  representative,
   subprocessIds,
   subprocessPath,
   topEdges,
@@ -16,6 +24,8 @@ import {
 import {
   DEFAULT_PARAMS,
   ROOT_VIEW_ID,
+  type ColumnMapping,
+  type ColumnRequest,
   type HealthResponse,
   type MetricsResponse,
   type ProcessGraph,
@@ -25,19 +35,44 @@ import {
 /** before = flat DFG; zoom = expand/collapse; levels = one view at a time (log projection). */
 type Mode = "before" | "zoom" | "levels";
 
+const MODES: { mode: Mode; label: string }[] = [
+  { mode: "before", label: "Before: flat DFG" },
+  { mode: "zoom", label: "After: expand / collapse" },
+  { mode: "levels", label: "After: level by level" },
+];
+
+const HELP: Record<Mode, string> = {
+  before: "Every activity of the log in one graph.",
+  zoom: "Double-click a subprocess to expand or collapse it.",
+  levels: "Double-click a subprocess to open its inner process.",
+};
+
+/** Side panels start open only where they leave enough room for the graph. */
+const isWider = (px: number) => window.matchMedia(`(min-width: ${px}px)`).matches;
+
 export default function App() {
-  const [upload, setUpload] = useState<UploadResponse | null>(null);
+  /** The open log; `file` is kept so it can be imported again with other columns. */
+  const [log, setLog] = useState<{ file: File; upload: UploadResponse } | null>(null);
+  /** File waiting for the user to choose its columns. */
+  const [asking, setAsking] = useState<{ file: File; request: ColumnRequest } | null>(null);
   const [params, setParams] = useState<Params>(DEFAULT_PARAMS);
+  const [applied, setApplied] = useState<Params>(DEFAULT_PARAMS);
   const [graph, setGraph] = useState<ProcessGraph | null>(null);
   const [metrics, setMetrics] = useState<MetricsResponse | null>(null);
   const [mode, setMode] = useState<Mode>("zoom");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [levelView, setLevelView] = useState<string>(ROOT_VIEW_ID);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  /** Subprocess opened or closed last: the camera keeps it in view. */
+  const [focusId, setFocusId] = useState<string | null>(null);
+  /** What the app is waiting for, or null. */
+  const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [llm, setLlm] = useState<HealthResponse["llm"] | null>(null);
   const [showAllEdges, setShowAllEdges] = useState(false);
+  const [panels, setPanels] = useState(() => ({ left: isWider(1000), right: isWider(1280) }));
+  const [dragging, setDragging] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     getHealth()
@@ -45,42 +80,67 @@ export default function App() {
       .catch(() => setLlm({ configured: false, model: "unknown" }));
   }, []);
 
-  const run = useCallback(async (datasetId: string, p: Params) => {
-    setBusy(true);
+  /** Build and show the graph. Throws if the backend fails. */
+  async function build(datasetId: string, p: Params) {
+    setBusy("Finding subprocesses…");
+    const g = await decompose({ ...p, mode: "decomposed", dataset_id: datasetId });
+    const m = await getMetrics(datasetId);
+    setGraph(g);
+    setMetrics(m);
+    setApplied(p);
+    setShowAllEdges(false);
+    setExpanded(new Set());
+    setLevelView(ROOT_VIEW_ID);
+    setSelectedId(null);
+    setFocusId(null);
+  }
+
+  async function apply() {
+    if (!log) return;
     setError(null);
     try {
-      const g = await decompose({ ...p, mode: "decomposed", dataset_id: datasetId });
-      setGraph(g);
-      setShowAllEdges(false);
-      setExpanded(new Set());
-      setLevelView(ROOT_VIEW_ID);
-      setSelectedId(null);
-      setMetrics(await getMetrics(datasetId));
+      await build(log.upload.dataset_id, params);
     } catch (e) {
       setError((e as Error).message);
     } finally {
-      setBusy(false);
-    }
-  }, []);
-
-  async function onFile(file: File) {
-    setBusy(true);
-    setError(null);
-    setGraph(null);
-    setMetrics(null);
-    try {
-      const resp = await uploadLog(file);
-      setUpload(resp);
-      await run(resp.dataset_id, params);
-    } catch (e) {
-      setError((e as Error).message);
-      setBusy(false);
+      setBusy(null);
     }
   }
 
+  /** Import a file; the current graph stays until the new one is ready. */
+  async function importLog(file: File, columns?: ColumnMapping) {
+    setBusy(`Reading ${file.name}…`);
+    setError(null);
+    try {
+      const upload = await uploadLog(file, columns);
+      setLog({ file, upload });
+      setAsking(null);
+      await build(upload.dataset_id, params);
+    } catch (e) {
+      if (e instanceof ColumnsRequiredError) setAsking({ file, request: e.request });
+      else setError((e as Error).message);
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  function changeColumns() {
+    if (!log?.upload.columns || !log.upload.preview) return;
+    const { columns, preview } = log.upload;
+    setAsking({ file: log.file, request: { code: "columns_required", message: "", roles: [], suggested: columns, preview } });
+  }
+
+  const openFile = () => fileInput.current?.click();
+
+  function onDrop(e: DragEvent) {
+    e.preventDefault();
+    setDragging(false);
+    const file = e.dataTransfer.files[0];
+    if (file && !busy) void importLog(file);
+  }
+
   // Dense flat DFGs (> DENSE_EDGE_LIMIT edges) show only their most frequent edges
-  // unless the user set an edge filter or asked for all edges: keeps the view
-  // readable and the layout fast (BPI 2019: 498 edges took ~35 s in ELK).
+  // unless the user set an edge filter or asked for all edges: keeps the view readable.
   const flatView = useMemo(() => {
     if (!graph || mode !== "before") return null;
     const flat = flatGraph(graph);
@@ -100,6 +160,7 @@ export default function App() {
 
   const toggle = useCallback(
     (id: string) => {
+      setFocusId(id);
       if (mode === "levels") {
         if (graph?.views[id]) setLevelView(id);
         return;
@@ -115,129 +176,206 @@ export default function App() {
     [mode, graph],
   );
 
-  const openLevel = useCallback((id: string) => {
+  const showLevel = useCallback((id: string) => {
     setMode("levels");
     setLevelView(id);
+    setSelectedId(null);
   }, []);
+
+  function setAll(next: Set<string>) {
+    setFocusId(null);
+    setExpanded(next);
+  }
 
   const selected = graph?.nodes.find((n) => n.id === selectedId) ?? null;
   const labelOf = (id: string) => graph?.nodes.find((n) => n.id === id)?.label ?? id;
-  const hasSubprocesses = !!graph && subprocessIds(graph).length > 0;
+  /** On screen a node inside a collapsed subprocess is represented by that subprocess. */
+  const highlightedId = graph && selected && mode === "zoom" ? representative(selected.id, parentMap(graph), expanded) : selectedId;
+  const allSubprocesses = useMemo(() => (graph ? subprocessIds(graph) : []), [graph]);
+  const path = graph && mode === "levels" ? [ROOT_VIEW_ID, ...subprocessPath(graph, levelView)] : [];
+  const hasAggregated = visible?.edges.some((e) => e.aggregated) ?? false;
+  const hasSubprocess = visible?.nodes.some((n) => n.type === "subprocess") ?? false;
+  const togglePanel = (side: "left" | "right") => setPanels((p) => ({ ...p, [side]: !p[side] }));
 
   return (
     <div className="app">
-      <aside className="side left">
-        <h2>Process Decomposition</h2>
-        <section>
-          <h3>1. Event log</h3>
-          <input
-            type="file"
-            accept=".csv,.xes,.gz"
-            disabled={busy}
-            data-testid="file-input"
-            onChange={(e) => e.target.files?.[0] && onFile(e.target.files[0])}
-          />
-          {upload && (
-            <p className="hint">
-              <b>{upload.filename}</b> ({upload.source_format})
-              {upload.columns && (
-                <>
-                  <br />
-                  case <code>{upload.columns.case_id}</code> · activity <code>{upload.columns.activity}</code> · time{" "}
-                  <code>{upload.columns.timestamp}</code>
-                </>
-              )}
-            </p>
-          )}
-        </section>
+      <input
+        ref={fileInput}
+        type="file"
+        accept=".csv,.xes,.gz"
+        hidden
+        data-testid="file-input"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = ""; // choosing the same file again must fire a change
+          if (file) void importLog(file);
+        }}
+      />
+
+      <header className="topbar">
+        <button
+          className="icon-btn"
+          aria-expanded={panels.left}
+          aria-controls="left-panel"
+          aria-label="Event log and parameters"
+          title={`${panels.left ? "Hide" : "Show"} event log and parameters`}
+          onClick={() => togglePanel("left")}
+        >
+          <LeftPanelIcon />
+        </button>
+        <h1>Process Decomposition</h1>
+        <div className="tabs" role="group" aria-label="View">
+          {MODES.map(({ mode: m, label }) => (
+            <button key={m} aria-pressed={mode === m} disabled={!graph} onClick={() => setMode(m)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          className="icon-btn"
+          aria-expanded={panels.right}
+          aria-controls="right-panel"
+          aria-label="Details and metrics"
+          title={`${panels.right ? "Hide" : "Show"} details and metrics`}
+          onClick={() => togglePanel("right")}
+          disabled={!graph}
+        >
+          <RightPanelIcon />
+        </button>
+      </header>
+
+      <aside id="left-panel" className="side left" hidden={!panels.left} aria-label="Event log and parameters">
+        <LogPanel upload={log?.upload ?? null} summary={graph?.log_summary ?? null} busy={!!busy} onOpen={openFile} onChangeColumns={changeColumns} />
         <ParamsPanel
           params={params}
           onChange={setParams}
-          disabled={!upload || busy}
-          onApply={() => upload && run(upload.dataset_id, params)}
+          disabled={!log || !!busy}
+          changed={!!graph && JSON.stringify(params) !== JSON.stringify(applied)}
+          onApply={apply}
           llm={llm}
         />
-        {error && <p className="error">{error}</p>}
       </aside>
 
-      <main className="main">
-        <div className="toolbar">
-          <div className="tabs" role="tablist">
-            <button className={mode === "before" ? "active" : ""} onClick={() => setMode("before")}>
-              Before: flat DFG
-            </button>
-            <button className={mode === "zoom" ? "active" : ""} onClick={() => setMode("zoom")}>
-              After: expand / collapse
-            </button>
-            <button className={mode === "levels" ? "active" : ""} onClick={() => setMode("levels")}>
-              After: level by level
-            </button>
+      <main
+        className="main"
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false);
+        }}
+        onDrop={onDrop}
+      >
+        {error && !asking && (
+          <div className="banner error" role="alert">
+            <AlertIcon />
+            <p>{error}</p>
+            <button className="icon-btn" onClick={() => setError(null)} aria-label="Dismiss" title="Dismiss"><CloseIcon /></button>
           </div>
-          {mode === "zoom" && graph && (
-            <div className="actions">
-              <button disabled={!hasSubprocesses} onClick={() => setExpanded(new Set())}>Collapse all</button>
-              <button disabled={!hasSubprocesses} onClick={() => setExpanded(expandOneLevel(graph, expanded))}>
-                Expand one level
-              </button>
-              <button disabled={!hasSubprocesses} onClick={() => setExpanded(new Set(subprocessIds(graph)))}>
-                Expand all
-              </button>
-            </div>
-          )}
-          {mode === "levels" && graph && (
-            <nav className="breadcrumb">
-              <a onClick={() => setLevelView(ROOT_VIEW_ID)}>Top level</a>
-              {subprocessPath(graph, levelView).map((id) => (
-                <span key={id}>
-                  {" › "}
-                  <a onClick={() => setLevelView(id)}>{labelOf(id)}</a>
-                </span>
-              ))}
-            </nav>
-          )}
-        </div>
+        )}
+
+        {graph && visible && (
+          <div className="viewbar">
+            {mode === "zoom" && (
+              <div className="btn-group" role="group" aria-label="Subprocesses">
+                <button className="btn" disabled={expanded.size === 0} onClick={() => setAll(new Set())}>Collapse all</button>
+                <button className="btn" disabled={expanded.size === allSubprocesses.length} onClick={() => setAll(expandOneLevel(graph, expanded))}>
+                  Expand one level
+                </button>
+                <button className="btn" disabled={expanded.size === allSubprocesses.length} onClick={() => setAll(new Set(allSubprocesses))}>
+                  Expand all
+                </button>
+              </div>
+            )}
+            {mode === "levels" && (
+              <nav className="breadcrumb" aria-label="Level">
+                <ol>
+                  {path.map((id, i) => (
+                    <li key={id}>
+                      {i > 0 && <ChevronIcon />}
+                      <button className="link" aria-current={i === path.length - 1 ? "page" : undefined} onClick={() => showLevel(id)}>
+                        {id === ROOT_VIEW_ID ? "Top level" : labelOf(id)}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <p className="graph-size">
+              {formatCount(visible.nodes.length)} nodes, {formatCount(visible.edges.length)} edges
+            </p>
+          </div>
+        )}
+
         {cap && (
-          <p className="dense-notice" data-testid="dense-notice">
-            Dense graph: showing the top {Math.round((100 * cap.shown) / cap.total)}% of edges ({cap.shown} of{" "}
-            {cap.total}, frequency ≥ {cap.minFrequency}, {(100 * cap.frequencyShare).toFixed(1)}% of all transitions).
-            Adjust in Filtering → Edge filter, or{" "}
-            <button className="link" onClick={() => setShowAllEdges(true)}>
-              show all edges
-            </button>{" "}
-            (slow layout).
+          <p className="banner notice" data-testid="dense-notice">
+            <span>
+              Showing {formatCount(cap.shown)} of {formatCount(cap.total)} edges: the most frequent ones and those that keep every
+              activity connected. They carry {(100 * cap.frequencyShare).toFixed(1)}% of all transitions.{" "}
+              <button className="link" onClick={() => setShowAllEdges(true)}>Show all edges</button>
+            </span>
           </p>
         )}
-        <div className="canvas">
+
+        <div className="canvas" aria-busy={!!busy}>
           {visible ? (
-            <GraphView data={visible} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
+            <GraphView data={visible} selectedId={highlightedId} focusId={focusId} onSelect={setSelectedId} onToggle={toggle} />
           ) : (
-            <div className="placeholder">{busy ? "Working…" : "Upload a CSV or XES event log to start."}</div>
+            !busy && <EmptyState onOpen={openFile} />
           )}
-          {busy && visible && <div className="busy">Working…</div>}
+          {busy && !asking && <p className="status" role="status">{busy}</p>}
+          {dragging && <div className="drop-hint">Drop the file to open it</div>}
         </div>
+
         {graph && (
-          <p className="help">
-            {mode === "zoom" && "Double-click a subprocess to expand or collapse it. Gold edges are aggregated."}
-            {mode !== "before" && " ✦ = name generated by the LLM."}
-            {mode === "levels" && "Double-click a subprocess to open its inner process (log projection)."}
-            {mode === "before" && "Flat directly-follows graph of all activities."}
-          </p>
+          <footer className="legend">
+            <ul aria-label="Legend">
+              <li><span className="swatch activity" aria-hidden="true" /> Activity</li>
+              {hasSubprocess && <li><span className="swatch subprocess" aria-hidden="true" /> Subprocess</li>}
+              <li><span className="line" aria-hidden="true" /> Transitions, wider = more frequent</li>
+              {hasAggregated && <li><span className="line aggregated" aria-hidden="true" /> Sum of several transitions</li>}
+              {applied.llm_naming && mode !== "before" && <li><span aria-hidden="true">✦</span> Named by the LLM</li>}
+            </ul>
+            <p>{HELP[mode]}</p>
+          </footer>
         )}
       </main>
 
-      <SidePanel
-        graph={graph}
-        metrics={metrics}
-        selected={selected}
-        isExpanded={(id) => expanded.has(id)}
-        onToggle={(id) => {
-          if (mode !== "zoom") setMode("zoom");
-          toggle(id);
-        }}
-        onOpenLevel={openLevel}
-        onSelect={setSelectedId}
-        warnings={[...(upload?.warnings ?? []), ...(graph?.warnings ?? [])]}
-      />
+      {graph && (
+        <aside id="right-panel" className="side right" hidden={!panels.right} aria-label="Details and metrics">
+          <SidePanel
+            graph={graph}
+            metrics={metrics}
+            selected={selected}
+            isExpanded={(id) => mode === "zoom" && expanded.has(id)}
+            onToggle={(id) => {
+              if (mode === "zoom") return toggle(id);
+              setMode("zoom");
+              setFocusId(id);
+              setExpanded(new Set([...expanded, ...subprocessPath(graph, id)]));
+            }}
+            onOpenLevel={showLevel}
+            onSelect={setSelectedId}
+            warnings={[...(log?.upload.warnings ?? []), ...graph.warnings]}
+          />
+        </aside>
+      )}
+
+      {asking && (
+        <ColumnDialog
+          key={`${asking.file.name} ${asking.file.size} ${asking.file.lastModified}`}
+          filename={asking.file.name}
+          request={asking.request}
+          busy={!!busy}
+          error={error}
+          onSubmit={(columns) => void importLog(asking.file, columns)}
+          onCancel={() => {
+            setAsking(null);
+            setError(null);
+          }}
+        />
+      )}
     </div>
   );
 }

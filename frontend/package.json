@@ -12,6 +12,8 @@
     "ui:smoke": "node scripts/ui-smoke.mjs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
     "cytoscape": "^3.35.0",
     "cytoscape-elk": "^2.4.0",
     "elkjs": "^0.12.2",

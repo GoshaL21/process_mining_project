@@ -155,11 +155,32 @@ export interface ColumnMapping {
   timestamp: string | null;
 }
 
+export type ColumnRole = keyof ColumnMapping;
+
+/** Header and first rows of a CSV. */
+export interface ColumnPreview {
+  columns: string[];
+  rows: string[][];
+}
+
+/** `detail` of the 422 response when the user has to choose the columns. */
+export interface ColumnRequest {
+  code: "columns_required";
+  message: string;
+  /** Roles the message is about. */
+  roles: ColumnRole[];
+  /** Best guess per role (null = no idea). */
+  suggested: Record<ColumnRole, string | null>;
+  preview: ColumnPreview;
+}
+
 export interface UploadResponse {
   dataset_id: string;
   filename: string;
   source_format: string;
   columns: ColumnMapping | null;
+  /** CSV only: lets the user pick other columns. */
+  preview: ColumnPreview | null;
   summary: LogSummary | null;
   warnings: string[];
 }

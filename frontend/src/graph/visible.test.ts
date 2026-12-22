@@ -137,8 +137,19 @@ describe("helpers", () => {
     const cap = topEdges(g, 3);
     expect(cap.graph.edges.map((e) => e.id)).toEqual(["e2", "e1", "e4"]); // tie 5/5 broken by id
     expect(cap.graph.nodes).toHaveLength(g.nodes.length);
-    expect([cap.shown, cap.total, cap.minFrequency]).toEqual([3, 4, 5]);
+    expect([cap.shown, cap.total]).toEqual([3, 4]);
     expect(cap.frequencyShare).toBeCloseTo(19 / 20);
     expect(topEdges(g, 10).graph).toBe(g); // under the limit: unchanged
+  });
+
+  it("topEdges never cuts off a rare activity", () => {
+    const flat = flatGraph(G);
+    const rare = { ...flat.nodes[1], id: "R", label: "R" };
+    const link = (source: string, target: string) => ({ id: `${source}->${target}`, source, target, frequency: 1, aggregated: false });
+    const cap = topEdges({ nodes: [...flat.nodes, rare], edges: [...flat.edges, link("B", "R"), link("R", "C")] }, 6);
+    const ids = cap.graph.edges.map((e) => e.id);
+    expect(ids).toContain("B->R");
+    expect(ids).toContain("R->C");
+    expect(cap.shown).toBe(6);
   });
 });

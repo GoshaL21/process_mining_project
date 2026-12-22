@@ -15,7 +15,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 
 from app.llm import NamingService
-from app.schemas import DecomposeParams, ProcessGraph
+from app.schemas import DecomposeParams, Edge, ProcessGraph
 from decomposition.abstraction import build_views, tree_to_nodes
 from decomposition.clustering import ClusteringConfig, ScoreWeights, TreeNode, build_activity_tree
 from decomposition.dfg import activity_node_id, build_flat_dfg, discover_dfg
@@ -34,6 +34,12 @@ def _stage(timings: dict[str, float] | None, name: str) -> Iterator[None]:
     finally:
         if timings is not None:
             timings[name] = timings.get(name, 0.0) + time.perf_counter() - start
+
+
+def _edges_below_cutoff(edges: list[Edge], threshold: float) -> int:
+    """Number of edges that ``filter_edges`` kept only for connectivity."""
+    cutoff = threshold * max((e.frequency for e in edges), default=0)
+    return sum(e.frequency < cutoff for e in edges)
 
 
 def run_pipeline(
@@ -65,6 +71,12 @@ def run_pipeline(
         activities = sorted(log[ACTIVITY_COL].unique())
         counts = {str(a): int(c) for a, c in log[ACTIVITY_COL].value_counts().items()}
         num_cases = int(log[CASE_COL].nunique())
+        rare = _edges_below_cutoff(flow_edges, params.edge_threshold)
+        if rare:
+            warnings.append(
+                f"Edge filter: {rare} edge{'s' if rare > 1 else ''} below the cut-off "
+                f"{'were' if rare > 1 else 'was'} kept so that every activity stays connected to start and end."
+            )
 
     if params.mode == "flat":
         tree = TreeNode(id="root", children=list(activities))

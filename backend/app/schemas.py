@@ -186,7 +186,11 @@ class DecomposeParams(BaseModel):
         0.0, ge=0, le=1, description="Drop activities rarer than this fraction of the most frequent one."
     )
     edge_threshold: float = Field(
-        0.0, ge=0, le=1, description="Drop edges rarer than this fraction of the most frequent edge."
+        0.0,
+        ge=0,
+        le=1,
+        description="Drop edges rarer than this fraction of the most frequent edge, "
+        "except those needed to keep every activity on a path from start to end.",
     )
     algorithm: Literal["leiden", "louvain"] = "leiden"
     resolution: float = Field(

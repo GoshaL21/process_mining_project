@@ -19,7 +19,7 @@ backend/
   importers/      file -> ImportResult; one class per format (csv, xes; bpmn later)
   decomposition/  pipeline.py: dfg.py (step 1), weights.py (2), clustering.py (3), abstraction.py (4)
   metrics/        graph metrics for before/after comparison
-  app/llm/        optional LLM naming: provider interface, OpenRouter client, cache
+  app/llm/        optional LLM naming: provider interface, Anthropic and OpenRouter clients, cache
     prompts/naming_v1.txt  the naming prompt (versioned; quoted in the report)
   tests/          pytest suite (runs on data/samples/repairExample.csv)
 frontend/         React + Vite + TypeScript + Cytoscape.js (ELK layout) UI
@@ -222,24 +222,36 @@ Subprocesses get a deterministic name by default (most frequent activity, e.g.
 one-sentence description for each subprocess.
 
 ```bash
-cp backend/.env.example backend/.env   # then set OPENROUTER_API_KEY (and LLM_MODEL)
+cp backend/.env.example backend/.env   # then set ANTHROPIC_API_KEY or OPENROUTER_API_KEY
 ```
+
+| Key in `backend/.env` | Requests go to | Default `LLM_MODEL` |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Anthropic's API directly | `claude-opus-5-6` |
+| `OPENROUTER_API_KEY` | OpenRouter, or any OpenAI-compatible API (`LLM_BASE_URL`) | `openai/gpt-4.1-mini` |
+
+With both keys set, OpenRouter is used unless `LLM_PROVIDER=anthropic`. The file is
+read at startup: restart the backend after a change (Docker: `docker compose up -d`
+recreates it). Uploaded logs are lost on a restart. The activity names of the log are
+sent to the chosen provider, and only when **LLM names** is on.
 
 - **Naming only.** The LLM receives the clusters *after* clustering and only
   renames them; nodes, edges, hierarchy and metrics are identical with and without it.
 - **Input per cluster:** activities (most frequent first), its 5 most frequent
   inner transitions, the parent and sibling subprocesses (provisional names).
 - **Output:** strict JSON `{"clusters": [{"id", "name", "short_description"}]}`
-  (temperature 0). The prompt asks for 2–4 words; the validator accepts 1–5
-  words and ≤ 60 characters, anything else falls back for that cluster.
+  (OpenRouter: JSON mode, temperature 0; Claude: enforced with a JSON schema, as
+  current Claude models have no temperature setting). The prompt asks for 2–4 words;
+  the validator accepts 1–5 words and ≤ 60 characters, anything else falls back
+  for that cluster.
 - **Few requests:** all clusters go into one request (`LLM_BATCH_SIZE`, default 25 per request).
 - **Cache:** `backend/.cache/llm_names.json`, keyed by the cluster's activity set
   + model + prompt version. A second run makes no requests and works offline.
   Delete the file to re-ask the LLM. The cache is gitignored. (In Docker it is
   in the `backend-cache` volume: `docker compose down -v` deletes it, together
   with the parsed-log cache.)
-- **Never fails:** without a key, on a timeout, an HTTP error or an invalid
-  reply, the affected subprocesses keep their fallback names and a note
+- **Never fails:** without a key, on a timeout, an HTTP error, a refusal or an
+  invalid reply, the affected subprocesses keep their fallback names and a note
   appears under *Notes*.
 - **In the UI:** LLM names carry a ✦ marker; the side panel shows the
   description, the name without the LLM and the full activity list.
@@ -248,7 +260,7 @@ cp backend/.env.example backend/.env   # then set OPENROUTER_API_KEY (and LLM_MO
   (this also invalidates the cache).
 
 `GET /health` reports whether a key is configured and which model is used.
-The tests use a fake provider and block real network access, so `pytest` never calls an API.
+The tests use fake providers and block real network access, so `pytest` never calls an API.
 
 ## Known limitations (so far)
 

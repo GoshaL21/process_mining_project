@@ -9,7 +9,7 @@ services:
   backend:
     build: ./backend
     env_file:
-      # Optional LLM naming: OPENROUTER_API_KEY, LLM_MODEL (see backend/.env.example).
+      # Optional LLM naming: ANTHROPIC_API_KEY or OPENROUTER_API_KEY (see backend/.env.example).
       - path: backend/.env
         required: false
     ports:

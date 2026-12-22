@@ -5,6 +5,7 @@ description = "Process model decomposition API"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "anthropic>=2.24",
     "fastapi>=0.115",
     "httpx>=0.27",
     "leidenalg>=0.10",

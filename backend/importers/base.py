@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.schemas import ColumnMapping, LogSummary, ProcessGraph
+from app.schemas import ColumnMapping, ColumnPreview, ColumnRequest, LogSummary, ProcessGraph
 
 # Normalised column names (pm4py's standard XES keys).
 CASE_COL = "case:concept:name"
@@ -26,6 +26,15 @@ LIFECYCLE_COL = "lifecycle:transition"
 
 class LogImportError(ValueError):
     """Raised when a file cannot be interpreted as an event log / model."""
+
+
+class ColumnMappingError(LogImportError):
+    """The user has to choose the case / activity / timestamp columns.
+    ``request`` carries what they need for that: header, sample rows, best guess."""
+
+    def __init__(self, request: ColumnRequest) -> None:
+        super().__init__(f"{request.message} Available columns: {request.preview.columns}")
+        self.request = request
 
 
 @dataclass
@@ -44,6 +53,7 @@ class ImportResult:
     log: pd.DataFrame | None = None  # columns CASE_COL, ACTIVITY_COL, TIMESTAMP_COL (+ extras)
     graph: ProcessGraph | None = None  # for model-only formats (BPMN)
     columns: ColumnMapping | None = None
+    preview: ColumnPreview | None = None  # header + first rows (CSV only)
     warnings: list[str] = field(default_factory=list)
 
     @property

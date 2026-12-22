@@ -29,7 +29,7 @@ import pandas as pd
 
 from app.schemas import END_NODE_ID, ROOT_VIEW_ID, START_NODE_ID, Edge, Hierarchy, Node, View, ViewMetrics
 from decomposition.clustering import TreeNode
-from decomposition.dfg import activity_node_id, edge_id
+from decomposition.dfg import activity_node_id, edge_id, filter_edges
 from importers.base import ACTIVITY_COL, CASE_COL
 from app.llm.naming import fallback_name
 
@@ -120,16 +120,13 @@ def view_dfg(log: pd.DataFrame, child_of: dict[str, str], merge_ids: set[str]) -
 def _view_edges(view_id: str, dfg: ViewDfg, edge_threshold: float) -> list[Edge]:
     pairs, starts, ends = dfg
     raw = (
-        list(pairs.items())
-        + [((START_NODE_ID, a), f) for a, f in starts.items()]
-        + [((a, END_NODE_ID), f) for a, f in ends.items()]
+        [(a, b, f) for (a, b), f in pairs.items()]
+        + [(START_NODE_ID, a, f) for a, f in starts.items()]
+        + [(a, END_NODE_ID, f) for a, f in ends.items()]
     )
-    if edge_threshold > 0 and raw:
-        cutoff = edge_threshold * max(f for _, f in raw)
-        raw = [r for r in raw if r[1] >= cutoff]
     edges = [
         Edge(id=f"{view_id}::{edge_id(s, t)}", source=s, target=t, frequency=int(f), kind="aggregated")
-        for (s, t), f in raw
+        for s, t, f in filter_edges(raw, edge_threshold)
     ]
     return sorted(edges, key=lambda e: -e.frequency)
 

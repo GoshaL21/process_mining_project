@@ -13,6 +13,7 @@ REPAIR_CSV = SAMPLES / "repairExample.csv"
 def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     """Tests must never call a real LLM API: any HTTP request fails the test."""
     import httpx
+    import httpx2  # used by the Anthropic SDK
 
     def blocked(*_args: object, **_kwargs: object) -> None:
         raise AssertionError("Real HTTP request attempted in a test")
@@ -20,6 +21,7 @@ def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
     # Block the real network transport. FastAPI's TestClient uses its own
     # in-process transport, so API tests keep working.
     monkeypatch.setattr(httpx.HTTPTransport, "handle_request", blocked)
+    monkeypatch.setattr(httpx2.HTTPTransport, "handle_request", blocked)
 
 
 @pytest.fixture(autouse=True)

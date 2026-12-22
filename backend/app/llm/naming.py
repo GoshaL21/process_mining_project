@@ -23,7 +23,7 @@ import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from app.llm.cache import NameCache, cache_key
 from app.llm.provider import LLMProvider
@@ -37,6 +37,29 @@ MAX_NAME_CHARS = 60
 MAX_DESCRIPTION_CHARS = 240
 
 NameSource = Literal["llm", "cache", "fallback"]
+
+# The reply shape the prompt asks for, for providers that can enforce a schema.
+# ``parse_reply`` still checks what a schema cannot express (ids, name length).
+REPLY_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "clusters": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "name": {"type": "string"},
+                    "short_description": {"type": "string"},
+                },
+                "required": ["id", "name", "short_description"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["clusters"],
+    "additionalProperties": False,
+}
 
 
 def fallback_name(activities: list[str], activity_counts: dict[str, int], index: int) -> str:

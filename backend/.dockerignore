@@ -1,0 +1,16 @@
+# Secrets are passed at run time (compose env_file), never baked into the image.
+.env
+.env.local
+
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# The tests need data/samples, which is outside this build context.
+tests/
+pytest.ini
+
+Dockerfile
+.dockerignore

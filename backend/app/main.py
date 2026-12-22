@@ -23,7 +23,16 @@ from app.schemas import (
 )
 from app.store import store
 from decomposition import run_pipeline
-from importers import ImportOptions, LogCache, LogImportError, default_cache, get_importer, load_with_cache, supported_extensions
+from importers import (
+    ColumnMappingError,
+    ImportOptions,
+    LogCache,
+    LogImportError,
+    default_cache,
+    get_importer,
+    load_with_cache,
+    supported_extensions,
+)
 
 app = FastAPI(title="Process Model Decomposition API", version="0.1.0")
 
@@ -57,7 +66,11 @@ def upload(
     timestamp_column: str | None = Form(None),
     lifecycle: str | None = Form("complete"),
 ) -> UploadResponse:
-    """Upload an event log (CSV / XES). Columns are auto-detected unless given."""
+    """Upload an event log (CSV / XES). Columns are auto-detected unless given.
+
+    If the columns of a CSV cannot be used, the 422 ``detail`` is a
+    ``ColumnRequest``: ask the user and upload again with ``*_column`` set.
+    """
     filename = file.filename or "upload"
     try:
         importer = get_importer(filename)
@@ -77,6 +90,8 @@ def upload(
         tmp_path = Path(tmp.name)
     try:
         data, _hit = load_with_cache(importer, tmp_path, options, log_cache)
+    except ColumnMappingError as exc:
+        raise HTTPException(status_code=422, detail=exc.request.model_dump()) from exc
     except LogImportError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:
@@ -88,6 +103,7 @@ def upload(
         filename=filename,
         source_format=data.source_format,
         columns=data.columns,
+        preview=data.preview,
         summary=data.summary,
         warnings=data.warnings,
     )

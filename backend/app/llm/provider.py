@@ -1,7 +1,8 @@
 """Provider interface for chat-completion LLMs + the OpenRouter implementation.
 
 Any OpenAI-compatible endpoint works with ``OpenRouterProvider`` by changing
-``LLM_BASE_URL``. Tests use their own fake provider; no test talks to a real API.
+``LLM_BASE_URL``. Claude through Anthropic's own API is in
+``anthropic_provider.py``. No test talks to a real API.
 """
 
 from __future__ import annotations
